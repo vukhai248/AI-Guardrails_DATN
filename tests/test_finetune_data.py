@@ -6,7 +6,6 @@ file is absent — e.g. on CI. Build it with `python -X utf8 -m scripts.finetune
 
 import json
 
-import pandas as pd
 import pytest
 from scripts.finetune_data import config as C
 
@@ -16,6 +15,7 @@ pytestmark = pytest.mark.skipif(not PATH.exists(), reason="fine-tune dataset not
 
 @pytest.fixture(scope="module")
 def df():
+    pd = pytest.importorskip("pandas")  # CI installs only the light extras
     return pd.read_parquet(PATH)
 
 
