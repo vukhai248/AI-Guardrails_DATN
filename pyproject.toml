@@ -80,3 +80,5 @@ select = ["E", "F", "W", "I", "B", "UP"]
 [tool.ruff.lint.per-file-ignores]
 # Fixture generators are data tables of example sentences; wrapping them hurts readability.
 "scripts/gen_*.py" = ["E501"]
+# Data-pipeline modules carry prompt strings, regexes and sentence frames that must stay on one line.
+"scripts/finetune_data/*.py" = ["E501", "B905"]

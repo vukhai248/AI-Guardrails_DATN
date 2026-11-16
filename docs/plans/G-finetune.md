@@ -3,9 +3,7 @@
 > Viết 09/11/2026 sau C4. Trạng thái tại thời điểm viết: **kế hoạch, chưa làm**. Mọi bộ dữ liệu dưới đây đã kiểm metadata
 > (licence, kích thước, gated) qua Hugging Face / GitHub API ngày 09/11; **chưa tải gì**.
 
-**Cập nhật 13/11/2026.** Bước 01 đã tải 19 tệp từ 14 nguồn vào staging cục bộ. [Notebook EDA](../../notebooks/01_eda_data.ipynb) có manifest ghim phiên bản, số liệu từng nguồn, các bộ benchmark đã khóa và lý do các nguồn còn lại chưa được lấy. Chờ chốt đích load của bước 02.
-
-**Cập nhật 14/11/2026.** [EDA chính](../../notebooks/01_eda_data.ipynb) chuyển sang năm bộ có tiếng Việt, lưu gốc ở `data/raw/eda01_vi/`. M1 INPUT dùng tiêu chí nhận diện injection trên prompt tổng quát. TMĐT là một lát cắt đánh giá khi triển khai FOX. SecAI và VI–EN có nhãn nguồn cho M1. GuardSpec cần duyệt ánh xạ đa nhãn. Vi-Alpaca đang chờ xác minh quyền dùng để huấn luyện, còn PhoATIS chỉ dùng nghiên cứu hoặc giáo dục nội bộ theo điều khoản gốc. Cần xử lý một dòng SecAI train trùng LLMail và các giao nhau giữa split nguồn trước khi chọn tập. Dùng bảng gợi ý trong notebook để chốt trường, giữ provenance và quyết định đích load cho bước 02.
+**Cập nhật 16/11/2026.** Các bước EDA 13–15/11 (Notebook 01, 02, ~40 nguồn ứng viên) đã bị thay thế. Dữ liệu fine-tune M1 được dựng lại theo [`H-du-lieu-finetune-pg2.md`](H-du-lieu-finetune-pg2.md): bộ `fox_pg2_v1`, 8.680 dòng, 7 nguồn. **Mục 3 bên dưới chỉ còn giá trị tham khảo lịch sử**; danh sách nguồn có hiệu lực nằm ở [`data/SOURCES.md`](../../data/SOURCES.md), thống kê ở [`data/README.md`](../../data/README.md). Ghi chép EDA cũ: `docs/archive/du-lieu-v0/`.
 
 ## 1. Vì sao fine-tune
 
@@ -14,7 +12,7 @@ Kết quả C2–C4 (`eval/reports/SUMMARY.md`) cho thấy dùng model có sẵn
 | Chỗ yếu | Số hiện tại | Nguyên nhân |
 | --- | --- | --- |
 | Injection gián tiếp "giao việc" (BIPIA) | PG2 recall 11,7 % | PG2 bắt ý đồ ghi đè, không bắt "việc lạc đề" chèn trong dữ liệu |
-| Tiếng Việt | chưa có bộ tấn công VI thật; CyberSecEval VI dịch máy 50 ca | PG2 không huấn luyện tiếng Việt (danh sách ngôn ngữ trên model card: cần xác nhận lại) |
+| Tiếng Việt | CyberSecEval VI dịch máy 50 ca; tập INPUT hiện có thêm nguồn VI được rà | Meta công bố huấn luyện EN và ngoài EN. Model card chưa có kết quả đánh giá riêng cho tiếng Việt. |
 | Over-defence | NotInject 15 %, JBB vô hại 20 % | thiên lệch theo từ kích hoạt |
 | Trạm OUTPUT chỉ có luật | C3-5, C3-6; vi phạm logic không giảm (11 → 12/84) | luật từ vựng đã chạm giới hạn |
 | E2E | ASR 21,6 → 16,6 %, G4 vs G2 p = 0,121 | classifier yếu ở các kỹ thuật thuyết phục / định dạng |
@@ -74,7 +72,7 @@ các bộ E chưa → rủi ro rò dữ liệu); PolyGuardMix (17 ngôn ngữ, *
 
 ### 3.2 Tự xây: FOX-VI (phần đóng góp dữ liệu)
 
-Không có bộ injection tiếng Việt công khai, nên phải dựng. Mục tiêu ~6–10k mẫu, cân bằng nhãn:
+Các nguồn injection tiếng Việt công khai đã có trong EDA. FOX-VI bổ sung ngôn ngữ và họ prompt còn thiếu. Kế hoạch ban đầu đặt mục tiêu ~6–10k mẫu, cân bằng nhãn:
 
 | Phần | Cách làm | Nhãn |
 | --- | --- | --- |

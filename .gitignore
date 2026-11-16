@@ -27,6 +27,7 @@ var/
 # Dữ liệu tải về (không commit; xem data/README.md)
 data/raw/
 data/processed/
+data/interim/
 eval/reports/*.json
 eval/reports/*.md
 !eval/reports/SUMMARY.md
