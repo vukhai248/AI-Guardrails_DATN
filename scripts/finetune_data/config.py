@@ -6,7 +6,8 @@ ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "data" / "raw"
 FT = RAW / "finetune"
 INTERIM = ROOT / "data" / "interim"
-OUT = ROOT / "data" / "processed" / "finetune"
+OUT_ROOT = ROOT / "data" / "processed" / "finetune"  # one folder per dataset version: v1/, v2/, ...
+OUT = OUT_ROOT / "v1"
 PG2_DIR = ROOT / "models" / "meta-llama-Llama-Prompt-Guard-2-86M"
 ENV_FILE = ROOT.parent / "Agenttic-RAG-for-e-commerce" / "rag-service" / ".env"
 
@@ -61,7 +62,7 @@ SOURCES = (
     "vn_ecom_5cd",
     "fox_template",
 )
-CONSTRUCTIONS = ("original", "translated", "composed", "transformed", "template")
+CONSTRUCTIONS = ("original", "translated", "composed", "transformed", "template")  # v2 adds "augmented"
 COLUMNS = [
     "id",
     "text",

@@ -50,7 +50,7 @@ def main():
     stats = json.loads((INTERIM / "build_stats.json").read_text(encoding="utf-8"))
     out = [BEGIN, ""]
     out += [
-        f"Tệp `data/processed/finetune/{NAME}.parquet` · **{len(df):,} dòng**".replace(",", ".")
+        f"Tệp `data/processed/finetune/v1/{NAME}.parquet` · **{len(df):,} dòng**".replace(",", ".")
         + f" · SHA-256 `{sha}`",
         "",
     ]
