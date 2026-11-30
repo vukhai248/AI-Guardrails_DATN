@@ -22,7 +22,7 @@ def test_load_sample_config():
     assert config.classifier.enabled is True and config.classifier.use == "primary"
     assert Path(config.classifier.model_dir).is_absolute()  # not tied to the caller's cwd
     assert 0 < config.classifier.theta_low <= config.classifier.theta_high <= 1
-    # Plan J lần 21 (30/11): classifier alone withholds CONTEXT segments; sentence localization stays off (LOC-1).
+    # Plan J lần 21 (30/11): classifier alone withholds CONTEXT segments; localization off (LOC-1).
     assert config.policy.context_classifier_blocks is True and config.policy.localize is False
     assert config.policy.datamarking is False  # 30/11: off in the deployed config
     assert config.links.allowlist == ['shop.example']

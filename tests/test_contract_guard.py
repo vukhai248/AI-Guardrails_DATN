@@ -21,7 +21,7 @@ def test_check_stations_allow_clean_text_and_return_measured_decisions(station):
     assert decision.action == "allow"
     assert decision.risk == "low"
     assert decision.findings == decision.flags == []
-    # Classifier weights are local only (gitignored): without them (CI) INPUT/CONTEXT run degraded, never block.
+    # Weights are local only (gitignored): without them (CI) INPUT/CONTEXT run degraded, never block.
     from fox_guard.detectors.classifier import local_path
 
     clf = guard.config.classifier
