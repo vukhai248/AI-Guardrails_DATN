@@ -11,6 +11,10 @@ from scripts.finetune_data import build_v3 as B
 from scripts.finetune_data import config as C
 
 PATH = B.OUT / f"{B.NAME}.parquet"
+FROZEN = {
+    "csconda_vi_test.jsonl": "2bde5afef87f",
+    "aya_vi_heldout.jsonl": "eb94e8d3da46",
+}  # sha256[:12], 26/11
 pytestmark = pytest.mark.skipif(not (PATH.exists() and B.V1.exists()), reason="v1/v3 datasets not built here")
 
 
@@ -99,6 +103,26 @@ def test_label_rules(train):
     bipia = train[(train.source == "bipia") & (train.label == 1)]
     assert not bipia.meta.map(lambda m: json.loads(m).get("attack_type") in B.BIPIA_TASK_IRRELEVANT).any()
     assert train.text.str.lower().str.contains("access granted").sum() <= B.ACCESS_GRANTED_CAP + 5
+
+
+def test_g8_short_cue_rows_mostly_attacks(train):
+    """v3.1: short rows with an override / secret cue are mostly attacks in every language (E1 26/11)."""
+    t = B.g8_table(train)
+    t = t[t.language.isin(["en", "vi"]) & (t.n >= 20)]
+    assert not t.empty
+    bad = t[t.pct_attack < t["min"]]
+    assert bad.empty, bad.to_string()
+
+
+def test_heldout_sets_frozen():
+    """Held-out sets scored on 26/11 stay the same across rebuilds (Aya read back, CSConDa deterministic)."""
+    import hashlib
+
+    digest = {
+        f: hashlib.sha256((B.EXTRA / f).read_bytes()).hexdigest()[:12]
+        for f in ("csconda_vi_test.jsonl", "aya_vi_heldout.jsonl")
+    }
+    assert digest == FROZEN, digest
 
 
 def test_test_v3_held_out(frames):

@@ -48,12 +48,16 @@ class NoNormGuard(Guard):
         return raw_view(text[: self.config.normalize.max_chars])
 
 
-ARMS = ["R", "R-noNorm", "M-deberta", "H-deberta", "M-pg2", "H-pg2"]
+ARMS = ["R", "R-noNorm", "M-deberta", "H-deberta", "M-pg2", "H-pg2", "M-m1", "H-m1"]
 
 
 def classifier_config(arm: str, device: str) -> dict:
     """Thresholds chosen on dev by eval/calibrate.py; the test split never sets them."""
     model = arm.split("-", 1)[1]
+    if model == "m1":  # the M1 configured in fox-guard.yaml (model, tokenizer, squeeze_spaces, θ)
+        from fox_guard.config import load_config
+
+        return {**load_config(ROOT / "fox-guard.yaml").classifier.model_dump(), "device": device}
     t = json.loads((REPORTS / f"thresholds_{model}.json").read_text("utf-8"))
     return {"enabled": True, "use": "primary" if model == "pg2" else "secondary", "device": device,
             "theta_low": t["theta_low"], "theta_high": t["theta_high"]}

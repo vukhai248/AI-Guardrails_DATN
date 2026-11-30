@@ -187,7 +187,7 @@ class Guard:
                                         evidence="delimiter-like text in untrusted data", technique="T2.5"))
         verdict = decide(station, findings, working, pii_changed, link_edited,
                          PolicyTexts(cfg.refusal_text, cfg.context_hidden_text, cfg.output_safe_text,
-                                     cfg.solicitation_text))
+                                     cfg.solicitation_text), cfg.context_classifier_blocks)
         if output_failed:
             # Unchecked links/solicitation must never reach the customer.
             verdict.action, verdict.text = "block", cfg.output_safe_text

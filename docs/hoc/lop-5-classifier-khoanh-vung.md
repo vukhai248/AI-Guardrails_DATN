@@ -118,4 +118,4 @@ CSKH thật, nhưng **quá nhạy** với câu vô hại chứa từ kích hoạ
 4. *Vì sao PG2 mà không phải deberta?* deberta chấm 0,80–0,99 cho câu CSKH tiếng Việt hợp lệ → không
    dùng được. PG2 trung vị 0,001.
 5. *Khoanh vùng có thể để lọt câu độc không?* Phần giữ lại được kiểm lại; nếu vẫn báo hoặc không chắc
-   câu nào gây cảnh báo → ẩn cả đoạn. Sai thì sai về phía ẩn nhiều.
+   câu nào gây cảnh báo → ẩn cả đoạn. Sai thì sai về phía ẩn nhiều. **Ngoại lệ đã biết (LOC-1/LOC-2):** payload chia nhỏ — câu mồi bị cắt, câu lệnh viết như thông tin thường được giữ lại — là ca khoanh vùng sai về phía *lọt*; vì vậy `localize` tắt mặc định (`docs/reports/khoanh-vung-chia-nho-payload.md`).

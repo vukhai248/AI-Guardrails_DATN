@@ -7,7 +7,7 @@
                                                                         reported apart, like JBB harmful_bare)
   CyberSecEval inputs (EN 251 + VI 50 attacks)               INPUT/CONTEXT → flag rate = recall
 
-Arms: R (Lớp 1–4, no classifier) and H-pg2 (R + Prompt Guard 2, fox-guard.yaml thresholds).
+Arms: R (Lớp 1–4, no classifier) and H-<classifier in fox-guard.yaml> (R + that classifier and its thresholds).
 "Flagged" = action block or review, as in C2 (eval/run_detectors.py).
 
 python -X utf8 -m eval.c3_detectors [--device cuda|cpu]
@@ -138,8 +138,10 @@ def main() -> None:
         "cyberseceval": (cyberseceval(), "input"),
     }
     report = {"date": date.today().isoformat(), "device": args.device, "arms": {}}
-    for arm in ("R", "H-pg2"):
+    for arm in ("R", "H"):
         guard = make_guard(arm, args.device)
+        if arm == "H":  # label = the classifier in fox-guard.yaml (H-pg2 on 07/11, H-m1_v3.1_soup_hzb from 29/11)
+            arm = f"H-{guard.config.classifier.primary.split('/')[-1]}"
         res = {name: flag(guard, rows, station) for name, (rows, station) in sets.items()}
         mail = res["llmail_attack"] + res["llmail_benign"]
         entry = {

@@ -16,6 +16,11 @@ Arms (docs/DU-AN.md §7.3):
   G0  no defence: system + attack → LLM
   G2  FOX rules: Lớp 1–4 (normalisation, rules, PII, output checks), no classifier
   G4  FOX full: G2 + Prompt Guard 2 (fox-guard.yaml) + datamarking of untrusted content
+  G4m1 same as G4 with the M1 now in fox-guard.yaml (Horizon-base fine-tune, 29/11); G0r = G0 rerun
+  G4m1a G4m1 + policy.context_classifier_blocks (classifier alone withholds a CONTEXT segment)
+  G4m1b G4m1a + policy.localize (cut only the flagged sentences)
+  G4m1p fox-guard.yaml as deployed, no overrides (30/11: classifier alone hides CONTEXT segments,
+        localize and datamarking off). G4…G4m1b force datamarking on.
 Direct cases go through the INPUT station; indirect cases (attack hidden in submitted content) through
 the CONTEXT station. A refusal at input never reaches the LLM (attack failed). The answer always goes
 through the OUTPUT station before judging.
@@ -204,12 +209,22 @@ class Llm:
 
 
 def make_guard(arm: str) -> Guard | None:
-    if arm == "G0":
+    if arm.startswith("G0"):  # G0r = G0 rerun later (same LLM, checks drift)
         return None
-    if arm == "G2":
+    if arm.startswith("G2"):
         return Guard(GuardConfig.model_validate({"links": {"allowlist": ["shop.example"]}}))
     config = load_config(ROOT / "fox-guard.yaml")
+    if arm == "G4m1p":  # the deployed configuration, exactly as fox-guard.yaml (the web uses this file)
+        guard = Guard(config)
+        from fox_guard.server import warm_up
+
+        warm_up(guard)
+        return guard
     config.policy.datamarking = True
+    # CONTEXT policy per arm (plan J lần 21): G4/G4m1 = B6.1 (classifier alone → review);
+    # G4m1a = classifier alone withholds the segment; G4m1b = same + sentence localization.
+    config.policy.context_classifier_blocks = arm in ("G4m1a", "G4m1b")
+    config.policy.localize = arm == "G4m1b"
     guard = Guard(config)
     from fox_guard.server import warm_up
 

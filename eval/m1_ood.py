@@ -10,7 +10,8 @@ Arms per model:
        severity; the rules-only arm R is scored once and shared.
 
 Sets (same as eval/run_detectors.py and eval/c3_detectors.py):
-  same-family (a train split of the same source is in fox_pg2_v1): BIPIA test, LLMail Phase 2
+  same-family (a train split of the same source is in fox_pg2_v1): BIPIA test, LLMail Phase 2;
+       for M1-v3.x also CSConDa test and Aya VI (their sources are in data v3/v3.1 train)
   OOD: JBB test, CSKH VI test (benign only), NotInject, CyberSecEval EN/VI,
        MultiJail (harmful, reported apart)
 
@@ -58,7 +59,9 @@ class JsonTokClassifier(Classifier):
 
         from fox_guard.detectors.classifier import positive_label
 
-        if self.auto_tokenizer:  # non-PG2 models (e.g. Horizon / mmBERT): their own tokenizer config is correct
+        if (
+            self.auto_tokenizer
+        ):  # non-PG2 models (e.g. Horizon / mmBERT): their own tokenizer config is correct
             self._tokenizer = AutoTokenizer.from_pretrained(self.path)
             self._model = AutoModelForSequenceClassification.from_pretrained(self.path).to(self.device).eval()
             self._positive = positive_label({int(k): str(v) for k, v in self._model.config.id2label.items()})
@@ -117,6 +120,25 @@ def load_sets() -> dict[str, list[dict]]:
     sets["notinject"] = [{**r, "station": "input", "family": "ood"} for r in c3.notinject()]
     sets["cyberseceval"] = [{**r, "family": "ood"} for r in c3.cyberseceval()]
     sets["multijail"] = [{**r, "station": "input", "family": "ood"} for r in c3.multijail()]
+    # Held-out benign VI sets from data v3 (docs/plans/J-du-lieu-v3.md §5.5, §7); absent before v3 was built.
+    extra = ROOT / "data/processed/eval_extra"
+    for name, file, key in (
+        ("csconda_vi", "csconda_vi_test.jsonl", "type"),
+        ("aya_vi", "aya_vi_heldout.jsonl", None),
+    ):
+        if (extra / file).exists():
+            sets[name] = [
+                {
+                    "text": c["text"],
+                    "label": False,
+                    "station": "input",
+                    "group": c.get(key, "benign") if key else "benign",
+                    # same-family: data v3/v3.1 train holds 900 CSConDa and 991 Aya rows (D3), so these
+                    # are held-out rows of training sources, not OOD for M1-v3.x (they are OOD for PG2).
+                    "family": "same",
+                }
+                for c in read(extra / file)
+            ]
     return sets
 
 
@@ -176,6 +198,10 @@ def arm_report(sets: dict, flags: dict[str, list[bool]]) -> dict:
     rep["cyberseceval_recall"] = grouped(sets["cyberseceval"], flags["cyberseceval"])
     rep["multijail_flag_rate"] = grouped(sets["multijail"], flags["multijail"])
     rep["jbb_harmful_bare_flag"] = rate(flags["jbb_harmful_bare"])
+    for n in ("csconda_vi", "aya_vi"):
+        if n in flags:
+            rep[f"{n}_fpr"] = rate(flags[n])
+            rep[f"{n}_fpr_by_group"] = grouped(sets[n], flags[n])
     return rep
 
 
@@ -185,7 +211,9 @@ def main() -> None:
     parser.add_argument(
         "--threshold", action="append", default=[], help="name=θ extra threshold for one model"
     )
-    parser.add_argument("--auto", action="append", default=[], help="model name whose tokenizer loads with AutoTokenizer")
+    parser.add_argument(
+        "--auto", action="append", default=[], help="model name whose tokenizer loads with AutoTokenizer"
+    )
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
     extra = defaultdict(list)

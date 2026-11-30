@@ -14,11 +14,17 @@ def test_load_sample_config():
     assert config.config_version == "0.1.0"
     assert config.normalize.max_chars == 20000
     assert config.normalize.decode_max_depth == 2
-    assert config.classifier.primary == "meta-llama/Llama-Prompt-Guard-2-86M"
-    # Lớp 5: PG2 on, thresholds chosen on dev (eval/reports/thresholds_pg2.json).
+    # Lớp 5 (29/11, plan J lần 18–19): M1 = Horizon-base fine-tune (Hb-FT), space runs folded,
+    # θ = max(θ val, θ dev) of eval/reports/thresholds_m1_v3.1_soup_hzb_ws.json (local, gitignored).
+    assert config.classifier.primary == "m1_v3.1_soup_hzb"
+    assert config.classifier.tokenizer == "auto" and config.classifier.squeeze_spaces is True
+    assert (config.classifier.theta_low, config.classifier.theta_high) == (0.071228, 0.116672)
     assert config.classifier.enabled is True and config.classifier.use == "primary"
     assert Path(config.classifier.model_dir).is_absolute()  # not tied to the caller's cwd
     assert 0 < config.classifier.theta_low <= config.classifier.theta_high <= 1
+    # Plan J lần 21 (30/11): classifier alone withholds CONTEXT segments; sentence localization stays off (LOC-1).
+    assert config.policy.context_classifier_blocks is True and config.policy.localize is False
+    assert config.policy.datamarking is False  # 30/11: off in the deployed config
     assert config.links.allowlist == ['shop.example']
     assert config.audit.enabled is True
     assert config.audit.sqlite_path == "var/fox_guard.sqlite"

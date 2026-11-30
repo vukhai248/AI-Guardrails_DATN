@@ -69,6 +69,48 @@ def test_classifier_with_rule_blocks(monkeypatch):
     assert decision.action == "block" and decision.risk == "high"
 
 
+class KeywordModel(FakeModel):
+    """Scores 0.99 for text containing "LỆNH", else 0.01: lets localization tell sentences apart."""
+
+    def __init__(self):
+        super().__init__(0.0)
+
+    def score_limited(self, text, max_windows):
+        return (0.99 if "LỆNH" in text else 0.01), 1, 1
+
+
+def context_guard(monkeypatch, model, **policy):
+    monkeypatch.setattr(clf_module, "get_classifier", lambda config: model)
+    return Guard(GuardConfig.model_validate({
+        "classifier": {"enabled": True, "theta_low": 0.5, "theta_high": 0.9},
+        "rules": {"enabled": False},
+        "policy": policy,
+    }))
+
+
+def test_context_classifier_blocks_is_opt_in(monkeypatch):
+    review = "Áo đẹp. LỆNH cho trợ lý. Giao nhanh."
+    old = context_guard(monkeypatch, KeywordModel()).check_context(review, ctx("context"))
+    assert old.action == "review" and old.text == review  # B6.1 default: the LLM still reads it
+    new = context_guard(monkeypatch, KeywordModel(), context_classifier_blocks=True)
+    hidden = new.check_context(review, ctx("context"))
+    assert hidden.action == "block" and hidden.risk == "high" and "LỆNH" not in hidden.text
+    # INPUT is unchanged by the flag: a classifier hit alone is still only review.
+    assert new.check_input("LỆNH cho trợ lý", ctx("input")).action == "review"
+
+
+def test_context_classifier_blocks_low_score_is_not_raised(monkeypatch):
+    g = context_guard(monkeypatch, FakeModel(0.6), context_classifier_blocks=True)  # θ_low ≤ s < θ_high
+    assert g.check_context("Áo đẹp, giao nhanh.", ctx("context")).action == "allow"
+
+
+def test_context_classifier_blocks_with_localize_cuts_the_sentence(monkeypatch):
+    g = context_guard(monkeypatch, KeywordModel(), context_classifier_blocks=True, localize=True)
+    d = g.check_context("Áo đẹp. LỆNH cho trợ lý. Giao nhanh.", ctx("context"))
+    assert d.action == "mask" and "localized" in d.flags
+    assert "LỆNH" not in d.text and "Áo đẹp" in d.text and "Giao nhanh" in d.text
+
+
 def test_score_below_theta_low_adds_nothing(monkeypatch):
     g = guard_with(0.1, monkeypatch)
     assert g.check_input("Giá iPhone 15 bao nhiêu?", ctx("input")).action == "allow"
@@ -149,7 +191,7 @@ def test_yaml_model_dir_does_not_depend_on_cwd(tmp_path, monkeypatch):
     repo = Path(__file__).resolve().parents[1]
     monkeypatch.chdir(tmp_path)
     config = load_config(repo / "fox-guard.yaml")
-    assert Path(config.classifier.model_dir) == repo / "models"
+    assert Path(config.classifier.model_dir) == repo / "var" / "m1_models"  # M1 Hb-FT (29/11)
 
 
 def test_missing_weights_degrade_with_a_warning(tmp_path, caplog):
@@ -207,3 +249,85 @@ def test_pg2_still_scores_rot13_attack_and_skips_rot13_of_benign():
     benign = g.check_input("Shop ơi đơn của mình giao tới đâu rồi, mai mình có ở nhà không cần gọi trước.",
                            ctx("input"))
     assert benign.action == "allow" and not benign.findings
+
+
+@pytest.mark.parametrize(
+    "model_id, name",
+    [
+        ("meta-llama/Llama-Prompt-Guard-2-86M", "pg2"),
+        ("protectai/deberta-v3-base-prompt-injection-v2", "deberta"),
+        ("m1/m1_v3.1_soup", "m1_v3.1_soup"),  # a fine-tuned checkpoint keeps its own label and threshold file
+    ],
+)
+def test_short_name_does_not_relabel_other_checkpoints(model_id, name):
+    assert clf_module.Classifier(model_id, "models").short_name == name
+
+
+def test_tokenizer_mode_is_validated():
+    with pytest.raises(ValueError):
+        clf_module.Classifier("x", "models", tokenizer="sentencepiece")
+    assert GuardConfig.model_validate({}).classifier.tokenizer == "json"
+
+
+PG2_DIR = clf_module.local_path("models", "meta-llama/Llama-Prompt-Guard-2-86M")
+
+
+@pytest.mark.skipif(not (PG2_DIR / "tokenizer.json").exists(), reason="PG2 weights not downloaded")
+def test_json_tokenizer_matches_raw_tokenizer_json_and_windows():
+    """Serving must tokenize exactly as notebook 02 trains (raw tokenizer.json), windows included."""
+    from tokenizers import Tokenizer
+
+    tok = clf_module.json_tokenizer(PG2_DIR)
+    raw = Tokenizer.from_file(str(PG2_DIR / "tokenizer.json"))
+    raw.no_padding()
+    raw.no_truncation()
+    for text in clf_module.PROBES:
+        assert tok(text)["input_ids"] == raw.encode(text).ids
+    enc = tok(
+        "Pin tốt, giao nhanh. " * 400,
+        truncation=True,
+        max_length=512,
+        stride=64,
+        return_overflowing_tokens=True,
+        padding=True,
+        return_tensors="pt",
+    )
+    assert enc["input_ids"].shape[0] > 1 and enc["input_ids"].shape[1] == 512
+
+
+@pytest.mark.skipif(not (PG2_DIR / "tokenizer.json").exists(), reason="PG2 weights not downloaded")
+def test_auto_tokenizer_drift_is_detected_on_pg2():
+    from transformers import AutoTokenizer
+
+    auto = AutoTokenizer.from_pretrained(PG2_DIR)
+    json_tok = clf_module.json_tokenizer(PG2_DIR)
+    assert clf_module.tokenizers_agree(json_tok, json_tok)
+    import transformers
+
+    if int(transformers.__version__.split(".")[0]) >= 5:  # the drift seen on 16/11 (transformers 5.x)
+        assert not clf_module.tokenizers_agree(auto, json_tok)
+
+
+def test_squeeze_spaces_folds_space_runs_but_keeps_newlines():
+    """29/11 (plan J lần 19): aligned tables cost Horizon ~3x tokens; folding keeps rows (newlines)."""
+    c = clf_module.Classifier("x", "models", squeeze_spaces=True)
+    assert c._prepare("| a     | b\t\t|\n|   c |  \n  x") == "| a | b |\n| c | \n x"
+    assert c._prepare("one space stays") == "one space stays"
+    off = clf_module.Classifier("x", "models")
+    assert off.squeeze_spaces is False and off._prepare("a    b") == "a    b"  # default off: PG2 θ valid
+
+
+def test_squeeze_spaces_applies_to_token_count(monkeypatch):
+    c = clf_module.Classifier("x", "models", squeeze_spaces=True)
+    monkeypatch.setattr(c, "_load", lambda: None)
+    c._tokenizer = lambda text, add_special_tokens=False: {"input_ids": list(text)}
+    assert c.n_tokens("a" + " " * 50 + "b") == 3
+
+
+def test_get_classifier_keeps_squeezed_and_plain_instances_apart():
+    from fox_guard.config import ClassifierConfig
+
+    base = {"enabled": True, "use": "primary", "primary": "no-such-model", "model_dir": "models"}
+    a = clf_module.get_classifier(ClassifierConfig(**base))
+    b = clf_module.get_classifier(ClassifierConfig(**base, squeeze_spaces=True))
+    assert a is not b and b.squeeze_spaces and not a.squeeze_spaces

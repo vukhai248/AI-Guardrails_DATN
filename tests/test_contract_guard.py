@@ -21,9 +21,11 @@ def test_check_stations_allow_clean_text_and_return_measured_decisions(station):
     assert decision.action == "allow"
     assert decision.risk == "low"
     assert decision.findings == decision.flags == []
-    # PG2 weights are local only (gitignored): without them (CI) INPUT/CONTEXT run degraded, never block.
-    has_model = (guard.config.classifier.model_dir and
-                 (Path(guard.config.classifier.model_dir) / "meta-llama-Llama-Prompt-Guard-2-86M").exists())
+    # Classifier weights are local only (gitignored): without them (CI) INPUT/CONTEXT run degraded, never block.
+    from fox_guard.detectors.classifier import local_path
+
+    clf = guard.config.classifier
+    has_model = bool(clf.model_dir) and (local_path(clf.model_dir, clf.primary) / "config.json").exists()
     expect_degraded = station in guard.config.classifier.stations and not has_model
     assert decision.degraded is expect_degraded
     assert len(decision.reasons) == int(expect_degraded)

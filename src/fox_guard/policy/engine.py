@@ -44,8 +44,14 @@ def merge_risk(findings: list[Finding]) -> str:
 
 
 def decide(station: str, findings: list[Finding], text: str, pii_changed: bool, link_edited: bool,
-           texts: PolicyTexts) -> Verdict:
+           texts: PolicyTexts, context_classifier_blocks: bool = False) -> Verdict:
     risk = merge_risk(findings)
+    if (station == "context" and context_classifier_blocks and risk == "medium"
+            and any(f.detector.startswith("classifier:") and f.severity == "medium" for f in findings)):
+        # Opt-in (plan J lần 21, 29/11): with an M1 whose clean-document FPR is low (BIPIA 0.7 %,
+        # LLMail 0 %), a classifier score >= theta_high alone withholds the CONTEXT segment, since a
+        # `review` there still hands the text to the LLM. INPUT keeps B6.1 (classifier alone = review).
+        risk = "high"
     detectors = {f.detector for f in findings}
     if station == "input":
         if risk == "high":
