@@ -7,8 +7,10 @@ data/processed/finetune/v3/README.md and the review/ files; they need a GPU or a
 import json
 
 import pytest
-from scripts.finetune_data import build_v3 as B
-from scripts.finetune_data import config as C
+
+pytest.importorskip("pandas")  # scripts.finetune_data needs pandas; CI installs only light extras
+from scripts.finetune_data import build_v3 as B  # noqa: E402
+from scripts.finetune_data import config as C  # noqa: E402
 
 PATH = B.OUT / f"{B.NAME}.parquet"
 FROZEN = {

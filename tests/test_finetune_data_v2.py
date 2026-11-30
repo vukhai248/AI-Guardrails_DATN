@@ -7,8 +7,10 @@ Build: `python -X utf8 -m scripts.finetune_data.augment_v2`.
 import json
 
 import pytest
-from scripts.finetune_data import augment_v2 as A
-from scripts.finetune_data import config as C
+
+pytest.importorskip("pandas")  # scripts.finetune_data needs pandas; CI installs only light extras
+from scripts.finetune_data import augment_v2 as A  # noqa: E402
+from scripts.finetune_data import config as C  # noqa: E402
 
 PATH = A.OUT / f"{A.NAME}.parquet"
 pytestmark = pytest.mark.skipif(not (PATH.exists() and A.V1.exists()), reason="v1/v2 datasets not built here")
