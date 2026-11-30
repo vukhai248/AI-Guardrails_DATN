@@ -18,6 +18,7 @@ Dữ liệu không commit; mọi thứ tái tạo được từ tệp gốc bằ
 | **v1** | `processed/finetune/v1/fox_pg2_v1.{parquet,csv}` | 8.680 | Bản gốc (16/11/2026) | `scripts.finetune_data.build` | M1-v1, M1-v2 |
 | **v2** | `processed/finetune/v2/fox_pg2_v2.{parquet,csv}` | 9.952 | +1.272 dòng train (E3, 24/11/2026): bỏ dấu 503, teencode 503 (đối xứng hai nhãn), cặp tối thiểu 266. Val/test giữ nguyên | `scripts.finetune_data.augment_v2` | (chưa) |
 | **v3** | `processed/finetune/v3/fox_pg2_v3.parquet` | 16.875 | v1 làm sạch + 10 nguồn mới (26/11/2026): train 14.401 (vô hại 64%), val mới, test = test v1; thêm test v3 1.150 dòng ở file riêng `fox_pg2_v3_test_v3.parquet`. Cổng G1–G7 trong README v3; plan `docs/plans/J-du-lieu-v3.md`. Kèm 2 bộ đánh giá giữ riêng ở `processed/eval_extra/` | `scripts.finetune_data.build_v3` | (chưa) |
+| **v3.1** | `processed/finetune/v3.1/fox_pg2_v3.1.parquet` | 17.457 | v3 + sửa lỗ hổng tìm thấy khi chấm E1 (26/11/2026): G2 bỏ dấu câu, hard negative guard-spec tối đa 6 dòng mỗi khung, +278 câu tấn công ghi đè / hỏi bí mật ngắn (Lakera Gandalf qua file guard-spec), cổng G8 mới. Train 14.979, test v3 1.038 dòng (`fox_pg2_v3.1_test_v3.parquet`). Plan J §11 lần 10 | `scripts.finetune_data.build_v3` (`VERSION = "v3.1"`) | (chưa) |
 
 Mỗi thư mục có `README.md` riêng (ngày dựng, SHA-256, thống kê, cách dựng); README của v2 do script sinh tự động. Thêm phiên bản mới thì tạo thư mục `v<N+1>/`, không ghi đè phiên bản cũ. Các cột chung mô tả ở dưới; v2 thêm `variant` và `parent_id`.
 

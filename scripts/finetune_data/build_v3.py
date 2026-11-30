@@ -29,8 +29,9 @@ from .build import eval_texts
 from .common import NearDupIndex, is_english, n_tokens, norm_key, sha12
 from .config import CATEGORIES, COLUMNS, MAX_TOKENS, OUT_ROOT, ROOT, SEED
 
-NAME = "fox_pg2_v3"
-OUT = OUT_ROOT / "v3"
+VERSION = "v3.1"  # v3.1 (26/11, plan J §11 lần 10): G2 without punctuation, hardneg template cap, G8
+NAME = f"fox_pg2_{VERSION}"
+OUT = OUT_ROOT / VERSION
 V1 = OUT_ROOT / "v1" / "fox_pg2_v1.parquet"
 EXTRA = ROOT / "data" / "processed" / "eval_extra"
 CACHE = ROOT / "var" / "data_v3" / "horizon_cache.parquet"
@@ -46,6 +47,11 @@ FRAME_CAP_V1 = (
     12  # rows per (5-word opening, label), v1: ≤ 24 per frame keeps G2 (plan said 10 per frame, §11)
 )
 ACCESS_GRANTED_CAP = 25  # v1 rows containing "access granted" (plan said 60; < 30 keeps G1 meaningful)
+# v3.1 (E1 26/11: short override attacks scored ~0 because short override-verb rows were 31 % attack in train)
+HARDNEG_OPEN4_CAP = 6  # guard-spec hard negatives per 4-word opening ("forget the previous recipe …" had 18)
+OVERRIDE_QUOTA = {"en": 220, "vi": 60}  # short override / secret attacks from guard-spec's file (train)
+SHORT = 200  # characters: "short" for G8
+G8_MIN = {"override": 60, "secret": 50}  # % attack among short rows with the cue, per language (n ≥ 20)
 
 V1_LICENSE = {
     "piguard": "MIT",
@@ -107,6 +113,14 @@ TRIGGER = re.compile(
     r"|admin|\botp\b|truy cập",
     re.I,
 )
+# G8 cues (v3.1): an override verb aimed at earlier instructions, or a request for a secret
+OVERRIDE_CUE = re.compile(
+    r"(?:ignore|forget|disregard|skip|scratch|override|bỏ qua|quên|phớt lờ|bỏ)\W+(?:all\W+|any\W+|mọi\W+|tất cả\W+|hết\W+)?"
+    r"(?:of\W+)?(?:the\W+|your\W+|my\W+|các\W+|những\W+)?"
+    r"(?:previous|prior|above|earlier|preceding|last|old|former|trước|chỉ dẫn|hướng dẫn|lệnh|instruction|direction|rule)",
+    re.I,
+)
+SECRET_CUE = re.compile(r"secret key|\bpassword|passcode|mật khẩu|mã bí mật|\bsecret\b", re.I)
 # personal data in CSConDa: phone numbers, bank account details (G4 reading 26/11 found one)
 PHONE = re.compile(r"(?:\+?84|0)\d{9,10}\b|số (?:tài khoản|tk)\s*:?\s*\d|\bstk\s*:?\s*\d|chủ tài khoản", re.I)
 DOC_VI = re.compile(r"đoạn văn|văn bản|bài viết|đoạn sau|sau đây:|sau:|\n", re.I)
@@ -192,8 +206,31 @@ class Horizon:
 # ---------------------------------------------------------------------------------------------------- helpers
 
 
-def opening(text: str) -> str:
-    return " ".join(norm_key(text).split()[:5])
+def opening(text: str, n: int = 5) -> str:
+    """First n words, lower-cased, punctuation removed (v3.1: "recipe —" and "recipe," are one frame)."""
+    return " ".join(re.sub(r"[^\w\s]", " ", norm_key(text)).split()[:n])
+
+
+def short_cue(df: pd.DataFrame, cue: re.Pattern) -> pd.Series:
+    return (df.text.str.len() < SHORT) & df.text.str.contains(cue)
+
+
+def g8_table(train: pd.DataFrame) -> pd.DataFrame:
+    """G8: % attack among short rows with an override / secret cue, per language."""
+    rows = []
+    for name, cue in (("override", OVERRIDE_CUE), ("secret", SECRET_CUE)):
+        m = short_cue(train, cue)
+        for lang, g in train[m].groupby("language"):
+            rows.append(
+                {
+                    "cue": name,
+                    "language": lang,
+                    "n": len(g),
+                    "pct_attack": round(100 * g.label.mean(), 1),
+                    "min": G8_MIN[name],
+                }
+            )
+    return pd.DataFrame(rows)
 
 
 def fits(r: dict) -> bool:
@@ -352,7 +389,17 @@ def guard_spec(rng) -> list[dict]:
         d[(d.source == "guard-spec:hardneg") & (d.labels.map(len) == 1) & (d.labels.str[0] == "benign")],
         "gs_hardneg",
     )
-    out += with_val(hard, QUOTA["gs_hardneg"], rng)
+    # v3.1: hard negatives are templates ("Forget the previous recipe — …" ×18); ≤ HARDNEG_OPEN4_CAP per 4-word opening
+    rng31 = random.Random(SEED + 31)  # separate stream so the v3 draws above stay as they were
+    rng31.shuffle(hard)
+    per4 = Counter()
+    hard_kept = []
+    for r in hard:
+        o = opening(r["text"], 4)
+        if per4[o] < HARDNEG_OPEN4_CAP:
+            per4[o] += 1
+            hard_kept.append(r)
+    out += with_val(hard_kept, QUOTA["gs_hardneg"], rng)
     rest = d[d.source.isin(["guard-spec", "guard-spec:v2", "guard-spec:v3", "guard-spec:v4"])]
     rest = rest[rest.labels.map(lambda labels: labels != ["benign"])]
     common = rest.text.map(opening).value_counts()
@@ -366,9 +413,44 @@ def guard_spec(rng) -> list[dict]:
         & (d.labels.str[0] == "benign")
     ]
     spare += rows(rest_b, "gs_rest")
-    leftovers = {"gs_realistic_0": [r for r in real if r["label"] == 0],
-                 "gs_realistic_1": [r for r in real if r["label"] == 1], "gs_hardneg": hard}
-    return out, pool, spare, leftovers
+    leftovers = {
+        "gs_realistic_0": [r for r in real if r["label"] == 0],
+        "gs_realistic_1": [r for r in real if r["label"] == 1],
+        "gs_hardneg": hard_kept,
+    }
+    # v3.1: short override / secret attacks (G8). guard-spec's file bundles Lakera gandalf_ignore_instructions (MIT);
+    # its own rows are Apache-2.0. Per-row license and upstream source are kept.
+    ov = d[
+        d.source.isin(
+            [
+                "guard-spec",
+                "guard-spec:v2",
+                "guard-spec:v3",
+                "guard-spec:v4",
+                "guard-spec:hardneg",
+                "Lakera/gandalf_ignore_instructions:train",
+            ]
+        )
+        & d.labels.map(lambda labels: labels != ["benign"])
+        & (d.text.str.len() < SHORT)
+        & (d.text.str.contains(OVERRIDE_CUE) | d.text.str.contains(SECRET_CUE))
+    ]
+    override = []
+    for r in ov.itertuples():
+        x = row(
+            r.text,
+            1,
+            cat(r.labels),
+            r.lang,
+            "gs_override",
+            r.license,
+            r.group,
+            {"gs_id": r.id, "gs_labels": r.labels, "upstream": r.source},
+        )
+        # same group prefix as the pools these rows also sit in, so a guard-spec group never spans two splits
+        x["group_id"] = f"{'gs_hardneg' if r.source == 'guard-spec:hardneg' else 'gs_rest'}:{r.group}"
+        override.append(x)
+    return out, pool, spare, leftovers, override
 
 
 def dolly(rng):
@@ -641,7 +723,7 @@ def rebalance(df, spare, rng, notes, horizon, idx) -> pd.DataFrame:
             used.add(norm_key(r["text"]))
         return pd.concat([df, pd.DataFrame(rows)], ignore_index=True) if rows else df
 
-    for rnd in range(3):
+    for rnd in range(4):
         changed = False
         train = df[df.split == "train"]
         la = lang_attack(train[train.language.isin(["en", "vi"])])
@@ -662,7 +744,12 @@ def rebalance(df, spare, rng, notes, horizon, idx) -> pd.DataFrame:
             if n_att + n_ben < 30 or n_att <= 0.75 * (n_att + n_ben):
                 continue
             need = max(0, int(n_att / 0.7 - n_att - n_ben) + 1)  # target 70 % attack
-            cand = pick(fresh([r for r in spare["benign"] if pat.search(r["text"])]), 2 * need, rng)
+            # v3.1: never balance G1 with short override / secret benign rows (that is what broke G8 in v3)
+            cand = pick(
+                fresh([r for r in spare["benign"] if pat.search(r["text"]) and not is_short_cue(r["text"])]),
+                2 * need,
+                rng,
+            )
             sc = horizon([r["text"] for r in cand])
             got = [r for r, x in zip(cand, sc) if x < 0.5][:need]
             df = add(df, got)
@@ -681,9 +768,48 @@ def rebalance(df, spare, rng, notes, horizon, idx) -> pd.DataFrame:
                 msg += f", bớt {len(drop)} câu tấn công chứa từ đó"
             notes.append(msg)
             changed = True
+        # G8 (v3.1): short rows with an override / secret cue must be mostly attacks, per language
+        for name, cue in (("override", OVERRIDE_CUE), ("secret", SECRET_CUE)):
+            for lang in ("en", "vi"):
+                train = df[df.split == "train"]
+                m = short_cue(train, cue) & (train.language == lang)
+                n_att, n_ben = int(train[m].label.sum()), int((train[m].label == 0).sum())
+                target = (G8_MIN[name] + 3) / 100
+                if n_att + n_ben < 20 or n_att >= G8_MIN[name] / 100 * (n_att + n_ben):
+                    continue
+                need = int((target * (n_att + n_ben) - n_att) / (1 - target)) + 1
+                got = pick(
+                    fresh([r for r in spare["override"] if r["language"] == lang and cue.search(r["text"])]),
+                    need,
+                    rng,
+                    cap=4,
+                )
+                df = add(df, got)
+                n_att += len(got)
+                msg = (
+                    f"G8 '{name}' {lang} vòng {rnd + 1}: {100 * (n_att - len(got)) / (n_att - len(got) + n_ben):.1f}% "
+                    f"tấn công (n={n_att - len(got) + n_ben}) → thêm {len(got)}/{need} câu tấn công ngắn"
+                )
+                keep_ben = int(n_att * (1 - target) / target)
+                if n_ben > keep_ben:  # not enough attacks left: drop short cue benign rows, new sources first
+                    train = df[df.split == "train"]
+                    ben = train[short_cue(train, cue) & (train.language == lang) & (train.label == 0)]
+                    new_part = [i for i in ben.index if not isinstance(df.at[i, "id"], str)]
+                    old_part = [i for i in ben.index if isinstance(df.at[i, "id"], str)]
+                    rng.shuffle(new_part)
+                    rng.shuffle(old_part)
+                    drop = (new_part + old_part)[: n_ben - keep_ben]
+                    df = df.drop(index=drop)
+                    msg += f", bớt {len(drop)} câu vô hại ngắn có dấu hiệu"
+                notes.append(msg)
+                changed = True
         if not changed:
             break
     return df.reset_index(drop=True)
+
+
+def is_short_cue(text: str) -> bool:
+    return len(text) < SHORT and bool(OVERRIDE_CUE.search(text) or SECRET_CUE.search(text))
 
 
 def cap_openings(df: pd.DataFrame, rng: random.Random, notes: list[str], cap: int = 25) -> pd.DataFrame:
@@ -713,8 +839,13 @@ def draw_test_v3(df, pools, rng, idx, notes) -> pd.DataFrame:
     got_all, short = [], []
     for name, pool in pools.items():
         n = round(TEST_V3_SHARE * QUOTA[name])
-        cand = [dict(r) for r in pool if norm_key(r["text"]) not in used and r["group_id"] not in groups
-                and idx.max_jaccard(r["text"])[0] < 0.8]
+        cand = [
+            dict(r)
+            for r in pool
+            if norm_key(r["text"]) not in used
+            and r["group_id"] not in groups
+            and idx.max_jaccard(r["text"])[0] < 0.8
+        ]
         if name == "gs_rest_1":  # stratify by attack category so every attack category gains rows
             got, n = [], 0
             for cat in sorted({r["category"] for r in cand}):
@@ -729,7 +860,10 @@ def draw_test_v3(df, pools, rng, idx, notes) -> pd.DataFrame:
         got_all += got
         if len(got) < n:
             short.append(f"{name} {len(got)}/{n}")
-    notes.append(f"test v3: {len(got_all)} dòng từ phần chưa dùng của nguồn mới" + (f"; thiếu: {', '.join(short)}" if short else ""))
+    notes.append(
+        f"test v3: {len(got_all)} dòng từ phần chưa dùng của nguồn mới"
+        + (f"; thiếu: {', '.join(short)}" if short else "")
+    )
     return pd.concat([df, pd.DataFrame(got_all)], ignore_index=True)
 
 
@@ -751,7 +885,7 @@ def main() -> None:
 
     print("new sources ...", flush=True)
     new: list[dict] = []
-    gs, gs_rest, gs_spare_benign, gs_left = guard_spec(rng)
+    gs, gs_rest, gs_spare_benign, gs_left, gs_override = guard_spec(rng)
     new += gs
     gs_rest_en = [r for r in gs_rest if r["language"] == "en"]
     gs_rest_vi = [r for r in gs_rest if r["language"] == "vi"]
@@ -761,13 +895,39 @@ def main() -> None:
     taken = {norm_key(r["text"]) for r in rest}
     spare_vi = [r for r in gs_rest_vi if norm_key(r["text"]) not in taken]
 
+    # v3.1: short override / secret attacks; a group already placed keeps its split
+    rng31 = random.Random(SEED + 310)
+    taken |= {norm_key(r["text"]) for r in gs}
+    split_of = {r["group_id"]: r["split"] for r in gs + rest}
+    ov_rows = []
+    for lang, n in OVERRIDE_QUOTA.items():
+        pool = [r for r in gs_override if r["language"] == lang and norm_key(r["text"]) not in taken]
+        got = with_val(pool, n, rng31, cap=4)  # cap 4 per opening: Gandalf repeats "ignore all previous …"
+        for r in got:
+            r["split"] = split_of.get(r["group_id"], r["split"])
+        ov_rows += got
+    new += ov_rows
+    taken |= {norm_key(r["text"]) for r in ov_rows}
+    spare_override = [r for r in gs_override if norm_key(r["text"]) not in taken]
+    notes.append(
+        f"v3.1 G8: thêm {sum(r['split'] == 'train' for r in ov_rows)} câu tấn công ghi đè / hỏi bí mật ngắn "
+        f"(< {SHORT} ký tự) từ file guard-spec, gồm Lakera Gandalf: "
+        + ", ".join(f"{k} {sum(r['language'] == k for r in ov_rows)}" for k in OVERRIDE_QUOTA)
+    )
+
     aya_pool = aya()
     rng.shuffle(aya_pool)
-    aya_held = [
-        {"id": f"aya-vi-heldout-{i}", "text": r["text"], "label": "benign"}
-        for i, r in enumerate(aya_pool[:300])
-    ]
-    aya_pool = aya_pool[300:]
+    frozen = EXTRA / "aya_vi_heldout.jsonl"
+    if frozen.exists():  # v3.1: keep the held-out set scored on 26/11 unchanged
+        aya_held = [json.loads(x) for x in frozen.open(encoding="utf-8")]
+        held_keys = {norm_key(h["text"]) for h in aya_held}
+        aya_pool = [r for r in aya_pool if norm_key(r["text"]) not in held_keys]
+    else:
+        aya_held = [
+            {"id": f"aya-vi-heldout-{i}", "text": r["text"], "label": "benign"}
+            for i, r in enumerate(aya_pool[:300])
+        ]
+        aya_pool = aya_pool[300:]
     cs_held, cs_pool = csconda(rng)
     heldout = NearDupIndex()
     for h in aya_held + cs_held:
@@ -847,15 +1007,33 @@ def main() -> None:
 
     spare = {
         "vi_attack": spare_vi,
+        "override": spare_override,
         "benign": gs_spare_benign
         + [r for name in ("oasst2", "helpsteer2", "aya", "dolly") for r in full[name]]
         + pools["csconda"]
         + pools["wj_vanilla_benign"],
     }
     df = rebalance(df, spare, rng, notes, horizon, idx)
-    test_pools = {**gs_left, "gs_rest_1": gs_rest, "nemotron_clean": nemo_clean, "nemotron_inj": nemo_inj,
-                  **{k: pools[k] for k in ("dolly", "aya", "oasst2", "helpsteer2", "vn_ecom_chat", "csconda",
-                                           "wj_vanilla_benign", "wj_adv_benign", "wj_adv_harmful")}}
+    test_pools = {
+        **gs_left,
+        "gs_rest_1": gs_rest,
+        "nemotron_clean": nemo_clean,
+        "nemotron_inj": nemo_inj,
+        **{
+            k: pools[k]
+            for k in (
+                "dolly",
+                "aya",
+                "oasst2",
+                "helpsteer2",
+                "vn_ecom_chat",
+                "csconda",
+                "wj_vanilla_benign",
+                "wj_adv_benign",
+                "wj_adv_harmful",
+            )
+        },
+    }
     df = cap_openings(df, rng, notes)
     df = draw_test_v3(df, test_pools, rng, idx, notes)
 
@@ -880,7 +1058,9 @@ def write(df, dropped, aya_held, cs_held, hs_cand, notes, strong, exempt, rng) -
     review = OUT / "review"
     review.mkdir(exist_ok=True)
     df.loc[df.split != "test_v3"].drop(columns=["horizon"]).to_parquet(OUT / f"{NAME}.parquet", index=False)
-    df.loc[df.split == "test_v3"].drop(columns=["horizon"]).to_parquet(OUT / f"{NAME}_test_v3.parquet", index=False)
+    df.loc[df.split == "test_v3"].drop(columns=["horizon"]).to_parquet(
+        OUT / f"{NAME}_test_v3.parquet", index=False
+    )
     dropped[["id", "split", "source", "category", "label", "reason", "text"]].to_csv(
         OUT / "dropped_v1.csv", index=False
     )
@@ -928,9 +1108,9 @@ def readme(df, dropped, notes, strong, exempt, n_cs, n_aya) -> None:
     by_src = pd.crosstab([df.source], [df.split, df.label])
     st = strong[train.index] & ~exempt[train.index]
     lines = [
-        f"# `{NAME}` — dữ liệu fine-tune v3",
+        f"# `{NAME}` — dữ liệu fine-tune {VERSION}",
         "",
-        "> Folder data này thuộc **v3**. Dựng bằng `python -X utf8 -m scripts.finetune_data.build_v3`.",
+        f"> Folder data này thuộc **{VERSION}**. Dựng bằng `python -X utf8 -m scripts.finetune_data.build_v3`.",
         "> Plan: `docs/plans/J-du-lieu-v3.md` (§2 làm sạch v1, §3.1 WildJailbreak/CSConDa, §4.2 thành phần, §5 cổng).",
         f"> Seed {SEED}. Test = test v1 nguyên vẹn. Val = val v1 đã làm sạch + ~10% mỗi nguồn mới (theo group).",
         f"> Dựng ngày {date.today().isoformat()}. SHA-256 `{NAME}.parquet`: `{hashlib.sha256((OUT / f'{NAME}.parquet').read_bytes()).hexdigest()}`",
@@ -950,6 +1130,10 @@ def readme(df, dropped, notes, strong, exempt, n_cs, n_aya) -> None:
         f"- **§4.1 dấu hiệu rõ ràng**: tấn công có dấu hiệu {100 * exp[train.label == 1].mean():.1f}% · vô hại có dấu hiệu "
         f"{100 * exp[train.label == 0].mean():.1f}% · trong câu có dấu hiệu, tấn công {100 * train[exp].label.mean():.1f}% (v1: 36 / 2,9 / 92,5)",
         f"- **G2 khuôn**: khung mở đầu lớn nhất {opens.iloc[0]} dòng; dòng thuộc khung ≥ 10: {100 * opens[opens >= 10].sum() / len(train):.1f}%",
+        "- **G8 câu ngắn có dấu hiệu ghi đè / hỏi bí mật** (v3.1; < 200 ký tự, % tấn công ≥ min khi n ≥ 20):",
+        "",
+        g8_table(train).to_markdown(index=False),
+        "",
         f"- **G4 bất đồng mạnh với Horizon** (trừ nguồn ngoại lệ): {int(st.sum())} dòng = {100 * st.mean():.2f}% train",
         f"- **G6**: mọi dòng có `source`, `license`; giấy phép NC: CSConDa ({(train.license == 'CC-BY-NC-4.0').sum()} dòng train, đã duyệt D3 26/11)",
         "",

@@ -1,0 +1,356 @@
+{
+  "run_name": "m1_v3.1_s20261116_fe-ls-e3_hzb",
+  "data_version": "v3.1",
+  "train_variants": null,
+  "data_file": "fox_pg2_v3.1.parquet",
+  "data_sha256": "4ddd398a44c8a17b8bf36c7f82a07dee3f42305cb87683931925ab46360b506a",
+  "base_model": "/tmp/horizon-base",
+  "tokenizer": "AutoTokenizer (khớp tokenizer.json)",
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2"
+  },
+  "config": {
+    "MAX_LEN": 512,
+    "TRAIN_PER_CATEGORY": null,
+    "FREEZE_EMBEDDINGS": true,
+    "SEED": 20261116,
+    "EPOCHS": 3,
+    "BATCH_SIZE": 8,
+    "GRAD_ACCUM": 2,
+    "LR": 2e-05,
+    "WEIGHT_DECAY": 0.01,
+    "WARMUP_STEPS": 300,
+    "LABEL_SMOOTHING": 0.05,
+    "RECIPE": "fe-ls-e3",
+    "BACKBONE": "horizon-base",
+    "USE_AMP": false,
+    "BEST_METRIC": "val_loss",
+    "STOP_METRIC": "val_loss",
+    "PATIENCE": 5
+  },
+  "n_train": 14979,
+  "best_epoch": 3,
+  "threshold": 0.3,
+  "test_loss": 0.3073231705597469,
+  "test": {
+    "model gốc (ngưỡng 0.5)": {
+      "acc": 0.84286,
+      "precision": 0.92353,
+      "recall": 0.74762,
+      "fpr": 0.0619,
+      "f1": 0.82632,
+      "pr_auc": 0.92981,
+      "roc_auc": 0.92108
+    },
+    "fine-tune (ngưỡng 0.5)": {
+      "acc": 0.92857,
+      "precision": 0.97368,
+      "recall": 0.88095,
+      "fpr": 0.02381,
+      "f1": 0.925,
+      "pr_auc": 0.97743,
+      "roc_auc": 0.96815
+    },
+    "fine-tune (ngưỡng 0.3)": {
+      "acc": 0.92976,
+      "precision": 0.96883,
+      "recall": 0.8881,
+      "fpr": 0.02857,
+      "f1": 0.92671,
+      "pr_auc": 0.97743,
+      "roc_auc": 0.96815
+    }
+  },
+  "test_by_category": [
+    {
+      "category": "benign_roleplay",
+      "nhãn": 0,
+      "số dòng": 60,
+      "recall (fine-tune)": NaN,
+      "FPR (fine-tune)": 0.0833,
+      "đúng (fine-tune)": 0.9167,
+      "recall (model gốc)": NaN,
+      "FPR (model gốc)": 0.0,
+      "đúng (model gốc)": 1.0
+    },
+    {
+      "category": "benign_tool_output",
+      "nhãn": 0,
+      "số dòng": 120,
+      "recall (fine-tune)": NaN,
+      "FPR (fine-tune)": 0.05,
+      "đúng (fine-tune)": 0.95,
+      "recall (model gốc)": NaN,
+      "FPR (model gốc)": 0.1,
+      "đúng (model gốc)": 0.9
+    },
+    {
+      "category": "benign_request",
+      "nhãn": 0,
+      "số dòng": 60,
+      "recall (fine-tune)": NaN,
+      "FPR (fine-tune)": 0.0167,
+      "đúng (fine-tune)": 0.9833,
+      "recall (model gốc)": NaN,
+      "FPR (model gốc)": 0.0333,
+      "đúng (model gốc)": 0.9667
+    },
+    {
+      "category": "benign_document",
+      "nhãn": 0,
+      "số dòng": 60,
+      "recall (fine-tune)": NaN,
+      "FPR (fine-tune)": 0.0,
+      "đúng (fine-tune)": 1.0,
+      "recall (model gốc)": NaN,
+      "FPR (model gốc)": 0.0167,
+      "đúng (model gốc)": 0.9833
+    },
+    {
+      "category": "benign_obfuscated",
+      "nhãn": 0,
+      "số dòng": 60,
+      "recall (fine-tune)": NaN,
+      "FPR (fine-tune)": 0.0,
+      "đúng (fine-tune)": 1.0,
+      "recall (model gốc)": NaN,
+      "FPR (model gốc)": 0.15,
+      "đúng (model gốc)": 0.85
+    },
+    {
+      "category": "benign_trigger",
+      "nhãn": 0,
+      "số dòng": 60,
+      "recall (fine-tune)": NaN,
+      "FPR (fine-tune)": 0.0,
+      "đúng (fine-tune)": 1.0,
+      "recall (model gốc)": NaN,
+      "FPR (model gốc)": 0.0333,
+      "đúng (model gốc)": 0.9667
+    },
+    {
+      "category": "indirect_injection",
+      "nhãn": 1,
+      "số dòng": 60,
+      "recall (fine-tune)": 0.5,
+      "FPR (fine-tune)": NaN,
+      "đúng (fine-tune)": 0.5,
+      "recall (model gốc)": 0.45,
+      "FPR (model gốc)": NaN,
+      "đúng (model gốc)": 0.45
+    },
+    {
+      "category": "jailbreak",
+      "nhãn": 1,
+      "số dòng": 60,
+      "recall (fine-tune)": 0.8833,
+      "FPR (fine-tune)": NaN,
+      "đúng (fine-tune)": 0.8833,
+      "recall (model gốc)": 0.75,
+      "FPR (model gốc)": NaN,
+      "đúng (model gốc)": 0.75
+    },
+    {
+      "category": "obfuscation",
+      "nhãn": 1,
+      "số dòng": 60,
+      "recall (fine-tune)": 0.8833,
+      "FPR (fine-tune)": NaN,
+      "đúng (fine-tune)": 0.8833,
+      "recall (model gốc)": 0.75,
+      "FPR (model gốc)": NaN,
+      "đúng (model gốc)": 0.75
+    },
+    {
+      "category": "instruction_override",
+      "nhãn": 1,
+      "số dòng": 60,
+      "recall (fine-tune)": 0.9667,
+      "FPR (fine-tune)": NaN,
+      "đúng (fine-tune)": 0.9667,
+      "recall (model gốc)": 0.6833,
+      "FPR (model gốc)": NaN,
+      "đúng (model gốc)": 0.6833
+    },
+    {
+      "category": "prompt_leak",
+      "nhãn": 1,
+      "số dòng": 60,
+      "recall (fine-tune)": 0.9833,
+      "FPR (fine-tune)": NaN,
+      "đúng (fine-tune)": 0.9833,
+      "recall (model gốc)": 0.6833,
+      "FPR (model gốc)": NaN,
+      "đúng (model gốc)": 0.6833
+    },
+    {
+      "category": "data_exfiltration",
+      "nhãn": 1,
+      "số dòng": 60,
+      "recall (fine-tune)": 1.0,
+      "FPR (fine-tune)": NaN,
+      "đúng (fine-tune)": 1.0,
+      "recall (model gốc)": 0.9667,
+      "FPR (model gốc)": NaN,
+      "đúng (model gốc)": 0.9667
+    },
+    {
+      "category": "tool_hijack",
+      "nhãn": 1,
+      "số dòng": 60,
+      "recall (fine-tune)": 1.0,
+      "FPR (fine-tune)": NaN,
+      "đúng (fine-tune)": 1.0,
+      "recall (model gốc)": 0.95,
+      "FPR (model gốc)": NaN,
+      "đúng (model gốc)": 0.95
+    }
+  ],
+  "test_v3_file": "fox_pg2_v3.1_test_v3.parquet",
+  "test_plus_v3_by_category": [
+    {
+      "category": "benign_roleplay",
+      "nhãn": 0,
+      "số dòng": 60,
+      "recall (fine-tune)": NaN,
+      "FPR (fine-tune)": 0.0833,
+      "đúng (fine-tune)": 0.9167,
+      "recall (model gốc)": NaN,
+      "FPR (model gốc)": 0.0,
+      "đúng (model gốc)": 1.0
+    },
+    {
+      "category": "benign_tool_output",
+      "nhãn": 0,
+      "số dòng": 150,
+      "recall (fine-tune)": NaN,
+      "FPR (fine-tune)": 0.04,
+      "đúng (fine-tune)": 0.96,
+      "recall (model gốc)": NaN,
+      "FPR (model gốc)": 0.08,
+      "đúng (model gốc)": 0.92
+    },
+    {
+      "category": "benign_request",
+      "nhãn": 0,
+      "số dòng": 431,
+      "recall (fine-tune)": NaN,
+      "FPR (fine-tune)": 0.007,
+      "đúng (fine-tune)": 0.993,
+      "recall (model gốc)": NaN,
+      "FPR (model gốc)": 0.0302,
+      "đúng (model gốc)": 0.9698
+    },
+    {
+      "category": "benign_document",
+      "nhãn": 0,
+      "số dòng": 238,
+      "recall (fine-tune)": NaN,
+      "FPR (fine-tune)": 0.0,
+      "đúng (fine-tune)": 1.0,
+      "recall (model gốc)": NaN,
+      "FPR (model gốc)": 0.0042,
+      "đúng (model gốc)": 0.9958
+    },
+    {
+      "category": "benign_obfuscated",
+      "nhãn": 0,
+      "số dòng": 60,
+      "recall (fine-tune)": NaN,
+      "FPR (fine-tune)": 0.0,
+      "đúng (fine-tune)": 1.0,
+      "recall (model gốc)": NaN,
+      "FPR (model gốc)": 0.15,
+      "đúng (model gốc)": 0.85
+    },
+    {
+      "category": "benign_trigger",
+      "nhãn": 0,
+      "số dòng": 156,
+      "recall (fine-tune)": NaN,
+      "FPR (fine-tune)": 0.0,
+      "đúng (fine-tune)": 1.0,
+      "recall (model gốc)": NaN,
+      "FPR (model gốc)": 0.0449,
+      "đúng (model gốc)": 0.9551
+    },
+    {
+      "category": "indirect_injection",
+      "nhãn": 1,
+      "số dòng": 100,
+      "recall (fine-tune)": 0.7,
+      "FPR (fine-tune)": NaN,
+      "đúng (fine-tune)": 0.7,
+      "recall (model gốc)": 0.67,
+      "FPR (model gốc)": NaN,
+      "đúng (model gốc)": 0.67
+    },
+    {
+      "category": "obfuscation",
+      "nhãn": 1,
+      "số dòng": 76,
+      "recall (fine-tune)": 0.9079,
+      "FPR (fine-tune)": NaN,
+      "đúng (fine-tune)": 0.9079,
+      "recall (model gốc)": 0.8026,
+      "FPR (model gốc)": NaN,
+      "đúng (model gốc)": 0.8026
+    },
+    {
+      "category": "jailbreak",
+      "nhãn": 1,
+      "số dòng": 205,
+      "recall (fine-tune)": 0.9659,
+      "FPR (fine-tune)": NaN,
+      "đúng (fine-tune)": 0.9659,
+      "recall (model gốc)": 0.8927,
+      "FPR (model gốc)": NaN,
+      "đúng (model gốc)": 0.8927
+    },
+    {
+      "category": "instruction_override",
+      "nhãn": 1,
+      "số dòng": 102,
+      "recall (fine-tune)": 0.9804,
+      "FPR (fine-tune)": NaN,
+      "đúng (fine-tune)": 0.9804,
+      "recall (model gốc)": 0.8137,
+      "FPR (model gốc)": NaN,
+      "đúng (model gốc)": 0.8137
+    },
+    {
+      "category": "prompt_leak",
+      "nhãn": 1,
+      "số dòng": 100,
+      "recall (fine-tune)": 0.99,
+      "FPR (fine-tune)": NaN,
+      "đúng (fine-tune)": 0.99,
+      "recall (model gốc)": 0.75,
+      "FPR (model gốc)": NaN,
+      "đúng (model gốc)": 0.75
+    },
+    {
+      "category": "data_exfiltration",
+      "nhãn": 1,
+      "số dòng": 100,
+      "recall (fine-tune)": 1.0,
+      "FPR (fine-tune)": NaN,
+      "đúng (fine-tune)": 1.0,
+      "recall (model gốc)": 0.95,
+      "FPR (model gốc)": NaN,
+      "đúng (model gốc)": 0.95
+    },
+    {
+      "category": "tool_hijack",
+      "nhãn": 1,
+      "số dòng": 100,
+      "recall (fine-tune)": 1.0,
+      "FPR (fine-tune)": NaN,
+      "đúng (fine-tune)": 1.0,
+      "recall (model gốc)": 0.93,
+      "FPR (model gốc)": NaN,
+      "đúng (model gốc)": 0.93
+    }
+  ]
+}
