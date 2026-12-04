@@ -10,6 +10,6 @@ Dữ liệu tải về nằm ở `test-research/datasets/candidates/` (không co
 | `ds_load.py` | Chuẩn hoá mọi bộ về `text, label, lang, src, extra` |
 | `ds_profile.py` | Lệch từ khoá theo nhãn, mức "khuôn mẫu", trùng lặp, trùng gần với bộ khoá và với v1 |
 | `labelcheck.py` | Chấm mẫu mỗi bộ bằng Horizon-base, PG2, M1 để ước lượng nhãn sai và mức chặn nhầm |
-| `audit_v1.py` | Chấm toàn bộ `fox_pg2_v1` bằng Horizon-base (`var/v1_horizon_scores.parquet`) |
+| `audit_v1.py` | Chấm toàn bộ `aig_pg2_v1` bằng Horizon-base (`var/v1_horizon_scores.parquet`) |
 
 Kết quả: `var/data_audit/` và `var/v1_horizon_scores.parquet`. Kết luận: `docs/plans/J-du-lieu-v3.md`.

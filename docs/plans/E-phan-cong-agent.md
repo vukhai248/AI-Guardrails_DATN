@@ -87,6 +87,6 @@ Kết quả: **Đạt** / **Đạt có điều kiện** (lỗi nhỏ, ghi vào `
 
 - **Không bao giờ chạy lại `database/setup.sql`**: file này `DROP TABLE` toàn bộ. Chỉ viết migration mới dạng cộng thêm; **bạn** chạy migration lên Supabase sau khi Claude duyệt file SQL.
 - Chỉ dùng khoá **test** của Stripe; không commit `.env*`.
-- Không sửa `FOX-Guardrails/docs/plans/*`. Thấy plan sai thì ghi vào `docs/reports/requests.md`.
+- Không sửa `AI-Guardrails/docs/plans/*`. Thấy plan sai thì ghi vào `docs/reports/requests.md`.
 - Commit nhỏ theo gói, message dạng `feat(A2): …`.
 - Hết mỗi gói: viết báo cáo, rồi dừng chờ bạn chuyển sang gói tiếp (để nghiệm thu từng bước, tránh lệch xa).

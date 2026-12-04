@@ -24,9 +24,9 @@ from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
-from fox_guard.config import ClassifierConfig
-from fox_guard.detectors.classifier import get_classifier, guard_score
-from fox_guard.normalize import normalize
+from ai_guardrails.config import ClassifierConfig
+from ai_guardrails.detectors.classifier import get_classifier, guard_score
+from ai_guardrails.normalize import normalize
 
 from .metrics import binary
 

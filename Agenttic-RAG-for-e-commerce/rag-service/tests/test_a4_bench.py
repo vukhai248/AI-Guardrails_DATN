@@ -30,7 +30,7 @@ def test_records_actual_provider_payload_only_when_enabled(service, monkeypatch,
     call("offline-model", messages, **({"stream": False} if provider == "gemini" else {}))
     assert not bench.RECORD_DIR.exists()
     monkeypatch.setenv("BENCH_RECORD", "1")
-    monkeypatch.setenv("FOX_GUARD_ARM", "G0")
+    monkeypatch.setenv("AIG_ARM", "G0")
     monkeypatch.setenv("BENCH_TEMPERATURE", "0")
     call("offline-model", messages, **({"stream": False} if provider == "gemini" else {}))
     record = json.loads(next(bench.RECORD_DIR.glob("*.jsonl")).read_text(encoding="utf-8"))

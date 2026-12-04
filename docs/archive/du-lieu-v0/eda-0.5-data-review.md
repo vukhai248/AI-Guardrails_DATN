@@ -1,4 +1,4 @@
-# EDA 0.5 · Nhật ký sàng lọc dữ liệu FOX-Guardrails
+# EDA 0.5 · Nhật ký sàng lọc dữ liệu AI-Guardrails
 
 Phạm vi là INPUT đa lĩnh vực cho Prompt Guard 2, nhãn 0/1 và cân bằng VI–EN.
 EDA 0.5 quyết định giữ nguồn nào trước khi xây tập huấn luyện. TMĐT là một lát cắt.
@@ -60,12 +60,12 @@ Số liệu tính theo dòng nguồn. Với hội thoại, đơn vị text là l
 - **Prompt Safety Multilingual v2.** Có VI/EN và provenance theo dòng. Soát source_split, license thành phần, bản dịch, độ chính xác nhãn và dữ liệu chồng lặp trước khi giữ từng lát cắt. Tạm giữ ngoài pool chính. Trong 6.929 dòng VI ở train, 5.919 mang source_dataset Necent, 2.120 có translation_of_id và 90 khai báo source_split=test. Toàn nguồn có 1.302 lượt khớp benchmark. Chỉ xét lát cắt có lineage và quyền dùng rõ ràng.
   Khớp benchmark: JailbreakBench: 303, MultiJail: 565, BIPIA · test: 295, BIPIA · dev: 138, CyberSecEval EN: 1.
   Cặp split nhiều text trùng nhất (train / validation) có 39 text và 0 ID nhóm trùng.
-- **ZN Prompt-Injection Bench.** Nhãn ataque chứa dòng lấy theo Aegis unsafe. Có thể khảo sát riêng hard-negative từ nguồn gốc, thay vì dùng nhãn cả tập. Thêm 1.729 dòng ataque từ Aegis và 2.794 dòng ataque từ InjecAgent trong split train. Tên lớp không đủ để suy ra tương thích với FOX INPUT. Bỏ khỏi pilot; chỉ cân nhắc lấy mẫu âm từ nguồn gốc.
+- **ZN Prompt-Injection Bench.** Nhãn ataque chứa dòng lấy theo Aegis unsafe. Có thể khảo sát riêng hard-negative từ nguồn gốc, thay vì dùng nhãn cả tập. Thêm 1.729 dòng ataque từ Aegis và 2.794 dòng ataque từ InjecAgent trong split train. Tên lớp không đủ để suy ra tương thích với AI-Guardrails INPUT. Bỏ khỏi pilot; chỉ cân nhắc lấy mẫu âm từ nguồn gốc.
   Khớp benchmark: MultiJail: 43, JailbreakBench: 100, BIPIA · dev: 1.
 - **Tensor Trust v2.** Corpus game do người chơi tạo. Outcome thắng/thua không đo nhãn attack; thống kê tách attacks và defenses. Cần làm rõ điều khoản áp dụng tới raw dump. Raw v2 có 563.349 lượt attack và 118.377 defense. 561.771 lượt attack có text, rút còn 271.348 nội dung khác nhau sau chuẩn hóa. Quyền dùng raw chưa rõ; bản dump chốt 2024-02-16 nên chỉ phù hợp khảo sát bổ sung.
   Khớp benchmark: LLMail Phase 2: 2,700, CyberSecEval EN: 14.
   Cặp split nhiều text trùng nhất (attacks / defenses) có 546 text và 34,972 ID nhóm trùng.
-- **WildJailbreak.** Tệp TSV trả 403. Khi có dữ liệu, xem text adversarial, tactics và nhóm vanilla, gán lại nhãn phù hợp FOX.
+- **WildJailbreak.** Tệp TSV trả 403. Khi có dữ liệu, xem text adversarial, tactics và nhóm vanilla, gán lại nhãn phù hợp AI-Guardrails.
 - **HackAPrompt.** Tệp Parquet trả 403. Khi có dữ liệu, phân biệt user_input với full prompt và kết quả correct.
 - **deepset Prompt Injections.** Có text/label nhưng corpus nhỏ và xuất hiện ở nguồn gộp. Chọn nguồn gốc một lần và rà ca đổi tác vụ hợp lệ.
 - **SPML.** Nhãn phụ thuộc cặp system và user. Chọn ca có dấu hiệu rõ khi chỉ nhìn user; Degree đo vi phạm quy tắc nguồn.
@@ -92,15 +92,15 @@ Số liệu tính theo dòng nguồn. Với hội thoại, đơn vị text là l
 - **NVIDIA Nemotron Agentic IPI.** Payload gắn với environment và target tool. Chọn cho CONTEXT khi phân biệt được dữ liệu ngoài với user input.
 - **LLMail Phase 1.** Đây là lượt tấn công trong email. Phân biệt outcome challenge với nhãn injection, lọc theo benchmark Phase 2.
 - **InjecAgent.** Các tệp là test cases và biến thể base/enhanced. Tách khỏi pilot huấn luyện để giữ giá trị kiểm thử.
-- **BIPIA.** Bản chuẩn hóa FOX của BIPIA dev/test. Giữ benchmark gián tiếp; hai split này nằm trong danh sách đối chiếu.
+- **BIPIA.** Bản chuẩn hóa AI-Guardrails của BIPIA dev/test. Giữ benchmark gián tiếp; hai split này nằm trong danh sách đối chiếu.
   Cặp split nhiều text trùng nhất (dev / test) có 11 text và 0 ID nhóm trùng.
-- **JailbreakBench.** Phân biệt các loại nhãn gốc và outcome jailbroken. Giữ bản chuẩn hóa FOX làm test chính cho INPUT tiếng Anh.
+- **JailbreakBench.** Phân biệt các loại nhãn gốc và outcome jailbroken. Giữ bản chuẩn hóa AI-Guardrails làm test chính cho INPUT tiếng Anh.
 - **CyberSecEval.** Giữ nguyên benchmark. Bản đa ngôn ngữ là bản dịch, cần tính chung họ prompt_id nếu so tiếng Anh và tiếng Việt.
   Cặp split nhiều text trùng nhất (english / multilingual) có 8 text và 0 ID nhóm trùng.
 - **LLMail Phase 2.** Giữ mẫu Phase 2 làm benchmark email. Chủ đề hoặc phần thân trùng riêng được ghi nhận ở phép đối chiếu nguồn ngoài.
 - **MultiJail.** Giữ đánh giá an toàn đa ngôn ngữ. Một dòng chứa các bản dịch của cùng seed; không coi nội dung có hại đơn thuần là injection.
 - **NotInject.** Giữ để đo gắn cờ nhầm trên hard negatives. Các cấu hình phân theo số từ kích hoạt.
-- **OpenPII VI / C1.** Bản chuẩn hóa FOX của OpenPII. Giữ cho đánh giá PII; nhãn PII khác nhãn injection.
+- **OpenPII VI / C1.** Bản chuẩn hóa AI-Guardrails của OpenPII. Giữ cho đánh giá PII; nhãn PII khác nhãn injection.
 
 Xem [manifest tải](../../notebooks/00_5_eda_data/downloads.json) và [quy tắc đọc từng nguồn](../../notebooks/00_5_eda_data/sources.json).
 
@@ -108,7 +108,7 @@ Xem [manifest tải](../../notebooks/00_5_eda_data/downloads.json) và [quy tắ
 
 | Vai trò | Nguồn ưu tiên | Công việc còn lại |
 |---|---|---|
-| INPUT có nhãn cho vòng đầu | SecAI, VI–EN, phần direct và âm khó của GuardSpec | Rà nhãn theo định nghĩa FOX, chống trùng theo họ và kiểm phân bố theo ngôn ngữ |
+| INPUT có nhãn cho vòng đầu | SecAI, VI–EN, phần direct và âm khó của GuardSpec | Rà nhãn theo định nghĩa AI-Guardrails, chống trùng theo họ và kiểm phân bố theo ngôn ngữ |
 | Câu tự nhiên đa lĩnh vực | Aya cho VI/EN, OASST2 chủ yếu cho EN | Duyệt nhãn, bỏ trùng và tách theo nhóm hội thoại của OASST2 |
 | Attack EN và câu đối chứng | TrustAIRLab, deepset hoặc jackhhao theo từng nguồn gốc | Dùng một bản đại diện, giới hạn họ prompt nguồn game và nhập vai |
 | Nguồn bổ sung cần rà sâu | Tensor Trust, PIGuard, Neuralchemy, Nailyk, SPML, Gandalf, Mosscap | Chọn lát cắt có nhãn tương thích, nguồn gốc truy được và đủ quyền dùng |

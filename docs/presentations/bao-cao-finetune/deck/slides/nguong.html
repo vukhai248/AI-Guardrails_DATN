@@ -1,0 +1,24 @@
+<section id="nguong" class="alt">
+<div class="head">
+<p class="eyebrow">Fine-tune · Ngưỡng quyết định (1/3)</p>
+<h2 class="title">Model chỉ cho điểm; ngưỡng θ nằm ở guardrail, ngoài model</h2>
+</div>
+<div style="display:grid;grid-template-columns:1fr 48px 1fr 48px 1fr 48px 1fr;align-items:stretch">
+<div class="card"><p class="kicker">ĐẦU VÀO</p><h3>Câu hoặc đoạn tài liệu</h3><p class="tx">Cắt thành cửa sổ 512 token, tối đa 8</p></div>
+<p style="font-size:44px;text-align:center;align-self:center;color:#4A5568">→</p>
+<div class="card"><p class="kicker">MODEL</p><h3>Backbone + head</h3><p class="tx">Head ra 2 số: vô hại, tấn công. Không có ngưỡng ở đây</p></div>
+<p style="font-size:44px;text-align:center;align-self:center;color:#4A5568">→</p>
+<div class="card"><p class="kicker">MODEL</p><h3>Softmax → điểm 0–1</h3><p class="tx">Xác suất lớp “tấn công”; lấy cửa sổ cao nhất</p></div>
+<p style="font-size:44px;text-align:center;align-self:center;color:#4A5568">→</p>
+<div class="card" style="border-color:#D9622B"><p class="kicker">GUARDRAIL</p><h3>So với θ</h3><p class="tx">θ đọc từ file cấu hình; đổi θ không phải train lại</p></div>
+</div>
+<table class="t">
+<tr class="hd"><th class="l" style="width:16%">Điểm</th><th class="l" style="width:30%">Cách đặt ngưỡng</th><th style="width:10%">Hb-FT</th><th class="l" style="width:44%">Guardrail làm gì</th></tr>
+<tr><td class="l">≥ θ_high</td><td class="l">Chặn nhầm ≤ 2% câu vô hại</td><td class="hi">0,117</td><td class="l">Lời người dùng: trả lời thận trọng. Tài liệu: ẩn đoạn khỏi LLM</td></tr>
+<tr><td class="l">θ_low – θ_high</td><td class="l">Chặn nhầm ≤ 10% câu vô hại</td><td class="hi">0,071</td><td class="l">Tín hiệu yếu: chỉ chặn khi luật cũng bắt được câu đó</td></tr>
+<tr><td class="l">&lt; θ_low</td><td class="l dim">—</td><td class="dim">—</td><td class="l">Cho qua</td></tr>
+</table>
+<p class="note">Mỗi model có θ riêng, tính bằng cùng một quy tắc (slide sau). Hệ thống chạy thật chỉ dùng một model nên chỉ có một cặp θ.</p>
+<div class="pn"></div>
+<aside>Nếu bị hỏi “ngưỡng có can thiệp vào head không”: không. Head của model giữ nguyên sau fine-tune, nó luôn trả về hai logit. Softmax biến hai logit thành xác suất lớp tấn công. Guardrail so xác suất này với θ_low và θ_high lấy từ file cấu hình. Vì θ nằm ngoài model, có thể chỉnh θ (ví dụ cho một khách hàng chấp nhận chặn nhầm nhiều hơn) mà không cần train lại. Với tài liệu dài, model chấm từng cửa sổ 512 token và lấy điểm cao nhất, nên một câu tấn công nằm giữa tài liệu vẫn bị phát hiện. θ_low dùng để kết hợp với lớp luật: luật bắt được dấu hiệu mức vừa cộng với điểm classifier từ θ_low trở lên thì thành rủi ro cao.</aside>
+</section>

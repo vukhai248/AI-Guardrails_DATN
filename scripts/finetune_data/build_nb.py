@@ -8,7 +8,7 @@ def md(s): cells.append(nbf.v4.new_markdown_cell(s.strip("\n")))
 def code(s): cells.append(nbf.v4.new_code_cell(s.strip("\n")))
 
 md(r"""
-# 02 — Fine-tune Prompt Guard 2 trên `fox_pg2_<phiên bản>` (mặc định v3)
+# 02 — Fine-tune Prompt Guard 2 trên `aig_pg2_<phiên bản>` (mặc định v3)
 
 Mục tiêu: fine-tune `meta-llama/Llama-Prompt-Guard-2-86M` (mDeBERTa, 2 nhãn) thành model **M1** phát hiện prompt injection Việt–Anh cho hai trạm INPUT và CONTEXT.
 
@@ -29,7 +29,7 @@ Mục tiêu: fine-tune `meta-llama/Llama-Prompt-Guard-2-86M` (mDeBERTa, 2 nhãn)
 | 13 | Phân tích lỗi |
 | 14 | Lưu kết quả |
 
-Dữ liệu: `data/processed/finetune/<phiên bản>/fox_pg2_<phiên bản>.parquet`, chọn bằng `DATA_VERSION` ở cell cấu hình. v1: 8.680 dòng, 13 category, 45 % vi / 45 % en / 10 % trộn. v2 (E3): v1 + 1.272 dòng train (bỏ dấu, teencode đối xứng hai nhãn, cặp tối thiểu), val/test giữ nguyên. **v3** (26/11): v1 đã làm sạch + 10 nguồn câu thật, 14.401 dòng train (vô hại 64 %), EN 51 / VI 46 / mix 4, val mới 1.634 dòng, test = test v1 (840 dòng), kèm **test v3** 1.150 dòng ở file riêng `fox_pg2_v3_test_v3.parquet` (plan `docs/plans/J-du-lieu-v3.md`). Mô tả: `data/README.md` và `README.md` trong thư mục từng phiên bản.
+Dữ liệu: `data/processed/finetune/<phiên bản>/aig_pg2_<phiên bản>.parquet`, chọn bằng `DATA_VERSION` ở cell cấu hình. v1: 8.680 dòng, 13 category, 45 % vi / 45 % en / 10 % trộn. v2 (E3): v1 + 1.272 dòng train (bỏ dấu, teencode đối xứng hai nhãn, cặp tối thiểu), val/test giữ nguyên. **v3** (26/11): v1 đã làm sạch + 10 nguồn câu thật, 14.401 dòng train (vô hại 64 %), EN 51 / VI 46 / mix 4, val mới 1.634 dòng, test = test v1 (840 dòng), kèm **test v3** 1.150 dòng ở file riêng `aig_pg2_v3_test_v3.parquet` (plan `docs/plans/J-du-lieu-v3.md`). Mô tả: `data/README.md` và `README.md` trong thư mục từng phiên bản.
 
 > Cell cấu hình đặt ngay sau import vì các phần load dữ liệu, tokenizer và DataLoader đều đọc giá trị từ đó. Muốn đổi gì thì chỉ sửa ở cell đó rồi chạy lại từ trên xuống.
 """)
@@ -92,7 +92,7 @@ RUN_NAME = f"m1_{DATA_VERSION}_s{SEED}" + ("" if TRAIN_VARIANTS is None else "_"
 # ---------- Đường dẫn ----------
 ON_KAGGLE = Path("/kaggle/working").exists()
 if ON_KAGGLE:
-    # Dataset riêng tư: data-pg2-<phiên bản> (data_pg2_v1.parquet hoặc fox_pg2_v2.parquet) và pg2-base-model-parts.
+    # Dataset riêng tư: data-pg2-<phiên bản> (data_pg2_v1.parquet hoặc aig_pg2_v2.parquet) và pg2-base-model-parts.
     import glob
     _d = glob.glob(f"/kaggle/input/**/*_pg2_{DATA_VERSION}.parquet", recursive=True)
     _t = glob.glob(f"/kaggle/input/**/*_pg2_{DATA_VERSION}_test_v3.parquet", recursive=True)  # chỉ v3 có
@@ -120,8 +120,8 @@ if ON_KAGGLE:
     OUT_DIR = Path("/kaggle/working") / RUN_NAME
 else:
     ROOT = Path.cwd() if (Path.cwd() / "data").exists() else Path.cwd().parent
-    DATA_PATH = ROOT / f"data/processed/finetune/{DATA_VERSION}/fox_pg2_{DATA_VERSION}.parquet"
-    TEST_V3_PATH = DATA_PATH.with_name(f"fox_pg2_{DATA_VERSION}_test_v3.parquet")
+    DATA_PATH = ROOT / f"data/processed/finetune/{DATA_VERSION}/aig_pg2_{DATA_VERSION}.parquet"
+    TEST_V3_PATH = DATA_PATH.with_name(f"aig_pg2_{DATA_VERSION}_test_v3.parquet")
     TEST_V3_PATH = TEST_V3_PATH if TEST_V3_PATH.exists() else None
     MODEL_DIR = ROOT / "models/meta-llama-Llama-Prompt-Guard-2-86M"
     OUT_DIR = ROOT / "models" / RUN_NAME

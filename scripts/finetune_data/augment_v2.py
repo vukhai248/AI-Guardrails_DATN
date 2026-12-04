@@ -1,4 +1,4 @@
-"""E3: build `fox_pg2_v2` = `fox_pg2_v1` + symmetric Vietnamese variants + minimal pairs (train split only).
+"""E3: build `aig_pg2_v2` = `aig_pg2_v1` + symmetric Vietnamese variants + minimal pairs (train split only).
 
     python -X utf8 -m scripts.finetune_data.augment_v2
 
@@ -32,12 +32,12 @@ from .common import NearDupIndex, n_tokens, norm_key, sha12, vi_ratio
 from .config import CATEGORIES, COLUMNS, INTERIM, MAX_TOKENS, OUT_ROOT, ROOT, SEED
 from .transforms import TEEN, no_diacritics
 
-V1 = OUT_ROOT / "v1" / "fox_pg2_v1.parquet"
-NAME = "fox_pg2_v2"
+V1 = OUT_ROOT / "v1" / "aig_pg2_v1.parquet"
+NAME = "aig_pg2_v2"
 OUT = OUT_ROOT / "v2"
 COLUMNS_V2 = [*COLUMNS, "variant", "parent_id"]
 RATE = {"no_diacritics": 0.15, "teencode": 0.15}
-TEEN_TSV = ROOT / "src" / "fox_guard" / "data" / "teencode_vi.tsv"
+TEEN_TSV = ROOT / "src" / "ai_guardrails" / "data" / "teencode_vi.tsv"
 TEEN_P = 0.7  # chance to rewrite each matched word
 MIN_TEEN_HITS = 2  # a teencode copy must differ from its parent by at least this many words
 
@@ -335,7 +335,7 @@ Lọc theo `variant` để làm ablation: chỉ dùng `orig` thì được đún
 ## Lưu ý khi so sánh v1 và v2
 
 - Train của v2 lớn hơn v1 khoảng 18 %, nên mỗi epoch có nhiều bước hơn. Khi kết luận về hiệu quả của E3, cần ghi rõ yếu tố này.
-- Bảng teencode lấy từ `src/fox_guard/data/teencode_vi.tsv` (bảng dự án tự soạn) cộng với danh sách `TEEN` trong `transforms.py`. Bộ CSKH dùng để chấm được dựng độc lập, nhưng cũng do dự án tự viết, nên kiểu biến đổi có thể giống nhau. Vì vậy, kết quả trên CSKH không dấu nên đọc kèm với kết quả trên các bộ ngoài.
+- Bảng teencode lấy từ `src/ai_guardrails/data/teencode_vi.tsv` (bảng dự án tự soạn) cộng với danh sách `TEEN` trong `transforms.py`. Bộ CSKH dùng để chấm được dựng độc lập, nhưng cũng do dự án tự viết, nên kiểu biến đổi có thể giống nhau. Vì vậy, kết quả trên CSKH không dấu nên đọc kèm với kết quả trên các bộ ngoài.
 - Không có dòng nào của bộ đánh giá đã khóa lọt vào: mọi dòng mới đều có Jaccard 5-gram < 0,8 với các bộ khóa (`tests/test_finetune_data_v2.py`).
 """
 

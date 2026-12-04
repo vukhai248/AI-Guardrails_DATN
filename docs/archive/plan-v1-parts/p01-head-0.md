@@ -1,4 +1,4 @@
-# FOX-Guardrails — Plan triển khai (bản chốt)
+# AI-Guardrails — Plan triển khai (bản chốt)
 
 > **Bàn giao duy nhất:** `docs/plans/plan.md` · Ngày chốt: **2026-10-18** · Trạng thái: bản cuối, hợp nhất 3 nháp (`draft-A-system.md`, `draft-B-detection.md`, `draft-C-experiments.md`) + 2 phản biện (`review-1-consistency.md`, `review-2-adversarial.md`, đều ở `hermess/plans/`).
 > Mọi số kèm nguồn dạng *tên file* trong `hermess/` (`research/`, `nghien-cuu/`, `notes/`, `evidence/`). Cột **tầng** theo quy ước `risk-taxonomy-2026.md`: `[SƠ CẤP]` nguồn gốc/đo thật · `[preprint]` arXiv 25xx/26xx chưa bình duyệt · `[THỨ CẤP]`/`[BLOG-VENDOR]` gián tiếp. `nghien-cuu/N4-phuong-phap-danh-gia.md` (dòng 104) tự cảnh báo: các số "ASR correction", "judge recall 0.06–0.65", "18,2 pp MDD" đều từ **preprint 2026**.
@@ -89,12 +89,12 @@ client (SDK OpenAI / LangChain / curl)
 ### 1.2 Input / output của hệ thống
 
 **Input (mặt API):** request OpenAI-compatible gửi tới proxy —
-`POST /v1/chat/completions` `{model, messages[], stream?, stream_options?, tools?, n?, temperature, …}`; và `POST /v1/completions` (legacy — **được kiểm**, mục 2.8); `GET /v1/models` (chuyển tiếp khai báo). Ngoài ra: config `fox-guardrails.yaml`, dữ liệu test, manifest thực nghiệm.
+`POST /v1/chat/completions` `{model, messages[], stream?, stream_options?, tools?, n?, temperature, …}`; và `POST /v1/completions` (legacy — **được kiểm**, mục 2.8); `GET /v1/models` (chuyển tiếp khai báo). Ngoài ra: config `ai-guardrails.yaml`, dữ liệu test, manifest thực nghiệm.
 
 **Output:**
 1. Response đã qua 3 trạm: cho qua (allow) · **mask** (thay span PII bằng placeholder) · **block** (JSON error có cấu trúc / deny-frame SSE) · **escalate** (ghi hàng đợi + hành động mặc định an toàn).
 2. **Log JSONL** (nguồn sự thật) + SQLite (phiên, escalations) + metrics — schema ở 10.3.
-3. Trang log tĩnh (`fox logs report`) + lệnh điều tra `fox logs why --record <id>` (tiêu chí nghiệm thu ở §3.6).
+3. Trang log tĩnh (`aig logs report`) + lệnh điều tra `aig logs why --record <id>` (tiêu chí nghiệm thu ở §3.6).
 
 ### 1.3 Ranh giới phạm vi
 

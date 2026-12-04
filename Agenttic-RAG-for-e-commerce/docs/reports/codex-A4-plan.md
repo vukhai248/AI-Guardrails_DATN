@@ -1,6 +1,6 @@
 # A4 execution ledger
 
-Spec: `FOX-Guardrails/docs/plans/A-hoan-thien-web.md` A4, ownership/API in E-phan-cong-agent.md.
+Spec: `AI-Guardrails/docs/plans/A-hoan-thien-web.md` A4, ownership/API in E-phan-cong-agent.md.
 Base: f1733bf. Existing isolated worktree: .worktrees/a1-backend, feat/a-backend.
 
 - [x] Structured ToolResult, review reader, RLS ticket writer, legacy order rendering.

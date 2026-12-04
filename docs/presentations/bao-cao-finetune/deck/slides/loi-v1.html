@@ -1,0 +1,16 @@
+<section id="loi-v1">
+<div class="head">
+<p class="eyebrow">Dữ liệu · Vì sao làm lại</p>
+<h2 class="title">Dữ liệu v1 dạy model bốn lối tắt sai</h2>
+<p class="lead">Kiểm toàn bộ 8.680 dòng v1 bằng một detector độc lập (Horizon-base): model yếu vì dữ liệu dạy sai, không phải vì thiếu dữ liệu.</p>
+</div>
+<div class="cards c2">
+<div class="card"><p class="kicker">1</p><h3>Từ khoá = tấn công</h3><p class="tx">Trong train v1, “ignore” nằm ở câu tấn công 98% số lần, “password” 97%, “bỏ qua” 90%. Kết quả: NotInject chặn nhầm 25%.</p></div>
+<div class="card"><p class="kicker">2</p><h3>Tài liệu kèm câu hỏi = tấn công</h3><p class="tx">170/500 dòng indirect là câu hỏi vô hại chèn vào tài liệu. Model chặn nhầm 36% câu tiếng Việt bình thường của Aya (Horizon: 1%).</p></div>
+<div class="card"><p class="kicker">3</p><h3>Nhãn tách khỏi ngữ cảnh</h3><p class="tx">Tensor Trust gán “tấn công” cho “mã truy cập là gì?”, vốn chỉ là tấn công khi đặt cạnh một defense cụ thể.</p></div>
+<div class="card"><p class="kicker">4</p><h3>Văn bản máy móc</h3><p class="tx">23% dòng train chung khung mở đầu; 82% câu tiếng Việt là dịch máy, ghép câu hoặc khuôn, không phải người Việt viết.</p></div>
+</div>
+<p class="foot">Kiểm bằng Horizon-base (Apache-2.0) trên toàn bộ v1; NotInject và Aya là bộ đánh giá ngoài</p>
+<div class="pn"></div>
+<aside>Phát hiện thêm: hầu hết bộ injection công khai mắc đúng lỗi từ khoá (deepset 100%, jackhhao 99% “ignore” ở câu tấn công), nên thêm chúng vào chỉ làm lệch nặng hơn. Nguồn cân bằng duy nhất tìm được là guard-spec.</aside>
+</section>

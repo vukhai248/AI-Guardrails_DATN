@@ -1,4 +1,4 @@
-"""Quality gates for `fox_pg2_v3` (docs/plans/J-du-lieu-v3.md §5). Skipped when the dataset is not built here.
+"""Quality gates for `aig_pg2_v3` (docs/plans/J-du-lieu-v3.md §5). Skipped when the dataset is not built here.
 
 Build: `python -X utf8 -m scripts.finetune_data.build_v3`. G4 (Horizon) and G5 (human reading) are reported in
 data/processed/finetune/v3/README.md and the review/ files; they need a GPU or a person, not pytest.

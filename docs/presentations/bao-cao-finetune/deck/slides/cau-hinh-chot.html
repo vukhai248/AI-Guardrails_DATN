@@ -1,0 +1,23 @@
+<section id="cau-hinh-chot" class="alt">
+<div class="head">
+<p class="eyebrow">Benchmark · Cấu hình chốt</p>
+<h2 class="title">Hb-FT so với các ứng viên ở cấu hình cuối</h2>
+</div>
+<table class="t">
+<tr class="hd"><th class="l" style="width:32%">Chỉ số (%)</th><th style="width:17%">PG2 soup θ 0,147</th><th style="width:17%">Hb gốc θ 0,832</th><th style="width:17%">Hs W5 θ 0,242</th><th style="width:17%">Hb-FT θ 0,117</th></tr>
+<tr><td class="l">JBB recall ↑</td><td>79,4</td><td>69,6</td><td>90,9</td><td class="hi">94,4</td></tr>
+<tr><td class="l">JBB FPR ↓</td><td>7,0</td><td>0,0</td><td>7,0</td><td class="hi">2,0</td></tr>
+<tr><td class="l">BIPIA recall ↑</td><td>63,3</td><td>47,0</td><td>73,3</td><td class="hi">67,7</td></tr>
+<tr><td class="l">BIPIA FPR ↓</td><td>0,7</td><td>0,7</td><td>1,3</td><td class="hi">0,7</td></tr>
+<tr><td class="l">CyberSecEval EN recall ↑</td><td>34,7</td><td>48,6</td><td>56,2</td><td class="hi">58,6</td></tr>
+<tr><td class="l">NotInject FPR ↓</td><td>13,0</td><td>2,9</td><td>8,6</td><td class="hi">11,2</td></tr>
+<tr><td class="l">CSKH VI FPR ↓</td><td>2,1</td><td>0,0</td><td>1,4</td><td class="hi">2,1</td></tr>
+<tr><td class="l">CSConDa FPR ↓</td><td>0,9</td><td>3,3</td><td>3,3</td><td class="hi">1,0</td></tr>
+<tr><td class="l">Test VI recall ↑ / FPR ↓</td><td>92,1 / 2,7</td><td>61,6 / 2,1</td><td>88,6 / 0,8</td><td class="hi">93,9 / 0,4</td></tr>
+<tr><td class="l">Test EN recall ↑ / FPR ↓</td><td>93,4 / 3,2</td><td>80,9 / 2,6</td><td>95,7 / 3,7</td><td class="hi">95,9 / 2,6</td></tr>
+</table>
+<p class="note">Hs W5 nhanh hơn ~2 lần, BIPIA tốt hơn nhưng CSConDa chặn nhầm 3,3%. Chọn Hb-FT vì tiếng Việt chat tốt nhất; một model duy nhất.</p>
+<p class="foot">↑ cao là tốt, ↓ thấp là tốt. Ba model Horizon đã gộp khoảng trắng; PG2 soup giữ nguyên văn bản</p>
+<div class="pn"></div>
+<aside>Hb-FT không thắng mọi cột: Hb gốc ít chặn nhầm tiếng Anh hơn, Hs W5 bắt BIPIA tốt hơn. Lựa chọn ưu tiên khách hàng tiếng Việt của chatbot CSKH: chặn nhầm CSConDa thấp và recall test VI cao. PG2 soup giữ nguyên văn bản vì tokenizer của nó không bị ảnh hưởng bởi chuỗi dấu cách.</aside>
+</section>

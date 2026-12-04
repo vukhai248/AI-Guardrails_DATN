@@ -7,8 +7,8 @@ Dán nguyên khối dưới vào Antigravity, mở tại `D:/create/DATN/Agentti
 Bạn là kỹ sư frontend kiêm QA của đồ án. Repo là web e-commerce Agentic RAG (Next.js 16 `web_ui/` + FastAPI `rag-service/` + Supabase).
 
 Đọc trước, theo thứ tự:
-1. `D:/create/DATN/FOX-Guardrails/docs/plans/E-phan-cong-agent.md` — vai trò, file bạn sở hữu (§2), hợp đồng API (§3), checklist kiểm thử (§5), quy tắc (§7).
-2. `D:/create/DATN/FOX-Guardrails/docs/plans/A-hoan-thien-web.md` — hiện trạng và đặc tả các gói.
+1. `D:/create/DATN/AI-Guardrails/docs/plans/E-phan-cong-agent.md` — vai trò, file bạn sở hữu (§2), hợp đồng API (§3), checklist kiểm thử (§5), quy tắc (§7).
+2. `D:/create/DATN/AI-Guardrails/docs/plans/A-hoan-thien-web.md` — hiện trạng và đặc tả các gói.
 
 Phạm vi của bạn, theo thứ tự:
 1. **A0**: `docs/RUN.md` (chạy local từ máy sạch; không ghi giá trị secret).
@@ -163,7 +163,7 @@ A6 **Đạt**. A5-UI **Đạt phần code**. A5.4 chỉ đóng khi đã chạy t
 
 **G1 — Cập nhật `docs/RUN.md`** theo bàn giao của Codex (`feat/a-backend:docs/reports/requests.md`). Chỉ ghi **tên biến**, không ghi giá trị:
 - Web: `APP_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `STRIPE_SECRET_KEY` (chỉ `sk_test_`), `STRIPE_WEBHOOK_SECRET`; lệnh `stripe listen --forward-to localhost:3000/api/stripe/webhook`.
-- rag-service: `LEGACY_LLM_GUARDRAIL`, `LEGACY_PROMPT_DEFENSE` (mặc định `on`), `FOX_GUARD_MODE=off`, `FOX_GUARD_ARM`, `BENCH_RECORD`, `BENCH_TEMPERATURE`.
+- rag-service: `LEGACY_LLM_GUARDRAIL`, `LEGACY_PROMPT_DEFENSE` (mặc định `on`), `AIG_MODE=off`, `AIG_ARM`, `BENCH_RECORD`, `BENCH_TEMPERATURE`.
 - Ghi chú: migration `database/migrations/2026-11_payment_and_address.sql` do chủ đồ án chạy. **Không bao giờ chạy `setup.sql`.**
 
 **G2 — Chuẩn bị QA toàn web (bước 3), chưa chạy.** Viết sẵn danh sách ca kiểm vào `docs/reports/anti-qa-plan.md`. Chỉ chạy khi Claude đã merge hai nhánh và chủ đồ án đã chạy migration. Danh sách gồm:
@@ -187,7 +187,7 @@ Xong G1–G2: commit, viết `docs/reports/anti-G.md`, rồi dừng.
 
 ### H1 — Sửa `docs/RUN.md`
 - Webhook dùng sự kiện `checkout.session.completed` và `checkout.session.async_payment_succeeded`, **không phải** `payment_intent.succeeded`.
-- `FOX_GUARD_MODE`: hiện **chỉ `off` chạy được**. Giá trị khác sẽ báo lỗi cho tới khi có Phần B. Bỏ `baseline` / `guard`.
+- `AIG_MODE`: hiện **chỉ `off` chạy được**. Giá trị khác sẽ báo lỗi cho tới khi có Phần B. Bỏ `baseline` / `guard`.
 - `BENCH_RECORD`: bật bằng giá trị **`1`** (không phải `true`; `true` sẽ không ghi gì). Ghi JSONL vào `rag-service/bench_records/YYYY-MM-DD.jsonl` (đã gitignore), **không ghi vào database**.
 - `BENCH_TEMPERATURE`: số từ 0 đến 2; bỏ biến thì giữ cấu hình mặc định.
 - Mục migration: liệt kê đủ **4 file theo thứ tự** `2026-11_payment_and_address.sql` → `2026-11_chat_logs_guard.sql` → `2026-11_product_reviews.sql` → `2026-11_seed_bench.sql`. Sao lưu **toàn bộ database**, không chỉ bảng `orders`. Sau đó seed theo `docs/SEED-BENCH.md`.

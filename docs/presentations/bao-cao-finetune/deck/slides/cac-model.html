@@ -1,0 +1,37 @@
+<section id="cac-model">
+<div class="head">
+<p class="eyebrow">Fine-tune · Các checkpoint</p>
+<h2 class="title">22 checkpoint: 8 train, 10 lai trọng số, 4 có sẵn</h2>
+</div>
+<div style="display:grid;grid-template-columns:1040px 1fr;gap:40px;align-items:start">
+<table class="t">
+<tr class="hd"><th class="l" style="width:19%">Backbone</th><th class="l" style="width:55%">Checkpoint</th><th class="l" style="width:17%">Cách tạo</th><th style="width:9%">Số</th></tr>
+<tr><td class="l">PG2 86M</td><td class="l">Model gốc (Meta)</td><td class="l dim">Có sẵn</td><td>1</td></tr>
+<tr><td class="l"></td><td class="l">Fine-tune công thức cũ, seed 20261116 và 52</td><td class="l">Train</td><td>2</td></tr>
+<tr><td class="l"></td><td class="l">Fine-tune fe-ls-e3, seed 20261116 và 52</td><td class="l">Train</td><td>2</td></tr>
+<tr><td class="l"></td><td class="l">Soup 2 seed, mỗi công thức một bản</td><td class="l">Lai</td><td>2</td></tr>
+<tr class="grp"><td class="l">Hs 141M</td><td class="l">Model gốc</td><td class="l dim">Có sẵn</td><td>1</td></tr>
+<tr class="grp"><td class="l"></td><td class="l">Fine-tune fe-ls-e3, seed 20261116 và 52</td><td class="l">Train</td><td>2</td></tr>
+<tr class="grp"><td class="l"></td><td class="l">Soup 2 seed (Hs soup)</td><td class="l">Lai</td><td>1</td></tr>
+<tr class="grp"><td class="l"></td><td class="l">WiSE-FT λ 0,3 / 0,5 / 0,7</td><td class="l">Lai</td><td>3</td></tr>
+<tr><td class="l">Hb 308M</td><td class="l">Model gốc</td><td class="l dim">Có sẵn</td><td>1</td></tr>
+<tr><td class="l"></td><td class="l">Fine-tune fe-ls-e3, seed 20261116 và 52</td><td class="l">Train</td><td>2</td></tr>
+<tr><td class="l"></td><td class="l hi">Soup 2 seed = Hb-FT, đang dùng</td><td class="l hi">Lai</td><td class="hi">1</td></tr>
+<tr><td class="l"></td><td class="l">WiSE-FT λ 0,3 / 0,5 / 0,7</td><td class="l">Lai</td><td>3</td></tr>
+<tr class="grp"><td class="l">DeBERTa-v3</td><td class="l">protectai, chỉ làm mốc so sánh</td><td class="l dim">Có sẵn</td><td>1</td></tr>
+</table>
+<div style="display:flex;flex-direction:column;gap:16px">
+<table class="t">
+<tr class="hd"><th class="l" style="width:28%"></th><th class="l" style="width:36%">Công thức cũ</th><th class="l" style="width:36%">fe-ls-e3</th></tr>
+<tr><td class="l">Epoch</td><td class="l">≤ 15, dừng sớm</td><td class="l">Đúng 3</td></tr>
+<tr><td class="l">Tốc độ học</td><td class="l">Còn ~95% đỉnh khi dừng</td><td class="l">Giảm về 0</td></tr>
+<tr><td class="l">Embedding</td><td class="l">Được train</td><td class="l">Đóng băng</td></tr>
+<tr><td class="l">Label smoothing</td><td class="l">Không</td><td class="l">0,05</td></tr>
+<tr><td class="l">Dùng cho</td><td class="l">PG2</td><td class="l">PG2, Hs, Hb</td></tr>
+</table>
+<p class="note">Chung dữ liệu, batch 16, LR đỉnh 2e-5. Lưu trữ đủ 22 bản (21,7 GB) kèm dữ liệu và SHA-256.</p>
+</div>
+</div>
+<div class="pn"></div>
+<aside>Đếm: train trên Kaggle 8 bản = PG2 4 (2 công thức × 2 seed) + Horizon-small 2 + Horizon-base 2. Lai trọng số trên máy, không train thêm, 10 bản = 4 soup (PG2 công thức cũ, PG2 fe-ls-e3, Hs, Hb) + 6 WiSE (3 cho Hs, 3 cho Hb). Có sẵn 4 bản = 3 model gốc chưa fine-tune và DeBERTa làm mốc. “PG2 soup” trong các bảng sau là soup của công thức cũ, vì bản fe-ls-e3 không đạt tiêu chí viết trước. Công thức cũ và fe-ls-e3 dùng chung dữ liệu, LR đỉnh 2e-5, batch 16; khác nhau ở ba điểm: số epoch, đóng băng embedding, label smoothing. Với công thức cũ, LR giảm rải trong 15 epoch nhưng model tốt nhất (theo loss trên val) rơi vào epoch 1–2, lúc LR còn gần đỉnh, nên trọng số chưa ổn định. Bản seed 42 chạy trên Kaggle ngày 26–27/11 chưa tải về, không nằm trong 22. Horizon là họ model phát hiện prompt injection đa ngôn ngữ, kiến trúc ModernBERT, mạnh tiếng Anh nhưng yếu tiếng Việt; fine-tune để bù tiếng Việt và miền CSKH.</aside>
+</section>

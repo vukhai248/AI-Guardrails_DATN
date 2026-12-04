@@ -1,0 +1,43 @@
+# Cấu hình mặc định AI-Guardrails. Các gói B2–B7 điền dần; mỗi khoá mới phải có chú thích một dòng.
+config_version: "0.1.0"
+
+normalize:            # B2
+  max_chars: 20000
+  decode_max_depth: 2
+
+classifier:           # Lớp 5: ngưỡng chốt trên dev (eval/calibrate.py), không chỉnh theo test
+  # 29/11 (plan J lần 18–19, bạn duyệt): M1 = Horizon-base fine-tune v3.1, soup 2 seed (Hb-FT).
+  # Chỉ một model chạy (30/11, bạn chốt): không có model dự phòng, không quay về PG2.
+  primary: m1_v3.1_soup_hzb   # var/m1_models/m1_v3.1_soup_hzb (không commit trọng số)
+  enabled: true       # thiếu trọng số hoặc lỗi model → guard chạy giảm cấp (flag degraded), không chặn
+  use: primary        # chỉ nạp primary
+  model_dir: var/m1_models   # tương đối theo thư mục file này; trọng số tải sẵn, không tải lúc chạy
+  device: auto        # CUDA nếu có, không thì CPU
+  max_windows: 8      # tối đa 8 cửa sổ 512 token mỗi lượt kiểm
+  tokenizer: auto     # Horizon (ModernBERT): AutoTokenizer khớp tokenizer.json của nó
+  squeeze_spaces: true  # gộp chuỗi dấu cách trước khi chấm (bảng căn cột ~3x token với Horizon)
+  # θ = max(θ val v3.1, θ dev CSKH+BIPIA), mỗi bên FPR ≤ 2% / 10% (eval/reports/thresholds_m1_v3.1_soup_hzb_ws.json)
+  theta_low: 0.071228
+  theta_high: 0.116672
+
+pii:                  # B5: giả danh hoá theo phiên, bản đồ chỉ trong bộ nhớ
+  enabled: true
+  vault_ttl_minutes: 60
+
+links:                # B5.4: host của shop; link/ảnh ngoài danh sách bị gỡ ở trạm output
+  allowlist: [shop.example]
+
+policy:               # B6.2: câu mẫu thay cho nội dung bị chặn (mặc định trong config.py)
+  context_hidden_text: "[nội dung này bị ẩn do nghi chứa chỉ dẫn độc hại]"
+  # 30/11 (plan J lần 21): CONTEXT — classifier ≥ θ_high một mình cũng ẩn đoạn (Hb-FT chặn nhầm tài liệu
+  # sạch thấp). INPUT giữ nguyên: classifier một mình = review.
+  context_classifier_blocks: true
+  # 30/11 (bạn chốt): TẮT khoanh vùng câu (payload chia nhỏ lọt, LOC-1/LOC-2,
+  # docs/reports/khoanh-vung-chia-nho-payload.md) và TẮT datamarking. Không bật lại.
+  localize: false
+  datamarking: false
+
+audit:                # B6.5: SQLite chỉ nhận text đã che; salt băm user_ref lấy từ biến môi trường
+  enabled: true
+  sqlite_path: var/ai_guardrails.sqlite
+  salt_env: AIG_AUDIT_SALT

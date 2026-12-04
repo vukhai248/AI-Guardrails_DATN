@@ -1,4 +1,4 @@
-# Phân công agent — Giai đoạn 2: FOX-Guard (Phần B)
+# Phân công agent — Giai đoạn 2: AI-Guardrails (Phần B)
 
 > Ngày lập: 03/11/2026 · **Sửa 05/11/2026 (lần 2): Claude code + mở PR, Codex review chính, bạn merge.** · **Sửa 05/11/2026: bỏ Antigravity khỏi Phần B.** Chỉ còn Codex làm và Claude nghiệm thu. Prompt: `prompts/codex-phanB.md`. File `prompts/antigravity-phanB.md` không còn dùng.
 
@@ -39,7 +39,7 @@ Mỗi đợt: agent viết code + test → báo cáo → **dừng**. Claude nghi
 2. **Chỉ ghi kết quả thật.** Dán output thật của lệnh. Test bị skip **không** phải đạt. Chưa chạy thì ghi "chưa chạy".
 3. **Không thêm móc test vào code chạy thật** (bài học `x-mock-rag-url` ở Phần A). Muốn test thì tách hàm thuần, hoặc tiêm phụ thuộc qua tham số.
 4. **RED trước GREEN**: viết test thất bại trước, rồi mới viết code.
-5. Môi trường: `C:/Users/Admin/anaconda3/envs/DL/python.exe` (Python 3.13). Đường dẫn luôn dạng `D:/…`. Đặt `PIP_CACHE_DIR=D:/create/DATN/.cache/pip`, `HF_HOME=D:/create/DATN/FOX-Guardrails/.cache/hf` (ổ C còn ~2 GB).
+5. Môi trường: `C:/Users/Admin/anaconda3/envs/DL/python.exe` (Python 3.13). Đường dẫn luôn dạng `D:/…`. Đặt `PIP_CACHE_DIR=D:/create/DATN/.cache/pip`, `HF_HOME=D:/create/DATN/AI-Guardrails/.cache/hf` (ổ C còn ~2 GB).
 6. **Thư viện mới**: hỏi Claude qua `requests.md` trước khi cài. Cài xong phải ghi vào cả `pyproject.toml` và `requirements.txt`, và chạy lại pytest của `rag-service` (env DL dùng chung với web).
 7. **Không PII thật** trong fixture, test, log, báo cáo. Chỉ dùng số tự sinh, có ghi `synthetic`. Thẻ dùng số test công khai (ví dụ `4242 4242 4242 4242`).
 8. **Không tải model gated**, không in `HF_TOKEN`. Không đưa khoá nào vào commit.

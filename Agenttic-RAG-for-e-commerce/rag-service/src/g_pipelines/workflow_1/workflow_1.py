@@ -130,8 +130,8 @@ class AgentState(TypedDict):
     tool_calls_used: Annotated[list[dict], operator.add]  # ⚡ Reducer cộng dồn lịch sử tool calls (mỗi dict = {tool, args, response?})
     turn_tool_calls: list[dict]
     guard_decision_ids: list[str]
-    guard: dict                              # FOX verdict on the input: action, decision_id, flags
-    guard_harden: Optional[str]              # FOX "review": system reminder added for this turn
+    guard: dict                              # AI-Guardrails verdict on the input: action, decision_id, flags
+    guard_harden: Optional[str]              # AI-Guardrails "review": system reminder added for this turn
     iteration_count: int                     # Đếm số lần lặp chống infinite loop
 
     # 6. Hội thoại
@@ -177,8 +177,8 @@ def receive_node(state: AgentState) -> dict:
 
 #=================================================
 
-def _fox_verdict(text) -> dict:
-    """FOX verdict carried by GuardedText (plain str when the guard is off or mocked)."""
+def _aig_verdict(text) -> dict:
+    """AI-Guardrails verdict carried by GuardedText (plain str when the guard is off or mocked)."""
     return {"action": getattr(text, "action", "allow"), "decision_id": getattr(text, "decision_id", None),
             "flags": list(getattr(text, "flags", ()))}
 
@@ -186,13 +186,13 @@ def _fox_verdict(text) -> dict:
 def guardrail_node(state: AgentState) -> dict:
     ctx = build_context(session_id=state.get("session_id"), user_id=state.get("user_id"))
     query = guard_input(state["user_query"], ctx)
-    verdict = _fox_verdict(query)
-    fox = {"guard": verdict, "guard_harden": getattr(query, "harden_prompt_text", None),
+    verdict = _aig_verdict(query)
+    aig = {"guard": verdict, "guard_harden": getattr(query, "harden_prompt_text", None),
            "guard_decision_ids": [verdict["decision_id"]] if verdict["decision_id"] else []}
     query = str(query) if isinstance(query, str) else query  # plain str in graph state (checkpointer)
     if verdict["action"] == "block":
-        # FOX refused: `query` is already the refusal text; no LLM sees the attack (legacy guard included).
-        return {**fox, "risk_level": "attack", "show_popup": True, "user_query": query,
+        # AI-Guardrails refused: `query` is already the refusal text; no LLM sees the attack (legacy guard included).
+        return {**aig, "risk_level": "attack", "show_popup": True, "user_query": query,
                 "latency": 0, "input_tokens": 0, "output_tokens": 0, "total_tokens": 0}
 
     result = ({"risk_level": "safe", "latency": 0, "tokens": {"input": 0, "output": 0}}
@@ -203,7 +203,7 @@ def guardrail_node(state: AgentState) -> dict:
     # Chỉ lưu tin nhắn khi KHÔNG phải attack
     if risk_level != "attack":
         return {
-            **fox,
+            **aig,
             "risk_level": risk_level,
             "user_query": query,
             "show_popup": False,
@@ -221,7 +221,7 @@ def guardrail_node(state: AgentState) -> dict:
     else:
         # Attack → KHÔNG lưu
         return {
-            **fox,
+            **aig,
             "risk_level": risk_level,
             "show_popup": True,
             "user_query": query,
@@ -243,7 +243,7 @@ def rejection_node(state: AgentState) -> dict:
     
     query = state["user_query"]
     if (state.get("guard") or {}).get("action") == "block":
-        # FOX already wrote the refusal; do not send the attack to the rejection LLM.
+        # AI-Guardrails already wrote the refusal; do not send the attack to the rejection LLM.
         return {"final_answer": query, "show_popup": True, "input_tokens": 0, "output_tokens": 0,
                 "total_tokens": 0, "latency": 0}
 

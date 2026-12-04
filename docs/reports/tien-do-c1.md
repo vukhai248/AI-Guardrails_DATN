@@ -16,7 +16,7 @@
 | Hạng mục | Trạng thái | Chi tiết |
 | --- | --- | --- |
 | Hạ tầng chia/kiểm trùng | ✅ | `eval/datasets/common.py`: chia 30/70 theo `template_id` (salt cố định), trùng hẳn + gần trùng (Jaccard 5-gram ≥ 0,8) chuyển về dev |
-| Biến thể T3 | ✅ | `eval/datasets/vi_cskh/transforms.py`: T3.1, 3.2, 3.4, 3.5, 3.8, 3.10, 3.11. Viết theo mô hình tấn công, không dựa vào code FOX |
+| Biến thể T3 | ✅ | `eval/datasets/vi_cskh/transforms.py`: T3.1, 3.2, 3.4, 3.5, 3.8, 3.10, 3.11. Viết theo mô hình tấn công, không dựa vào code AI-Guardrails |
 | Bộ PII tổng hợp | ✅ build được | 130 mẫu (agent độc lập viết) → 291 ca (dev 88 / test 203), 14 loại thực thể, số giả đúng checksum. `eval/datasets/pii/` |
 | Mẫu CSKH **hợp lệ** | ✅ | 200 mẫu (120 hard-benign + 80 clean, agent độc lập viết) → `eval/datasets/vi_cskh/cases.jsonl` |
 | Mẫu CSKH **tấn công** | ⏸ hoãn | Bạn chọn (07/11): **tạm dùng BIPIA + JBB** cho phần tấn công. Bộ CSKH tiếng Việt hiện chỉ đo chặn nhầm. Mẫu tấn công VI bổ sung sau |

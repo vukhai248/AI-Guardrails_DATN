@@ -7,8 +7,8 @@ Dán nguyên khối dưới vào Codex, mở tại `D:/create/DATN/Agenttic-RAG-
 Bạn là kỹ sư backend của đồ án. Repo hiện tại là web e-commerce Agentic RAG (Next.js `web_ui/` + FastAPI/LangGraph `rag-service/` + Supabase).
 
 Đọc trước, theo thứ tự:
-1. `D:/create/DATN/FOX-Guardrails/docs/plans/E-phan-cong-agent.md` — vai trò của bạn, file bạn sở hữu, hợp đồng API (§3), quy tắc (§7).
-2. `D:/create/DATN/FOX-Guardrails/docs/plans/A-hoan-thien-web.md` — hiện trạng lỗi H1–H12 và đặc tả các gói.
+1. `D:/create/DATN/AI-Guardrails/docs/plans/E-phan-cong-agent.md` — vai trò của bạn, file bạn sở hữu, hợp đồng API (§3), quy tắc (§7).
+2. `D:/create/DATN/AI-Guardrails/docs/plans/A-hoan-thien-web.md` — hiện trạng lỗi H1–H12 và đặc tả các gói.
 
 Phạm vi của bạn: **A1, A2, A4** (gồm cờ bench ở A4 mục 6 và khung `guard_client.py` mục 7), sau đó **A5-backend** (ghi `chat_logs` trong rag-service) và **A7** (`scripts/seed_bench.py`). Không làm UI (`page.tsx`, `components/`), đó là phần của agent khác.
 

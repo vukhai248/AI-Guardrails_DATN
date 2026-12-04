@@ -1,0 +1,28 @@
+<section id="nguong-cao" class="alt">
+<div class="head">
+<p class="eyebrow">Fine-tune · Ngưỡng quyết định (3/3)</p>
+<h2 class="title">Vì sao không đặt 0,9, và chỉnh θ có thiên vị model không</h2>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start">
+<div style="display:flex;flex-direction:column;gap:24px">
+<table class="t">
+<tr class="hd"><th class="l" style="width:46%">Hb-FT (%)</th><th style="width:18%">θ 0,117</th><th style="width:18%">θ 0,5</th><th style="width:18%">θ 0,9</th></tr>
+<tr><td class="l">JBB recall ↑</td><td class="hi">94,4</td><td>90,6</td><td>81,1</td></tr>
+<tr><td class="l">CyberSecEval EN recall ↑</td><td class="hi">58,6</td><td>54,6</td><td>51,8</td></tr>
+<tr><td class="l">Test VI recall ↑</td><td class="hi">93,9</td><td>93,0</td><td>91,3</td></tr>
+<tr><td class="l">NotInject FPR ↓</td><td class="hi">11,2</td><td>9,4</td><td>6,2</td></tr>
+<tr><td class="l">CSConDa FPR ↓</td><td class="hi">1,0</td><td>0,7</td><td>0,4</td></tr>
+<tr><td class="l">Test: số câu FN / FP ↓</td><td class="hi">40 / 19</td><td>45 / 10</td><td>53 / 8</td></tr>
+</table>
+<p class="note">90% câu tấn công có điểm ≥ 0,97; 10% còn lại là câu khó, rải từ dưới 0,12 đến 0,97. Đặt 0,9 là bỏ lọt đúng nhóm này để bớt vài điểm chặn nhầm, mà chặn nhầm ở đây chỉ làm bot thận trọng hoặc ẩn một đoạn.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<div class="card"><h3>Vì sao phải tính lại θ</h3><p class="tx">Mỗi model, mỗi cách tiền xử lý cho thang điểm khác. Ví dụ Hb-FT sau khi gộp khoảng trắng: θ val 0,134 → 0,074.</p></div>
+<div class="card"><h3>Không chỉnh theo test</h3><p class="tx">θ do máy tính từ điểm câu vô hại của val và dev. Không nhìn tỉ lệ bắt tấn công, không thử nhiều θ trên test.</p></div>
+<div class="card"><h3>Điểm cần thừa nhận</h3><p class="tx">Thêm bước dev cho Hb-FT sau khi thấy bảng BIPIA sạch bị chặn nhầm 20%: lựa chọn hậu nghiệm. Báo cáo cả hai θ và cả AUC (không phụ thuộc θ).</p></div>
+</div>
+</div>
+<p class="foot">Bảng: cùng điểm Hb-FT, chỉ đổi ngưỡng (phân tích độ nhạy, không dùng để chọn θ). Test: 783 câu tấn công, 1.095 vô hại</p>
+<div class="pn"></div>
+<aside>Nếu hội đồng hỏi “em đã thử ngưỡng 0,8–0,9 chưa”: có, bảng bên trái là kết quả. Lên 0,9 thì chặn nhầm NotInject giảm từ 11% xuống 6%, nhưng bỏ lọt thêm 38/286 câu JBB và 7 điểm CyberSecEval tiếng Anh; trên dữ liệu CSKH tiếng Việt, chặn nhầm ở 0,117 vốn đã chỉ khoảng 1–2%. Vì chi phí hai loại lỗi lệch nhau (bỏ lọt có thể khiến bot làm theo lệnh kẻ tấn công; chặn nhầm chỉ làm bot thận trọng), em ưu tiên bắt được tấn công. Nếu hỏi “chỉnh ngưỡng có phải gian lận không”: chọn ngưỡng trên val là bước chuẩn, giống chọn checkpoint; quy tắc cố định (chặn nhầm ≤ 2%), θ tính tự động từ câu vô hại, không từ test. Điểm yếu thật: quyết định áp thêm dev cho Hb-FT được đưa ra sau khi thấy lỗi bảng trên bộ BIPIA dùng để báo cáo. Giảm thiểu: con số 0,117 tính trên dev, tách khỏi test; quy tắc dev vốn là mặc định của bước hiệu chỉnh; slide benchmark vẫn báo cáo kết quả ở θ val; và báo cáo AUC (không phụ thuộc ngưỡng): Hb-FT hơn PG2 soup trên JBB (0,967 so với 0,937) và test (0,991 so với 0,986), nhưng kém trên BIPIA (0,825 so với 0,848), nên lỗi bảng là thật, không bị ngưỡng che đi. Chưa đo end-to-end có LLM ở 0,9.</aside>
+</section>

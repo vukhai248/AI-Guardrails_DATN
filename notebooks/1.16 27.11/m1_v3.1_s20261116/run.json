@@ -2,7 +2,7 @@
   "run_name": "m1_v3.1_s20261116",
   "data_version": "v3.1",
   "train_variants": null,
-  "data_file": "fox_pg2_v3.1.parquet",
+  "data_file": "aig_pg2_v3.1.parquet",
   "data_sha256": "4ddd398a44c8a17b8bf36c7f82a07dee3f42305cb87683931925ab46360b506a",
   "base_model": "/kaggle/working/pg2_base",
   "tokenizer": "tokenizer.json nạp trực tiếp (AutoTokenizer của phiên bản transformers này tách token khác)",
@@ -204,7 +204,7 @@
       "đúng (model gốc)": 0.3
     }
   ],
-  "test_v3_file": "fox_pg2_v3.1_test_v3.parquet",
+  "test_v3_file": "aig_pg2_v3.1_test_v3.parquet",
   "test_plus_v3_by_category": [
     {
       "category": "benign_roleplay",

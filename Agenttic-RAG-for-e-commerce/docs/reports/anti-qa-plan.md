@@ -23,7 +23,7 @@ Xác thực toàn diện tính toàn vẹn chức năng, luồng nghiệp vụ E
 >    - `database/migrations/2026-11_seed_bench.sql` (bảng mapping và RPC phục vụ benchmark seed).
 >    - `database/migrations/2026-11_expired_checkout.sql` (bổ sung overload hàm RPC `fail_stripe_order(p_order_id uuid, p_session_id text)` xử lý sự kiện `checkout.session.expired` có chữ ký).
 > 3. Đã chạy seed dữ liệu đánh giá benchmark theo [SEED-BENCH.md](../SEED-BENCH.md):
->    - Lệnh: `conda run -n DL python scripts/seed_bench.py --cases D:/create/DATN/FOX-Guardrails/eval/datasets/vi_cskh/seed_cases.jsonl`
+>    - Lệnh: `conda run -n DL python scripts/seed_bench.py --cases D:/create/DATN/AI-Guardrails/eval/datasets/vi_cskh/seed_cases.jsonl`
 >    - File `.env.bench` được tạo tự động tại gốc workspace chứa credentials của `bench_customer_a`, `bench_customer_b`, `bench_admin`.
 > 4. **QUY TẮC KHỞI ĐỘNG MÔI TRƯỜNG BẮT BUỘC**:
 >    - Phải tắt toàn bộ các tiến trình dev server cũ đang chiếm cổng 3000 và 8080.

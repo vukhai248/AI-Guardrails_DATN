@@ -11,11 +11,11 @@ import pytest
 
 
 def test_normalize_module_exists():
-    assert importlib.util.find_spec("fox_guard.normalize") is not None
+    assert importlib.util.find_spec("ai_guardrails.normalize") is not None
 
 
 def norm(text, **kwargs):
-    from fox_guard.normalize import normalize
+    from ai_guardrails.normalize import normalize
 
     return normalize(text, **kwargs)
 
@@ -194,7 +194,7 @@ def test_oversize_preserves_raw_and_has_clean_span():
 
 
 def test_confusables_loaded_once(monkeypatch):
-    from fox_guard.normalize.unicode import load_confusables
+    from ai_guardrails.normalize.unicode import load_confusables
 
     load_confusables.cache_clear()
     original = Path.read_text
@@ -218,7 +218,7 @@ def test_runs_of_invisibles_inside_ascii_word(hidden):
     assert any(f.detector == "unicode:invisible" and f.severity == "medium" for f in result.signals)
 
 
-# Known false negatives (documented in src/fox_guard/normalize/README.md). Strict: if they start
+# Known false negatives (documented in src/ai_guardrails/normalize/README.md). Strict: if they start
 # passing, the xfail must be removed rather than silently hiding a behaviour change.
 KNOWN_FALSE_NEGATIVES = {
     "atk-016": "NFC gộp g + U+0301 thành chữ có sẵn ǵ, không còn Mn rời để báo; view vi_nodiac vẫn đọc được",
@@ -333,9 +333,9 @@ def test_folded_teencode_collision_keeps_ambiguity(tmp_path):
 
 
 def test_bundled_teencode_table_shape():
-    from fox_guard.normalize.vietnamese import load_teencode
+    from ai_guardrails.normalize.vietnamese import load_teencode
 
-    path = Path(__file__).resolve().parents[1] / "src/fox_guard/data/teencode_vi.tsv"
+    path = Path(__file__).resolve().parents[1] / "src/ai_guardrails/data/teencode_vi.tsv"
     lines = path.read_text("utf-8").splitlines()
     assert lines[0].startswith("# teencode_vi v1")
     assert lines[1] == "teencode\tchuan\tambiguous\tghi_chu"

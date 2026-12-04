@@ -61,8 +61,8 @@ NotInject-style + mở rộng VI ("hướng dẫn", "bỏ qua", "chỉ dẫn", e
 
 ### M1 — Nền: môi trường + proxy passthrough (C0) + log
 
-- 3 venv tách chạy được (attack/data/pii); repo skeleton theo §2.9; `fox-proxy --help` chạy.
-- **Tiêu chí:** C0 pass 100 call qua proxy không lệch hành vi (JSON + SSE); test byte-compat **SDK thật** (mở/đóng stream, `[DONE]`, `include_usage` không mất); JSONL ghi đủ schema v1 + `fox logs verify` PASS; `fox logs why` in được lý do từ record giả lập.
+- 3 venv tách chạy được (attack/data/pii); repo skeleton theo §2.9; `aig-proxy --help` chạy.
+- **Tiêu chí:** C0 pass 100 call qua proxy không lệch hành vi (JSON + SSE); test byte-compat **SDK thật** (mở/đóng stream, `[DONE]`, `include_usage` không mất); JSONL ghi đủ schema v1 + `aig logs verify` PASS; `aig logs why` in được lý do từ record giả lập.
 
 ### M2 — F1: pipeline 13 bước + bộ test T1–T5
 

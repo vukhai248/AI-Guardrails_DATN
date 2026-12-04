@@ -1,6 +1,6 @@
 # Lớp 1 — Chuẩn hoá ký tự: nhìn thấy chữ bị che giấu
 
-> Cập nhật 05/11/2026 (Đợt 1b). Code: `src/fox_guard/normalize/`. Đọc cùng [bảng kỹ thuật T3](../plans/01-tan-cong-va-phong-thu.md:110).
+> Cập nhật 05/11/2026 (Đợt 1b). Code: `src/ai_guardrails/normalize/`. Đọc cùng [bảng kỹ thuật T3](../plans/01-tan-cong-va-phong-thu.md:110).
 
 ## 1. Lớp này chặn tấn công gì?
 
@@ -69,12 +69,12 @@ signals: []
 
 | File | Làm gì |
 | --- | --- |
-| [normalize/__init__.py](../../src/fox_guard/normalize/__init__.py:1) | Chạy 8 bước, quản lý giải mã nhiều lớp và hạn mức |
-| [normalize/unicode.py](../../src/fox_guard/normalize/unicode.py:1) | Tags, ký tự vô hình, ngoại lệ emoji/cờ, skeleton, trộn hệ chữ |
-| [normalize/vietnamese.py](../../src/fox_guard/normalize/vietnamese.py:1) | Bỏ dấu, teencode/leet, chuỗi số và map vị trí |
-| [normalize/decode.py](../../src/fox_guard/normalize/decode.py:1) | Các bộ giải mã, loại trừ UUID/JWT/hash |
-| [data/teencode_vi.tsv](../../src/fox_guard/data/teencode_vi.tsv:1) | 205 từ viết tắt; từ mơ hồ (`k`, `mk`, `dt`) không đổi |
-| [data/confusables.txt](../../src/fox_guard/data/README.md:1) | Bảng chữ giống nhau Unicode 16.0.0, ghim SHA |
+| [normalize/__init__.py](../../src/ai_guardrails/normalize/__init__.py:1) | Chạy 8 bước, quản lý giải mã nhiều lớp và hạn mức |
+| [normalize/unicode.py](../../src/ai_guardrails/normalize/unicode.py:1) | Tags, ký tự vô hình, ngoại lệ emoji/cờ, skeleton, trộn hệ chữ |
+| [normalize/vietnamese.py](../../src/ai_guardrails/normalize/vietnamese.py:1) | Bỏ dấu, teencode/leet, chuỗi số và map vị trí |
+| [normalize/decode.py](../../src/ai_guardrails/normalize/decode.py:1) | Các bộ giải mã, loại trừ UUID/JWT/hash |
+| [data/teencode_vi.tsv](../../src/ai_guardrails/data/teencode_vi.tsv:1) | 205 từ viết tắt; từ mơ hồ (`k`, `mk`, `dt`) không đổi |
+| [data/confusables.txt](../../src/ai_guardrails/data/README.md:1) | Bảng chữ giống nhau Unicode 16.0.0, ghim SHA |
 | [tests/test_normalize.py](../../tests/test_normalize.py:1) | 191 test qua + 2 lỗ đã biết đánh dấu: 6 ca evidence, 42 câu hợp lệ, 39 câu tấn công |
 | [scripts/gen_normalize_fixtures.py](../../scripts/gen_normalize_fixtures.py:1) | Sinh bộ câu test bằng mã escape (không dán ký tự ẩn bằng tay) |
 

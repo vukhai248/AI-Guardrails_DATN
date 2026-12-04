@@ -51,7 +51,7 @@
 | `web_ui/tests/e2e/a1_ui.spec.ts` | Tạo mới | Bộ kiểm thử Playwright E2E tự động cho gói A1-UI (3 tests). |
 | `web_ui/tests/e2e/screenshots/a1/*.png` | Tạo mới | 2 ảnh chụp màn hình CUA kiểm thử A1. |
 | `docs/reports/anti-A1.md` | Tạo mới | Báo cáo nghiệm thu gói A1-UI. |
-| `FOX-Guardrails/docs/plans/prompts/antigravity-phanA.md` | Sửa đổi | Cập nhật Project Tracker Log cho gói A1-UI. |
+| `AI-Guardrails/docs/plans/prompts/antigravity-phanA.md` | Sửa đổi | Cập nhật Project Tracker Log cho gói A1-UI. |
 
 ---
 

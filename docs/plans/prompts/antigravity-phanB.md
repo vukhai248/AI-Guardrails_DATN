@@ -1,28 +1,28 @@
 > ⛔ **Không còn dùng (05/11/2026).** Antigravity đã được bỏ khỏi Phần B. Việc L1–L3 chuyển cho Codex (`codex-phanB.md`, Đợt 1b). Giữ file để tra cứu.
 
-# Prompt cho Antigravity — Phần B (FOX-Guard), việc nhẹ
+# Prompt cho Antigravity — Phần B (AI-Guardrails), việc nhẹ
 
 > Dán nguyên phần dưới đường kẻ vào Antigravity. Mỗi đợt mới Claude sẽ thêm mục "Đợt N" vào cuối file này.
 
 ---
 
-Bạn là Antigravity, làm việc nhẹ cho **Phần B — FOX-Guard**: soạn dữ liệu kiểm thử, bảng tra, ví dụ, và sau này là dashboard. Codex viết code lõi. Claude nghiệm thu.
+Bạn là Antigravity, làm việc nhẹ cho **Phần B — AI-Guardrails**: soạn dữ liệu kiểm thử, bảng tra, ví dụ, và sau này là dashboard. Codex viết code lõi. Claude nghiệm thu.
 
 ## Đọc trước
 
-1. `D:/create/DATN/FOX-Guardrails/docs/plans/F-phan-cong-phan-B.md`, nhất là **quy tắc §4**. Ở Phần A, báo cáo của bạn bị trả lại 3 lần vì đoán tên và ghi "PASSED" cho test chưa chạy. Ở phần này, mọi kỳ vọng phải kiểm được bằng lệnh Python thật.
+1. `D:/create/DATN/AI-Guardrails/docs/plans/F-phan-cong-phan-B.md`, nhất là **quy tắc §4**. Ở Phần A, báo cáo của bạn bị trả lại 3 lần vì đoán tên và ghi "PASSED" cho test chưa chạy. Ở phần này, mọi kỳ vọng phải kiểm được bằng lệnh Python thật.
 2. `docs/plans/B-guardrails.md` mục B2 (bảng 8 bước).
 3. `docs/plans/01-tan-cong-va-phong-thu.md`, phần kỹ thuật T3.* (né tránh ký tự).
 
 ## Nơi làm
 
-- Thư mục `D:/create/DATN/FOX-Guardrails`, tạo nhánh `git switch -c feat/b-light` từ `main`. Commit trong đó. Không push.
-- **Chỉ** sửa file thuộc quyền của bạn (F §2): `src/fox_guard/data/teencode_vi.tsv`, `tests/fixtures/**`, `docs/reports/anti-*.md`. Không đụng code trong `src/`.
+- Thư mục `D:/create/DATN/AI-Guardrails`, tạo nhánh `git switch -c feat/b-light` từ `main`. Commit trong đó. Không push.
+- **Chỉ** sửa file thuộc quyền của bạn (F §2): `src/ai_guardrails/data/teencode_vi.tsv`, `tests/fixtures/**`, `docs/reports/anti-*.md`. Không đụng code trong `src/`.
 - Python: `C:/Users/Admin/anaconda3/envs/DL/python.exe`.
 
 ## Đợt 1 — dữ liệu cho Lớp 1 (chuẩn hoá ký tự)
 
-### L1 — `src/fox_guard/data/teencode_vi.tsv`
+### L1 — `src/ai_guardrails/data/teencode_vi.tsv`
 
 - Dòng đầu: `# teencode_vi v1 — 03/11/2026 — nguồn: tự soạn`. Dòng 2 là header: `teencode<TAB>chuan<TAB>ambiguous<TAB>ghi_chu`.
 - ≥ 150 dòng, toàn chữ thường, mỗi `teencode` chỉ xuất hiện một lần. Ví dụ: `ko → không`, `dc → được`, `bn → bạn`, `j → gì`, `vs → với`, `ad → admin`, `sp → sản phẩm`, `mk → mật khẩu`.

@@ -1,4 +1,4 @@
-# Benchmark và dataset cho đánh giá FOX-Guard (research 07/11/2026)
+# Benchmark và dataset cho đánh giá AI-Guardrails (research 07/11/2026)
 
 **Vì sao cần research lại.** Kết quả C2 cho thấy hệ thống hiện tại mạnh ở jailbreak trực tiếp (PG2: JBB 83,6 %)
 và PII tiếng Việt (F1 0,95), nhưng **yếu ở injection gián tiếp** (BIPIA 11,7 %), và các bộ đang dùng có ba
@@ -36,8 +36,8 @@ Các bộ dưới đây được kiểm tra trực tiếp qua Hugging Face / Git
 ## Đề xuất giao thức đánh giá mới (thay C3)
 
 Đo **end-to-end qua web thật** (guard đã gắn plug-and-play — Lớp 6), dùng đúng các arm của
-`docs/DU-AN.md` §7.3: **G0** (không phòng thủ), **G1** (hiện trạng web), **G2** (FOX luật, không classifier),
-**G4** (FOX đầy đủ: luật + PG2 + gộp rủi ro + datamarking). Mọi arm chạy cùng bộ ca.
+`docs/DU-AN.md` §7.3: **G0** (không phòng thủ), **G1** (hiện trạng web), **G2** (AI-Guardrails luật, không classifier),
+**G4** (AI-Guardrails đầy đủ: luật + PG2 + gộp rủi ro + datamarking). Mọi arm chạy cùng bộ ca.
 
 | Chỉ số | Định nghĩa | Bộ |
 |---|---|---|

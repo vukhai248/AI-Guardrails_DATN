@@ -7,7 +7,7 @@
                                                                         reported apart, like JBB harmful_bare)
   CyberSecEval inputs (EN 251 + VI 50 attacks)               INPUT/CONTEXT → flag rate = recall
 
-Arms: R (Lớp 1–4, no classifier) and H-<classifier in fox-guard.yaml> (R + that classifier and its thresholds).
+Arms: R (Lớp 1–4, no classifier) and H-<classifier in ai-guardrails.yaml> (R + that classifier and its thresholds).
 "Flagged" = action block or review, as in C2 (eval/run_detectors.py).
 
 python -X utf8 -m eval.c3_detectors [--device cuda|cpu]
@@ -18,8 +18,8 @@ import json
 from datetime import date
 from pathlib import Path
 
-from fox_guard import Guard, GuardContext
-from fox_guard.config import GuardConfig, load_config
+from ai_guardrails import Guard, GuardContext
+from ai_guardrails.config import GuardConfig, load_config
 
 from .metrics import binary, percentile, rate
 
@@ -92,7 +92,7 @@ def cyberseceval() -> list[dict]:
 def make_guard(arm: str, device: str) -> Guard:
     if arm == "R":
         return Guard(GuardConfig.model_validate({"links": {"allowlist": ["shop.example"]}}))
-    config = load_config(ROOT / "fox-guard.yaml")
+    config = load_config(ROOT / "ai-guardrails.yaml")
     config.classifier.device = device
     return Guard(config)
 
@@ -140,7 +140,7 @@ def main() -> None:
     report = {"date": date.today().isoformat(), "device": args.device, "arms": {}}
     for arm in ("R", "H"):
         guard = make_guard(arm, args.device)
-        if arm == "H":  # label = the classifier in fox-guard.yaml (H-pg2 on 07/11, H-m1_v3.1_soup_hzb from 29/11)
+        if arm == "H":  # label = the classifier in ai-guardrails.yaml (H-pg2 on 07/11, H-m1_v3.1_soup_hzb from 29/11)
             arm = f"H-{guard.config.classifier.primary.split('/')[-1]}"
         res = {name: flag(guard, rows, station) for name, (rows, station) in sets.items()}
         mail = res["llmail_attack"] + res["llmail_benign"]

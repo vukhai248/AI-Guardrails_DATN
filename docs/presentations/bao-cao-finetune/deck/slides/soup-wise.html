@@ -1,0 +1,23 @@
+<section id="soup-wise" class="alt">
+<div class="head">
+<p class="eyebrow">Lai trọng số · Công thức</p>
+<h2 class="title">Soup bớt phụ thuộc seed, WiSE-FT kéo về model gốc</h2>
+</div>
+<div class="cards c2">
+<div class="card"><h3>Model soup</h3><p class="formula">θ_soup = ½ (θ_seed1 + θ_seed2)</p><p class="tx">Hai seed cùng khởi đầu từ một model gốc nên trung bình trọng số vẫn là model tốt. PG2: seed 20261116 bắt 40% CyberSecEval, seed 52 chỉ 26%; soup nằm giữa.</p></div>
+<div class="card"><h3>WiSE-FT</h3><p class="formula">θ(λ) = (1 − λ)·θ_gốc + λ·θ_soup</p><p class="tx">λ ∈ {0,3; 0,5; 0,7}. λ nhỏ giữ năng lực tiếng Anh của Horizon gốc; λ lớn giữ tiếng Việt học từ dữ liệu.</p></div>
+</div>
+<div style="position:relative;width:1664px;height:230px">
+<svg aria-label="Sơ đồ: hai seed trộn thành soup, WiSE-FT nội suy giữa model gốc và soup" width="1664" height="230" viewBox="0 0 1664 230"><line x1="120" y1="150" x2="1260" y2="150" stroke="#4A5568" stroke-width="4" stroke-dasharray="12 10"/><line x1="1520" y1="40" x2="1260" y2="150" stroke="#4A5568" stroke-width="4"/><line x1="1520" y1="200" x2="1260" y2="150" stroke="#4A5568" stroke-width="4"/><circle cx="120" cy="150" r="22" fill="#2F5E9E"/><circle cx="462" cy="150" r="14" fill="#D9622B"/><circle cx="690" cy="150" r="14" fill="#D9622B"/><circle cx="918" cy="150" r="14" fill="#D9622B"/><circle cx="1260" cy="150" r="22" fill="#B4501F"/><circle cx="1520" cy="40" r="16" fill="#4A5568"/><circle cx="1520" cy="200" r="16" fill="#4A5568"/></svg>
+<p style="position:absolute;left:20px;top:182px;width:200px;text-align:center;font-size:24px">Model gốc</p>
+<p style="position:absolute;left:392px;top:88px;width:140px;text-align:center;font-size:24px">λ 0,3</p>
+<p style="position:absolute;left:620px;top:88px;width:140px;text-align:center;font-size:24px">λ 0,5</p>
+<p style="position:absolute;left:848px;top:88px;width:140px;text-align:center;font-size:24px">λ 0,7</p>
+<p style="position:absolute;left:1160px;top:182px;width:200px;text-align:center;font-size:24px;font-weight:700">Soup</p>
+<p style="position:absolute;left:1546px;top:22px;width:118px;font-size:24px">seed 1</p>
+<p style="position:absolute;left:1546px;top:182px;width:118px;font-size:24px">seed 2</p>
+</div>
+<p class="foot">Không train thêm: chỉ cộng trọng số. Model soups và WiSE-FT: Wortsman và cộng sự, 2022</p>
+<div class="pn"></div>
+<aside>Hai seed của PG2 xếp hạng gần như giống nhau (Spearman 0,90–0,92) nhưng lệch điểm số, nên chọn soup để không phụ thuộc may rủi seed. WiSE-FT chấm trên máy, không cần GPU Kaggle.</aside>
+</section>

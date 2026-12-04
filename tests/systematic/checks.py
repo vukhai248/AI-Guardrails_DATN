@@ -9,11 +9,11 @@ import sqlite3
 import tempfile
 from pathlib import Path
 
-from fox_guard import Guard, GuardContext
-from fox_guard.config import GuardConfig
-from fox_guard.detectors.url import parse_url
-from fox_guard.normalize import normalize
-from fox_guard.normalize.decode import candidates
+from ai_guardrails import Guard, GuardContext
+from ai_guardrails.config import GuardConfig
+from ai_guardrails.detectors.url import parse_url
+from ai_guardrails.normalize import normalize
+from ai_guardrails.normalize.decode import candidates
 
 from . import gen_links, oracle
 
@@ -44,7 +44,7 @@ def s1_links() -> list[dict]:
             if oracle.leaves_site(item):
                 if item["protocol"] == "mailto:" and "***@" in item["url"]:
                     continue  # email already masked by PII (s***@host): no data, web blocks mailto anyway
-                kind = "both_layers" if item["web_safe"] else "fox_only"
+                kind = "both_layers" if item["web_safe"] else "aig_only"
                 failures.append({"check": "S1", "kind": kind, "form": form, "url": url, "text": text,
                                  "out": out, "rendered": item})
         # Over-blocking: a plain link to the shop must survive.

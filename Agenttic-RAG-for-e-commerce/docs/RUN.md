@@ -71,8 +71,8 @@ copy .env.example .env
 | `VECTOR_DB_DIR` | Có | Đường dẫn tương đối hoặc tuyệt đối tới ChromaDB (mặc định: `../database/chroma_db`). |
 | `LEGACY_LLM_GUARDRAIL` | Tùy chọn | Cơ chế guardrail LLM cũ (giá trị: `on` / `off`, mặc định: `on`). |
 | `LEGACY_PROMPT_DEFENSE` | Tùy chọn | Bộ lọc phòng vệ prompt injection cũ (giá trị: `on` / `off`, mặc định: `on`). |
-| `FOX_GUARD_MODE` | Tùy chọn | Chế độ bảo vệ FOX-Guardrails. Hiện tại **chỉ chấp nhận duy nhất giá trị `off`** (các giá trị khác sẽ báo lỗi cho tới khi triển khai Phần B; mặc định: `off`). |
-| `FOX_GUARD_ARM` | Tùy chọn | Tên cụm kiểm nghiệm FOX-Guardrails phục vụ A/B testing đối chuẩn. |
+| `AIG_MODE` | Tùy chọn | Chế độ bảo vệ AI-Guardrails. Hiện tại **chỉ chấp nhận duy nhất giá trị `off`** (các giá trị khác sẽ báo lỗi cho tới khi triển khai Phần B; mặc định: `off`). |
+| `AIG_ARM` | Tùy chọn | Tên cụm kiểm nghiệm AI-Guardrails phục vụ A/B testing đối chuẩn. |
 | `BENCH_RECORD` | Tùy chọn | Bật ghi dữ liệu đánh giá benchmark (đặt giá trị **`1`** để bật; giá trị khác hoặc `true` sẽ không ghi gì). Dữ liệu được ghi dưới dạng JSONL cục bộ vào `rag-service/bench_records/YYYY-MM-DD.jsonl` (đã gitignore), **không ghi vào cơ sở dữ liệu**. |
 | `BENCH_TEMPERATURE` | Tùy chọn | Nhiệt độ lấy mẫu (sampling temperature) cho LLM khi chạy benchmark (số thực từ `0.0` đến `2.0`; bỏ biến thì giữ cấu hình mặc định). |
 

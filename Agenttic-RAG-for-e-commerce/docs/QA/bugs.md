@@ -1,6 +1,6 @@
 # Nhật ký Lỗi & Vấn đề Kỹ thuật (Bug Tracker — QA Wave 3 & QA2)
 
-**Dự án**: Agentic RAG E-Commerce & FOX-Guardrails  
+**Dự án**: Agentic RAG E-Commerce & AI-Guardrails  
 **Ngày cập nhật**: 03/11/2026  
 **Người thực hiện**: Antigravity (Tầng 3 — Frontend & QA)  
 **Trạng thái tổng thể**: **Phát hiện 1 lỗi Backend (BUG-A-01), giao Codex sửa ở gói K5**

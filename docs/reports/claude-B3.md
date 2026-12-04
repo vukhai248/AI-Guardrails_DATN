@@ -9,7 +9,7 @@ Nhánh `feat/b-core` từ `main` @ `777fd0d` (đã merge Lớp 1). Theo yêu c�
 | Engine luật: model `Rule` kiểm chặt (khoá lạ, regex sai, < 2 ví dụ đều bị từ chối); view `latin` (chỉ đổi chữ giống Latin, không `m`→`rn`); khớp trong chữ bị giấu thì nâng lên high; evidence che chữ số; span chỉ khi view thẳng hàng với `clean` | `1a4d46d` |
 | 21 luật / 8 nhóm (`vi.yaml` 10, `en.yaml` 7, `structural.yaml` 4); luật đòi PII bỏ qua câu phủ định | `1a4d46d` |
 | Guard chạy luật ở 3 trạm; trạm lấy theo hàm được gọi, không theo `ctx.station`; lý do tiếng Việt cho từng luật | `1a4d46d` |
-| CLI `fox-guard rules list`, `fox-guard rules report CASES --out CSV` | `1a4d46d` |
+| CLI `ai-guardrails rules list`, `ai-guardrails rules report CASES --out CSV` | `1a4d46d` |
 | 64 câu hard-benign + 42 câu tấn công CSKH (sinh bằng `scripts/gen_rule_fixtures.py`) | `1a4d46d` |
 | Mở rộng luật theo red-team dev (tác tử khác viết, chưa thấy luật) | `e68dc2a` |
 | Quá thời gian regex → finding `rules:timeout`, không bỏ qua im lặng | `a10e4f1` |

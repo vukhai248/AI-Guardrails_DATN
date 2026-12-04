@@ -6,12 +6,12 @@ from uuid import UUID
 
 import pytest
 
-from fox_guard import Decision, Finding, Guard, GuardContext
+from ai_guardrails import Decision, Finding, Guard, GuardContext
 
 
 @pytest.mark.parametrize("station", ["input", "context", "output"])
 def test_check_stations_allow_clean_text_and_return_measured_decisions(station):
-    guard = Guard.from_config(Path(__file__).resolve().parents[1] / "fox-guard.yaml")
+    guard = Guard.from_config(Path(__file__).resolve().parents[1] / "ai-guardrails.yaml")
     context = GuardContext(session_id="synthetic-session", station=station)
     start = perf_counter()
     decision = getattr(guard, f"check_{station}")("Tie\u0302\u0301ng Vie\u0323\u0302t", context)
@@ -22,7 +22,7 @@ def test_check_stations_allow_clean_text_and_return_measured_decisions(station):
     assert decision.risk == "low"
     assert decision.findings == decision.flags == []
     # Weights are local only (gitignored): without them (CI) INPUT/CONTEXT run degraded, never block.
-    from fox_guard.detectors.classifier import local_path
+    from ai_guardrails.detectors.classifier import local_path
 
     clf = guard.config.classifier
     has_model = bool(clf.model_dir) and (local_path(clf.model_dir, clf.primary) / "config.json").exists()

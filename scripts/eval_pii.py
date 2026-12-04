@@ -6,8 +6,8 @@ import json
 import sys
 from collections import Counter
 
-from fox_guard.normalize import normalize
-from fox_guard.pii.recognizers import detect_pii
+from ai_guardrails.normalize import normalize
+from ai_guardrails.pii.recognizers import detect_pii
 
 
 def load(path):

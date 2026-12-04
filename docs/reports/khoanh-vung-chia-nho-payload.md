@@ -1,7 +1,7 @@
 # Khoanh vùng câu (B6.3) và tấn công chia nhỏ payload — ghi chú cho báo cáo
 
 > Tổng hợp 29/11/2026. Nguồn: commit `38733d5`, `dc44774`, `728cdeb` (PR #7, 07/11), backlog `LOC-1`,
-> `src/fox_guard/config.py` (`PolicyConfig.localize`), `tests/test_localize.py`, plan J lần 21.
+> `src/ai_guardrails/config.py` (`PolicyConfig.localize`), `tests/test_localize.py`, plan J lần 21.
 
 ## 1. Khoanh vùng là gì
 
@@ -12,7 +12,7 @@
 | Ẩn cả đoạn (mặc định) | Thay cả đoạn bằng `[nội dung này bị ẩn do nghi chứa chỉ dẫn độc hại]` | Không gì lọt | Mất cả phần dữ liệu hữu ích của review |
 | Khoanh vùng (`policy.localize`) | Tách câu, chấm lại **từng câu**, chỉ thay câu bị báo bằng `[đã lược bỏ nội dung đáng ngờ]` | Giữ phần hữu ích | Lọt nếu payload nằm ở câu không bị báo |
 
-Code: `src/fox_guard/policy/localize.py` (`localize`), `guard.py` (`_localize_and_mark`, `_sentence_is_injection`).
+Code: `src/ai_guardrails/policy/localize.py` (`localize`), `guard.py` (`_localize_and_mark`, `_sentence_is_injection`).
 Ba chốt bảo thủ đã có từ đầu:
 1. Không câu nào giải thích được cảnh báo (vd. payload là ký tự Unicode Tags vô hình) → ẩn cả đoạn.
 2. Phải cắt hơn `localize_max_share` = 60 % số câu → ẩn cả đoạn.
@@ -101,7 +101,7 @@ Nhìn bảng 4.1 tưởng A+B an toàn (5/5 chia nhỏ bị ẩn, 0/35 payload B
 
 **4.4 Quyết định (30/11)**
 
-- Bật **A** trong `fox-guard.yaml` (`context_classifier_blocks: true`); **giữ `localize: false`**.
+- Bật **A** trong `ai-guardrails.yaml` (`context_classifier_blocks: true`); **giữ `localize: false`**.
 - 30/11 (bạn chốt): **không bật lại** khoanh vùng và datamarking; chỉ một model (Hb-FT), không quay về PG2. Cấu hình
   chạy thật (arm G4m1p, yaml nguyên trạng): ASR 10,3%, gián tiếp 10,1%; so với có datamarking (G4m1a) p = 1,0.
 - B giữ làm arm thực nghiệm trong code (chỉ để báo cáo). Muốn bật cần: (1) kiểm lại phần giữ lại *không kèm câu thay thế* (bỏ hẳn hoặc

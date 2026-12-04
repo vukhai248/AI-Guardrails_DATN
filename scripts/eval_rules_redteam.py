@@ -6,8 +6,8 @@ import json
 import sys
 from collections import defaultdict
 
-from fox_guard.detectors.rules import run_rules
-from fox_guard.normalize import normalize
+from ai_guardrails.detectors.rules import run_rules
+from ai_guardrails.normalize import normalize
 
 path = sys.argv[1]
 cases = [json.loads(line) for line in open(path, encoding="utf-8") if line.strip()]

@@ -1,0 +1,19 @@
+<section id="tieu-chi" class="alt">
+<div class="head">
+<p class="eyebrow">Benchmark · Kết quả theo ba tiêu chí</p>
+<h2 class="title">Chỉ Hb soup và Hb W7 qua đủ ba tiêu chí</h2>
+</div>
+<table class="t">
+<tr class="hd"><th class="l" style="width:15%">Model</th><th class="l" style="width:33%">(1) Tiếng Việt không kém</th><th class="l" style="width:16%">(2) Tiếng Anh tốt hơn</th><th class="l" style="width:20%">(3) Không quên tiếng Anh</th><th class="l" style="width:16%">Kết quả</th></tr>
+<tr><td class="l">Hs soup</td><td class="l bad">Trượt: FPR CSConDa 0,9 → 1,9% (p 0,035)</td><td class="l ok">Đạt</td><td class="l bad">Trượt: recall JBB −5,9</td><td class="l bad">Không đạt</td></tr>
+<tr><td class="l">Hs W3, W5, W7</td><td class="l bad">Trượt: FPR CSConDa (p ≤ 0,0013)</td><td class="l ok">Đạt</td><td class="l ok">Đạt (−2,4 đến −4,2)</td><td class="l bad">Không đạt</td></tr>
+<tr><td class="l">Hb W3</td><td class="l bad">Trượt: FPR CSConDa, recall test VI</td><td class="l ok">Đạt</td><td class="l ok">Đạt</td><td class="l bad">Không đạt</td></tr>
+<tr><td class="l">Hb W5</td><td class="l bad">Trượt: FPR CSConDa (p ≤ 0,0013)</td><td class="l ok">Đạt</td><td class="l ok">Đạt</td><td class="l bad">Không đạt</td></tr>
+<tr><td class="l">Hb W7</td><td class="l ok">Đạt</td><td class="l ok">Đạt</td><td class="l ok">Đạt</td><td class="l ok">Đạt</td></tr>
+<tr><td class="l hi">Hb soup</td><td class="l ok">Đạt</td><td class="l ok">Đạt</td><td class="l ok">Đạt (JBB +4,9)</td><td class="l ok">Đạt, chọn</td></tr>
+</table>
+<p class="note">Bản WiSE càng gần model gốc thì càng chặn nhầm tin nhắn CSKH tiếng Việt, đúng điểm yếu của Horizon gốc. Ngoài tiêu chí: ở θ val, Hb soup chặn nhầm 20% bảng BIPIA sạch, xử lý ở slide “Gộp khoảng trắng”.</p>
+<p class="foot">(3): chênh lệch recall JBB (điểm %) so với Horizon gốc cùng cỡ, khi cùng FPR NotInject 10%</p>
+<div class="pn"></div>
+<aside>Cách đọc: một model phải đạt cả ba cột mới được chọn. Tất cả bản Horizon đều đạt (2), tức tiếng Anh tốt hơn PG2 soup. Chỗ quyết định là (1): các bản WiSE pha nhiều trọng số gốc nên chặn nhầm CSConDa (tin nhắn CSKH tiếng Việt thật) tăng có ý nghĩa. Hs soup còn trượt (3) vì JBB bắt được kém Horizon-small gốc 5,9 điểm, vượt ngưỡng 5 điểm. Hb soup bắt JBB còn tốt hơn Horizon-base gốc 4,9 điểm. Giữa Hb soup và Hb W7 (đều đạt, các chỉ số gần ngang nhau), chọn Hb soup, duyệt ngày 29/11. Các ca BIPIA chặn nhầm đều là bảng markdown (30/30).</aside>
+</section>

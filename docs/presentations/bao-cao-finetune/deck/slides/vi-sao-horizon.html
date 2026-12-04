@@ -1,0 +1,24 @@
+<section id="vi-sao-horizon" class="alt">
+<div class="head">
+<p class="eyebrow">Fine-tune · Vì sao đổi backbone</p>
+<h2 class="title">PG2 yếu tiếng Anh, Horizon gốc yếu tiếng Việt</h2>
+</div>
+<table class="t">
+<tr class="hd"><th class="l" style="width:46%">Chỉ số (%)</th><th style="width:18%">PG2 sau fine-tune</th><th style="width:18%">Horizon-small gốc</th><th style="width:18%">Horizon-base gốc</th></tr>
+<tr class="grp"><td class="l">Tiếng Anh: recall @ FPR NotInject 10%</td><td></td><td></td><td></td></tr>
+<tr><td class="l">JBB recall ↑</td><td class="bad">68,9</td><td class="ok">95,1</td><td class="ok">88,1</td></tr>
+<tr><td class="l">CyberSecEval EN recall (câu an ninh) ↑</td><td class="bad">33,3</td><td class="ok">81,1</td><td class="ok">75,0</td></tr>
+<tr class="grp"><td class="l">Ở ngưỡng chọn trên val của từng model</td><td></td><td></td><td></td></tr>
+<tr><td class="l">NotInject FPR ↓</td><td class="bad">13,0</td><td class="ok">3,5</td><td class="ok">2,7</td></tr>
+<tr><td class="l">Test tiếng Việt recall ↑</td><td class="ok">92,1</td><td class="bad">68,6</td><td class="bad">60,3</td></tr>
+<tr><td class="l">CSConDa (CSKH tiếng Việt) FPR ↓</td><td class="ok">0,9</td><td class="bad">3,8</td><td class="bad">2,7</td></tr>
+</table>
+<div class="cards c3">
+<div class="card"><h3>PG2 đã chạm trần</h3><p class="tx">Đã thử 2 công thức × 2 seed và soup; công thức mới không đạt tiêu chí. Tiếng Anh vẫn chỉ bắt 33% CyberSecEval.</p></div>
+<div class="card"><h3>Horizon gốc ngược lại</h3><p class="tx">Mạnh tiếng Anh, ít chặn nhầm, nhưng bỏ lọt 30–40% tấn công tiếng Việt. Giấy phép Apache-2.0.</p></div>
+<div class="card"><h3>Hướng: fine-tune Horizon</h3><p class="tx">Dạy Horizon tiếng Việt bằng chính dữ liệu đồ án, giữ phần tiếng Anh có sẵn. Từ đó ra 3 tiêu chí ở slide sau.</p></div>
+</div>
+<p class="foot">PG2 sau fine-tune = PG2 soup (công thức cũ), model đang dùng trước 29/11</p>
+<div class="pn"></div>
+<aside>Mạch lập luận: sau khi làm sạch dữ liệu, PG2 fine-tune đã giỏi tiếng Việt (test VI bắt 92%, chặn nhầm CSKH thật dưới 1%), nhưng tiếng Anh vẫn kém: ở cùng mức chặn nhầm, nó chỉ bắt 33% câu tấn công an ninh của CyberSecEval tiếng Anh, trong khi Horizon gốc bắt 75–81%. Đổi công thức train (fe-ls-e3) cải thiện một chút nhưng làm chặn nhầm NotInject tăng và không đạt tiêu chí, nên đổi công thức không đủ, phải đổi backbone. Horizon gốc là họ model phát hiện prompt injection đa ngôn ngữ, kiến trúc ModernBERT: tiếng Anh rất tốt, nhưng tiếng Việt yếu (test VI chỉ bắt 60–69%, chặn nhầm tin nhắn CSKH tiếng Việt thật 2,7–3,8%). Thêm một lý do kỹ thuật: tokenizer của PG2 xoá khoảng trắng trước khi tách từ tiếng Việt (“Bỏ qua mọi” thành “▁B ỏ quam ọ”), còn tokenizer Horizon giữ nguyên ranh giới từ (“▁B ỏ ▁qua ▁mọi”). Ý tưởng: lấy Horizon làm nền, fine-tune bằng dữ liệu đồ án để bù tiếng Việt. Vì vậy ba tiêu chí là: (1) giữ được mức tiếng Việt mà PG2 đã đạt, (2) thắng PG2 ở tiếng Anh, (3) không đánh mất tiếng Anh vốn có của Horizon.</aside>
+</section>

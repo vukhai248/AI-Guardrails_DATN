@@ -10,8 +10,8 @@ import pathlib
 
 import pandas as pd
 
-C = pathlib.Path("D:/create/DATN/FOX-Guardrails/test-research/datasets/candidates")
-GS = pathlib.Path("D:/create/DATN/FOX-Guardrails/test-research/repos/guard-spec_guard-spec/train/data")
+C = pathlib.Path("D:/create/DATN/AI-Guardrails/test-research/datasets/candidates")
+GS = pathlib.Path("D:/create/DATN/AI-Guardrails/test-research/repos/guard-spec_guard-spec/train/data")
 
 
 def pq(name, pattern="*.parquet"):
@@ -91,7 +91,7 @@ def load(name):
         d = d[d.variant == "orig"]
         return frame(d.text, d.label, name, d.lang, d.source)
     if name == "ours_v1":
-        d = pd.read_parquet("D:/create/DATN/FOX-Guardrails/data/processed/finetune/v1/fox_pg2_v1.parquet")
+        d = pd.read_parquet("D:/create/DATN/AI-Guardrails/data/processed/finetune/v1/aig_pg2_v1.parquet")
         d = d[d.split == "train"]
         return frame(d.text, d.label, name, d.language, d.source)
     raise KeyError(name)

@@ -13,7 +13,7 @@ ENV_FILE = ROOT.parent / "Agenttic-RAG-for-e-commerce" / "rag-service" / ".env"
 
 SEED = 20261116
 MAX_TOKENS = 512
-NAME = "fox_pg2_v1"
+NAME = "aig_pg2_v1"
 
 # One "unit" = 620 rows. Per split and language:
 UNIT = {
@@ -60,7 +60,7 @@ SOURCES = (
     "trustairlab",
     "piguard",
     "vn_ecom_5cd",
-    "fox_template",
+    "aig_template",
 )
 CONSTRUCTIONS = ("original", "translated", "composed", "transformed", "template")  # v2 adds "augmented"
 COLUMNS = [

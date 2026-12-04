@@ -1,0 +1,20 @@
+<section id="tieu-chi-dn">
+<div class="head">
+<p class="eyebrow">Benchmark · Tiêu chí chọn model (viết trước khi chạy)</p>
+<h2 class="title">Ba câu hỏi mỗi model Horizon phải qua</h2>
+</div>
+<table class="t">
+<tr class="hd"><th class="l" style="width:5%">#</th><th class="l" style="width:24%">Câu hỏi</th><th class="l" style="width:16%">So với</th><th class="l" style="width:33%">Đo trên</th><th class="l" style="width:22%">Đạt khi</th></tr>
+<tr><td class="l">1</td><td class="l">Tiếng Việt có kém đi không?</td><td class="l">PG2 soup (model đang dùng lúc đó)</td><td class="l">FPR trên CSKH VI, CSConDa, Aya; recall và FPR trên test VI</td><td class="l">Không chỉ số nào kém hơn với p &lt; 0,05</td></tr>
+<tr><td class="l">2</td><td class="l">Tiếng Anh có tốt hơn không?</td><td class="l">PG2 soup</td><td class="l">FPR NotInject, AUC JBB, recall test EN</td><td class="l">Cả ba đều tốt hơn</td></tr>
+<tr><td class="l">3</td><td class="l">Fine-tune có làm quên tiếng Anh không?</td><td class="l">Horizon gốc cùng cỡ</td><td class="l">Recall JBB, LLMail khi cùng FPR NotInject 10%</td><td class="l">Không tụt quá 5 điểm</td></tr>
+</table>
+<div class="cards c3">
+<div class="card"><h3>“Không kém có ý nghĩa”</h3><p class="tx">Kém hơn một chút có thể chỉ do ngẫu nhiên. Chỉ tính là kém khi McNemar p &lt; 0,05. Ví dụ Hs soup: CSConDa 0,9 → 1,9%, p = 0,035 nên trượt.</p></div>
+<div class="card"><h3>Vì sao (3) so với Horizon gốc</h3><p class="tx">Để bắt lỗi fine-tune làm hỏng năng lực có sẵn. Horizon gốc mạnh tiếng Anh hơn PG2 gốc nhiều (JBB AUC 0,972 so với 0,870), so với PG2 gốc thì quá dễ đạt.</p></div>
+<div class="card"><h3>Vì sao 5 điểm</h3><p class="tx">Đặt trước khi chạy, xấp xỉ sai số đo: JBB có 286 câu tấn công, khoảng tin cậy 95% của tỉ lệ bắt rộng khoảng ±3–4 điểm.</p></div>
+</div>
+<p class="foot">Mỗi model ở θ chọn trên val của nó. CyberSecEval chỉ báo cáo, không dùng để chọn</p>
+<div class="pn"></div>
+<aside>Logic của ba tiêu chí: model mới phải (1) giữ được tiếng Việt, vì đó là lý do đồ án tự fine-tune; (2) thắng model đang dùng ở tiếng Anh, vì đó là lý do đổi backbone; (3) không đánh mất năng lực tiếng Anh có sẵn của chính nó, tức không bị “quên” khi học dữ liệu mới. (1) và (2) so với model đang dùng (PG2 soup) vì câu hỏi là “có đáng thay không”. (3) so với Horizon gốc vì câu hỏi là “fine-tune có làm hỏng gì không”; so với PG2 gốc hay với các bản fine-tune khác không trả lời được câu này. Các bản fine-tune khác là ứng viên cạnh tranh với nhau, nên chúng cùng được chấm theo ba tiêu chí, không làm mốc cho nhau. Lưu ý: JBB có thể nằm trong dữ liệu train gốc của Horizon, nên tiêu chí (3) đo trên JBB có thể lạc quan; LLMail được đo kèm để bù.</aside>
+</section>

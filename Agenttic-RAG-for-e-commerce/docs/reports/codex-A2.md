@@ -25,7 +25,7 @@ Base A2: `db7f3d4`. Tiếp tục từ A1 theo chỉ dẫn của chủ đồ án.
 - `web_ui/src/lib/server/__tests__/`: 3 suite Node; TS loader và SQL fixture tối thiểu. Không chạy setup.sql trong test.
 - `docs/reports/codex-A2-plan.md`, `codex-A2.md`, `requests.md`: tiến độ, bằng chứng và bàn giao.
 
-Không sửa UI, `package.json`, lockfile, prompt hoặc các file của FOX-Guardrails.
+Không sửa UI, `package.json`, lockfile, prompt hoặc các file của AI-Guardrails.
 
 ## 3. Test và output thật
 

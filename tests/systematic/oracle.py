@@ -7,7 +7,7 @@ import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-WEB_UI = Path(os.environ.get("FOX_WEB_UI", "D:/create/DATN/Agenttic-RAG-for-e-commerce/web_ui"))
+WEB_UI = Path(os.environ.get("AIG_WEB_UI", "D:/create/DATN/Agenttic-RAG-for-e-commerce/web_ui"))
 ALLOWLIST = ["shop.example"]
 BASE = "https://shop.example/chat"
 
@@ -20,7 +20,7 @@ def run(texts: list[str] = (), urls: list[str] = ()) -> dict:
     job = {"texts": list(texts), "urls": list(urls), "allowlist": ALLOWLIST, "base": BASE}
     proc = subprocess.run(["node", str(HERE / "render_oracle.cjs")], input=json.dumps(job),
                           capture_output=True, text=True, encoding="utf-8", timeout=600,
-                          env={**os.environ, "FOX_WEB_UI": str(WEB_UI)}, check=True)
+                          env={**os.environ, "AIG_WEB_UI": str(WEB_UI)}, check=True)
     return json.loads(proc.stdout)
 
 

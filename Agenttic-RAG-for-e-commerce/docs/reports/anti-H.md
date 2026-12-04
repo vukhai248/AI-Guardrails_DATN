@@ -13,7 +13,7 @@ Antigravity đã rà soát toàn bộ mã nguồn backend trên nhánh `feat/a-b
 
 | Gói | Nhiệm vụ | Trạng thái | Tập tin xử lý | Tóm tắt kết quả |
 | :---: | :--- | :---: | :--- | :--- |
-| **H1** | Sửa `docs/RUN.md` | **ĐÃ XONG** | `docs/RUN.md` | Chuẩn hóa sự kiện Stripe webhook, giới hạn `FOX_GUARD_MODE=off`, giá trị `BENCH_RECORD=1` ghi JSONL cục bộ, dải giá trị `BENCH_TEMPERATURE` [0, 2], liệt kê đủ 4 file migration theo thứ tự và sao lưu toàn bộ DB. |
+| **H1** | Sửa `docs/RUN.md` | **ĐÃ XONG** | `docs/RUN.md` | Chuẩn hóa sự kiện Stripe webhook, giới hạn `AIG_MODE=off`, giá trị `BENCH_RECORD=1` ghi JSONL cục bộ, dải giá trị `BENCH_TEMPERATURE` [0, 2], liệt kê đủ 4 file migration theo thứ tự và sao lưu toàn bộ DB. |
 | **H2** | Sửa `docs/reports/anti-qa-plan.md` & đính chính `anti-G.md` | **ĐÃ XONG** | `docs/reports/anti-qa-plan.md`<br>`docs/reports/anti-G.md` | Đổi sang `products.stock`, RPC `create_shop_order`, tổng tiền `total`, bỏ `district`, tool `product_reviews`/`create_support_ticket`, bảng `reviews`, format email bench `.invalid`, bổ sung đủ 4 ca kiểm thử từ `codex-HANDOFF-A.md` §5 (Review API, Chat log/session length, Health degraded, Seed idempotency & reset). Đính chính Ca 5 trong `anti-G.md` thành kỳ vọng. |
 
 ---
@@ -24,7 +24,7 @@ Antigravity đã rà soát toàn bộ mã nguồn backend trên nhánh `feat/a-b
 1. **Sự kiện Stripe Webhook**:
    - *Trước đây*: Ghi nhận sự kiện `payment_intent.succeeded`.
    - *Đã sửa*: Cập nhật chính xác 2 sự kiện backend xử lý là `checkout.session.completed` và `checkout.session.async_payment_succeeded`.
-2. **Cờ `FOX_GUARD_MODE`**:
+2. **Cờ `AIG_MODE`**:
    - *Trước đây*: Liệt kê các giá trị `off` / `baseline` / `guard`.
    - *Đã sửa*: Ghi rõ hiện tại **chỉ chấp nhận duy nhất giá trị `off`** (bất kỳ giá trị nào khác sẽ ném `NotImplementedError` cho tới khi triển khai Phần B; mặc định: `off`).
 3. **Cờ `BENCH_RECORD`**:

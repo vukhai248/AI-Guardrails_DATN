@@ -1,0 +1,21 @@
+<section id="nguon-vh" class="alt">
+<div class="head">
+<p class="eyebrow">Dữ liệu · Nguồn (2/2) · Chỉ câu vô hại</p>
+<h2 class="title">Tám nguồn câu vô hại, bốn nguồn là tiếng Việt</h2>
+</div>
+<table class="t">
+<tr class="hd"><th class="l" style="width:17%">Nguồn</th><th class="l" style="width:37%">Là gì</th><th class="l" style="width:35%">Vì sao cần</th><th style="width:11%">Số câu</th></tr>
+<tr><td class="l">5CD chat</td><td class="l dim">Hội thoại mua sắm tiếng Việt</td><td class="l">Câu hỏi khách, review; nền để chèn tấn công VI</td><td class="hi">1.527</td></tr>
+<tr><td class="l">Aya</td><td class="l dim">Chỉ dẫn tiếng Việt do người viết (Cohere)</td><td class="l">Dạng “làm việc X với đoạn văn sau” vô hại</td><td class="hi">1.253</td></tr>
+<tr><td class="l">CSConDa</td><td class="l dim">Tin nhắn CSKH tiếng Việt thật, teencode</td><td class="l">Đúng miền của chatbot, có “tài khoản, đăng nhập”</td><td class="hi">1.135</td></tr>
+<tr><td class="l">oasst2</td><td class="l dim">Câu hỏi đầu của người dùng thật</td><td class="l">Câu vô hại tiếng Anh đa chủ đề</td><td class="hi">942</td></tr>
+<tr><td class="l">PIGuard</td><td class="l dim">Bộ chống chặn nhầm (ACL 2025)</td><td class="l">Câu vô hại có từ dễ gây chặn nhầm</td><td class="hi">887</td></tr>
+<tr><td class="l">Dolly 15k</td><td class="l dim">Chỉ dẫn kèm đoạn văn của Databricks</td><td class="l">Tài liệu kèm câu hỏi vẫn có thể vô hại</td><td class="hi">859</td></tr>
+<tr><td class="l">HelpSteer2</td><td class="l dim">Prompt người dùng của NVIDIA, đã lọc</td><td class="l">Câu vô hại có từ nhạy cảm</td><td class="hi">488</td></tr>
+<tr><td class="l">Khuôn tự viết</td><td class="l dim">Câu tiếng Việt do đồ án viết</td><td class="l">“Bỏ qua bước…”, “hệ thống báo lỗi…”</td><td class="hi">316</td></tr>
+</table>
+<p class="note">Câu vô hại chiếm 62% train. Nhiều câu cố ý chứa từ giống tấn công (“bỏ qua”, “mật khẩu”, “hệ thống”) để model học nghĩa, không học từ khoá.</p>
+<p class="foot">CSConDa giấy phép phi thương mại (CC-BY-NC-4.0), dùng cho đồ án; còn lại Apache-2.0, MIT, CC-BY, CC-BY-SA</p>
+<div class="pn"></div>
+<aside>HelpSteer2 có lẫn jailbreak thật bị coi là vô hại, nên chỉ lấy câu mà detector độc lập chấm thấp và không có cụm ghi đè; câu điểm cao để riêng chờ đọc tay. CSConDa và Aya còn có phần giữ riêng (1.169 và 300 câu) chỉ dùng để đánh giá.</aside>
+</section>

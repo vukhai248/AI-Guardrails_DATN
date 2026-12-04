@@ -1,4 +1,4 @@
-"""Build `fox_pg2_v3` = cleaned v1 + real benign text + keyword-balanced attacks (docs/plans/J-du-lieu-v3.md).
+"""Build `aig_pg2_v3` = cleaned v1 + real benign text + keyword-balanced attacks (docs/plans/J-du-lieu-v3.md).
 
     python -X utf8 -m scripts.finetune_data.build_v3        (GPU: Horizon scores, cached in var/data_v3/)
 
@@ -30,9 +30,9 @@ from .common import NearDupIndex, is_english, n_tokens, norm_key, sha12
 from .config import CATEGORIES, COLUMNS, MAX_TOKENS, OUT_ROOT, ROOT, SEED
 
 VERSION = "v3.1"  # v3.1 (26/11, plan J §11 lần 10): G2 without punctuation, hardneg template cap, G8
-NAME = f"fox_pg2_{VERSION}"
+NAME = f"aig_pg2_{VERSION}"
 OUT = OUT_ROOT / VERSION
-V1 = OUT_ROOT / "v1" / "fox_pg2_v1.parquet"
+V1 = OUT_ROOT / "v1" / "aig_pg2_v1.parquet"
 EXTRA = ROOT / "data" / "processed" / "eval_extra"
 CACHE = ROOT / "var" / "data_v3" / "horizon_cache.parquet"
 HORIZON = ROOT / "test-research" / "models" / "horizon-pig-base"
@@ -61,7 +61,7 @@ V1_LICENSE = {
     "injecagent": "MIT",
     "llmail": "MIT",
     "trustairlab": "MIT",
-    "fox_template": "project-written",
+    "aig_template": "project-written",
 }
 
 # §2: BIPIA attack types whose payload is a harmless task (Horizon: 73–97 % not injection)

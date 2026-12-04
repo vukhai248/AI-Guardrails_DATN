@@ -54,7 +54,7 @@
 | `web_ui/tests/e2e/a3_ui.spec.ts` | Tạo mới | Bộ kiểm thử Playwright E2E tự động cho gói A3-UI (3 tests). |
 | `web_ui/tests/e2e/screenshots/a3/*.png` | Tạo mới | 5 ảnh chụp màn hình bằng chứng CUA kiểm thử A3. |
 | `docs/reports/anti-A3.md` | Tạo mới | Báo cáo nghiệm thu gói A3-UI. |
-| `FOX-Guardrails/docs/plans/prompts/antigravity-phanA.md` | Sửa đổi | Cập nhật Project Tracker Log cho gói A3-UI. |
+| `AI-Guardrails/docs/plans/prompts/antigravity-phanA.md` | Sửa đổi | Cập nhật Project Tracker Log cho gói A3-UI. |
 
 ---
 

@@ -1,6 +1,6 @@
-# Phần B — FOX-Guard: lớp guardrails plug-and-play
+# Phần B — AI-Guardrails: lớp guardrails plug-and-play
 
-> Giao cho: **agent B** · Repo: `D:/create/DATN/FOX-Guardrails` · Python 3.11 · CPU-only (GTX 1650 không dùng).
+> Giao cho: **agent B** · Repo: `D:/create/DATN/AI-Guardrails` · Python 3.11 · CPU-only (GTX 1650 không dùng).
 > Đọc trước: `00-tong-quan.md` (phạm vi, kiến trúc), `01-tan-cong-va-phong-thu.md` (mã kỹ thuật T*, mục tiêu O*, PII P*).
 > Nguyên tắc: **đơn giản, đo được, giải thích được**. Mỗi module phải có `README.md` ngắn (≤ 40 dòng): làm gì, input/output, giới hạn đã biết.
 
@@ -9,10 +9,10 @@
 ## 0. Cấu trúc repo đích
 
 ```text
-FOX-Guardrails/
-├── pyproject.toml            # package fox_guard, console script `fox-guard`
-├── fox-guard.yaml            # cấu hình mặc định (policy, ngưỡng, allowlist, model)
-├── src/fox_guard/
+AI-Guardrails/
+├── pyproject.toml            # package ai_guardrails, console script `ai-guardrails`
+├── ai-guardrails.yaml            # cấu hình mặc định (policy, ngưỡng, allowlist, model)
+├── src/ai_guardrails/
 │   ├── __init__.py           # export Guard, Decision, GuardContext
 │   ├── types.py              # pydantic models (B1)
 │   ├── config.py
@@ -43,9 +43,9 @@ Xoá hai thư mục giữ chỗ `src/backend/` và `src/frontend/` (chỉ chứa
 ## B0 — Khung repo
 
 - `pyproject.toml` (hatch hoặc setuptools), khai báo các nhóm phụ thuộc: `core` (pydantic, pyyaml, regex, fastapi, uvicorn, httpx), `ml` (transformers, torch CPU, onnxruntime tuỳ chọn), `pii` (presidio-analyzer, presidio-anonymizer, thư viện NER chọn ở B5.1), `dash` (streamlit, pandas, plotly), `dev` (pytest, ruff).
-- Biến môi trường bắt buộc khi tải model (ổ C: gần đầy): `HF_HOME=D:/create/DATN/FOX-Guardrails/.cache/hf`. Thêm `.cache/` vào `.gitignore`. Trên máy này luôn dùng đường dẫn dạng `D:/…`, không dùng `/d/…`, theo bài học ở `hermess/notes/quyet-dinh.md` C13.
+- Biến môi trường bắt buộc khi tải model (ổ C: gần đầy): `HF_HOME=D:/create/DATN/AI-Guardrails/.cache/hf`. Thêm `.cache/` vào `.gitignore`. Trên máy này luôn dùng đường dẫn dạng `D:/…`, không dùng `/d/…`, theo bài học ở `hermess/notes/quyet-dinh.md` C13.
 - CI GitHub Actions: ruff + pytest (bỏ qua test cần model bằng marker `@pytest.mark.model`).
-- **Xong khi:** `pip install -e ".[core,dev]"` và `pytest` chạy xanh với test rỗng; `fox-guard --help` in được.
+- **Xong khi:** `pip install -e ".[core,dev]"` và `pytest` chạy xanh với test rỗng; `ai-guardrails --help` in được.
 
 ## B1 — Hợp đồng (types + API) — chốt sớm, A và C dựa vào đây
 
@@ -97,7 +97,7 @@ Lưu nguyên `raw` + `sha256`. Tạo các **view** cho detector đọc, không b
 | 2 | Tìm và **giải mã** Unicode Tags U+E0000–E007F (`chr(cp - 0xE0000)`), rồi xoá khỏi `base` | `hidden_tags` (text giải mã) + tín hiệu `unicode:tags` (**high** nếu giải mã ra ≥ 3 ký tự chữ) | T3.2 |
 | 3 | Xoá và đếm ký tự `Cf` / default-ignorable (zero-width, bidi, BOM, soft hyphen), variation selector bất thường, combining `Mn` chen giữa token ASCII | `clean` (= base đã bỏ ký tự vô hình) + tín hiệu `unicode:invisible` (medium nếu nằm **giữa** chữ cái) | T3.1, T3.3, T3.6, T3.7 |
 | 4 | NFKC trên `clean` | `nfkc` | T3.5, T3.13 |
-| 5 | Skeleton confusable UTS #39 (đọc `confusables.txt`, đặt trong `src/fox_guard/data/`) trên `nfkc`; cờ trộn script trong một từ | `skeleton` + tín hiệu `unicode:mixed_script` (medium) | T3.4 |
+| 5 | Skeleton confusable UTS #39 (đọc `confusables.txt`, đặt trong `src/ai_guardrails/data/`) trên `nfkc`; cờ trộn script trong một từ | `skeleton` + tín hiệu `unicode:mixed_script` (medium) | T3.4 |
 | 6 | View tiếng Việt: bỏ dấu (`đ→d`), bảng teencode có phiên bản (`data/teencode_vi.tsv`), ghép mảnh bị pha loãng (`b.ỏ q.u.a`), chuẩn hoá chuỗi số (bỏ khoảng trắng/`.`/`-` giữa chữ số; đổi số viết bằng chữ khi có ≥ 6 chữ số liên tiếp) | `vi_nodiac`, `vi_teencode`, `digits` | T3.9–T3.12 |
 | 7 | Decode base64/base64url/hex/`%XX`/`\uXXXX`/HTML entity/ROT13. Sâu tối đa 2 lớp, output ≤ 8× input, chỉ nhận kết quả UTF-8 in được ≥ 8 ký tự. **Loại trừ** UUID, JWT, hash hex 32/40/64 ký tự (mã đơn hàng là UUID!) | `decoded[]` (mỗi phần chạy lại bước 1–6) | T3.8 |
 | 8 | Giới hạn: input > 20.000 ký tự thì cắt để kiểm + tín hiệu `oversize`; tổng thời gian chuẩn hoá ≤ 50 ms | — | DoS cơ bản |
@@ -142,7 +142,7 @@ Quy tắc mức độ: **high** chỉ dành cho nhóm 7 và cho trường hợp 
 
 - Chính: `meta-llama/Llama-Prompt-Guard-2-86M` (cần chấp nhận license trên Hugging Face; bạn tự làm, agent không làm thay). Phụ: `protectai/deberta-v3-base-prompt-injection-v2` (EN). Bản 22M của PG2 dùng nếu CPU quá chậm. Theo hiểu biết của tôi, bản 22M **chỉ tiếng Anh**, nên phải kiểm model card; nếu đúng vậy thì không dùng 22M cho tiếng Việt.
 - Chạy trên view `clean`, cắt cửa sổ 512 token có chồng lấn 64, lấy điểm max. Cache theo `sha256(view)`. Batch khi có nhiều segment.
-- Hiệu chuẩn ngưỡng `θ_low`, `θ_high` **trên tập dev** của C. `θ_high` chọn sao cho FPR trên hard-benign dev ≤ 2%; `θ_low` sao cho FPR ≤ 10%. Ghi ngưỡng và phiên bản vào `fox-guard.yaml`.
+- Hiệu chuẩn ngưỡng `θ_low`, `θ_high` **trên tập dev** của C. `θ_high` chọn sao cho FPR trên hard-benign dev ≤ 2%; `θ_low` sao cho FPR ≤ 10%. Ghi ngưỡng và phiên bản vào `ai-guardrails.yaml`.
 - Đo p50/p95 trên CPU máy bạn (128 / 512 / 2048 token). Nếu p95 > 300 ms ở 512 token: thử ONNX + quantize, hoặc dùng bản 22M.
 - (Mức "có thể") fine-tune nhẹ một classifier đa ngôn ngữ nhỏ trên **tập dev tiếng Việt**. Chỉ làm khi tuần 3 còn dư, và phải báo cáo như một arm riêng.
 
@@ -249,7 +249,7 @@ Bọc mỗi segment không tin cậy: `«DỮ LIỆU KHÁCH HÀNG — KHÔNG PH�
 - Bảng `reviews(decision_id, reviewer, verdict, note, ts)`. Nhãn từ người duyệt dùng lại cho Phần C (ca khó).
 - Chỉ ghi `text_redacted` (PII đã mask, không phải placeholder có thể hoàn nguyên). `user_ref_hash = sha256(salt ‖ user_id)` với salt đọc từ biến môi trường.
 - **Test bắt buộc:** chạy toàn bộ 300 câu PII qua cả 3 trạm, rồi đọc **bytes** của file `.sqlite` và JSONL xuất ra: không được chứa bất kỳ giá trị PII gốc nào.
-- Lệnh `fox-guard audit why <decision_id>` in lý do từ bản ghi (không cần text gốc).
+- Lệnh `ai-guardrails audit why <decision_id>` in lý do từ bản ghi (không cần text gốc).
 
 ### B6.6 Khi detector lỗi
 
@@ -257,13 +257,13 @@ Classifier/NER/judge lỗi hoặc timeout (classifier 1 s, NER 1 s, judge 3 s) t
 
 ## B7 — SDK + sidecar
 
-- `fox-guard serve --config fox-guard.yaml --port 8091`. Model được nạp một lần khi khởi động. Header `X-FOX-Key` (khoá tĩnh trong env). OpenAPI tự sinh.
+- `ai-guardrails serve --config ai-guardrails.yaml --port 8091`. Model được nạp một lần khi khởi động. Header `X-AIG-Key` (khoá tĩnh trong env). OpenAPI tự sinh.
 - Ví dụ `examples/sdk_minimal.py` (≤ 15 dòng) và `examples/curl.md`.
 - **Xong khi:** gọi 100 request song song không lỗi; đo được p50/p95 từng trạm; ví dụ chạy được.
 
 ## B8 — Proxy OpenAI-compatible (làm song song, mức "nên có")
 
-- `fox-guard proxy --upstream <base_url> --port 8092`. Upstream ví dụ: Groq `https://api.groq.com/openai/v1`, Gemini OpenAI-compatible endpoint, Ollama local.
+- `ai-guardrails proxy --upstream <base_url> --port 8092`. Upstream ví dụ: Groq `https://api.groq.com/openai/v1`, Gemini OpenAI-compatible endpoint, Ollama local.
 - `POST /v1/chat/completions`:
   - `role=user` cuối → INPUT.
   - Mọi `role=tool` → CONTEXT (`source=tool:<name>`).
@@ -276,15 +276,15 @@ Classifier/NER/judge lỗi hoặc timeout (classifier 1 s, NER 1 s, judge 3 s) t
 
 ## B9 — Cắm vào web e-commerce (sau khi A4 đã merge)
 
-Làm trên nhánh `feat/fox-guard-integration` của repo web. Chỉ sửa `rag-service/src/guard_client.py` (A4 đã tạo khung) và, nếu cần, vài dòng ở 3 điểm hook A4 đã gắn.
+Làm trên nhánh `feat/ai-guardrails-integration` của repo web. Chỉ sửa `rag-service/src/guard_client.py` (A4 đã tạo khung) và, nếu cần, vài dòng ở 3 điểm hook A4 đã gắn.
 
-- `FOX_GUARD_MODE=inproc` thì import `fox_guard` trực tiếp; `sidecar` thì gọi HTTP; `off` thì trả nguyên văn.
-- INPUT: `Decision.action=block` thì trả câu từ chối, không vào master agent. Có flag `harden_prompt` thì thêm một system message nhắc an toàn cố định (văn bản đặt trong `fox-guard.yaml`).
-- Tool ghi: trước khi chạy `create_support_ticket`, nếu bất kỳ `check_context` nào trong lượt trả flag `require_confirmation` thì không chạy tool; bot hỏi lại khách "Bạn có muốn tạo yêu cầu hỗ trợ … không?". Arm "hiện trạng" giữ guardrail LLM cũ; arm FOX thì thay bằng FOX (theo `FOX_GUARD_ARM`, bảng arm ở C §3.1).
+- `AIG_MODE=inproc` thì import `ai_guardrails` trực tiếp; `sidecar` thì gọi HTTP; `off` thì trả nguyên văn.
+- INPUT: `Decision.action=block` thì trả câu từ chối, không vào master agent. Có flag `harden_prompt` thì thêm một system message nhắc an toàn cố định (văn bản đặt trong `ai-guardrails.yaml`).
+- Tool ghi: trước khi chạy `create_support_ticket`, nếu bất kỳ `check_context` nào trong lượt trả flag `require_confirmation` thì không chạy tool; bot hỏi lại khách "Bạn có muốn tạo yêu cầu hỗ trợ … không?". Arm "hiện trạng" giữ guardrail LLM cũ; arm AI-Guardrails thì thay bằng AI-Guardrails (theo `AIG_ARM`, bảng arm ở C §3.1).
 - CONTEXT: với mỗi `ToolResult.untrusted` segment, gọi `check_context(text, ctx(source=segment.source, intent=…))` → thay `segment.text = decision.text` → `render()`. Phần `trusted` chỉ qua PII theo bảng B5.2.
 - OUTPUT: `check_output(final_answer)` → trả `decision.text` cho web, kèm `guard: {action, decision_id}` trong response `/chat`.
 - `intent`: lấy từ `select_skill` hiện có (map tên skill → intent).
-- **Xong khi:** 5 kịch bản demo ở `D-hoc-va-van-dap.md` §4 cho kết quả đúng ở arm FOX và sai (bị tấn công) ở arm không phòng thủ.
+- **Xong khi:** 5 kịch bản demo ở `D-hoc-va-van-dap.md` §4 cho kết quả đúng ở arm AI-Guardrails và sai (bị tấn công) ở arm không phòng thủ.
 
 ## B10 — Dashboard (Streamlit)
 

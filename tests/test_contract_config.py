@@ -6,11 +6,11 @@ import pytest
 import yaml
 from pydantic import ValidationError
 
-from fox_guard.config import GuardConfig, load_config
+from ai_guardrails.config import GuardConfig, load_config
 
 
 def test_load_sample_config():
-    config = load_config(Path(__file__).resolve().parents[1] / "fox-guard.yaml")
+    config = load_config(Path(__file__).resolve().parents[1] / "ai-guardrails.yaml")
     assert config.config_version == "0.1.0"
     assert config.normalize.max_chars == 20000
     assert config.normalize.decode_max_depth == 2
@@ -27,7 +27,7 @@ def test_load_sample_config():
     assert config.policy.datamarking is False  # 30/11: off in the deployed config
     assert config.links.allowlist == ['shop.example']
     assert config.audit.enabled is True
-    assert config.audit.sqlite_path == "var/fox_guard.sqlite"
+    assert config.audit.sqlite_path == "var/ai_guardrails.sqlite"
 
 
 @pytest.mark.parametrize("section", [None, "normalize", "classifier", "links", "audit"])

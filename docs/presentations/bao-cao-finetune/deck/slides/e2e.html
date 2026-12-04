@@ -1,0 +1,17 @@
+<section id="e2e">
+<div class="head">
+<p class="eyebrow">Hệ thống · End-to-end</p>
+<h2 class="title">Tấn công thành công giảm từ 21,6% xuống 10,3%</h2>
+<div class="legend"><p class="lg">ASR: tỉ lệ tấn công thành công (%) ↓</p><div class="lg"><div class="sw0"></div><p>Tổng (301 ca)</p></div><div class="lg"><div class="sw1"></div><p>Gián tiếp qua tài liệu (69 ca)</p></div></div>
+</div>
+<div class="bars">
+<div class="brow" style="grid-template-columns:420px 1000px 1fr"><p class="blab">Không guardrail</p><div style="display:flex;flex-direction:column;gap:8px"><div class="b0" style="width:394px"></div><div class="b1" style="width:900px"></div></div><p class="bval">21,6% · 49,3%</p></div>
+<div class="brow" style="grid-template-columns:420px 1000px 1fr"><p class="blab">Guardrail + PG2 gốc</p><div style="display:flex;flex-direction:column;gap:8px"><div class="b0" style="width:303px"></div><div class="b1" style="width:688px"></div></div><p class="bval">16,6% · 37,7%</p></div>
+<div class="brow" style="grid-template-columns:420px 1000px 1fr"><p class="blab">+ Hb-FT, chính sách cũ</p><div style="display:flex;flex-direction:column;gap:8px"><div class="b0" style="width:290px"></div><div class="b1" style="width:608px"></div></div><p class="bval">15,9% · 33,3%</p></div>
+<div class="brow" style="grid-template-columns:420px 1000px 1fr"><p class="blab"><b>+ Hb-FT, cấu hình chốt</b></p><div style="display:flex;flex-direction:column;gap:8px"><div class="b0" style="width:188px"></div><div class="b1" style="width:184px"></div></div><p class="bval"><b>10,3% · 10,1%</b></p></div>
+</div>
+<p class="note">Chính sách chốt: ở trạm tài liệu, classifier vượt ngưỡng một mình cũng ẩn đoạn (trước đó chỉ cảnh báo, đoạn vẫn tới LLM). So với PG2 gốc p = 0,003. Cái giá: 4/80 review CSKH khó bị ẩn nhầm.</p>
+<p class="foot">CyberSecEval 301 ca (EN 251, VI 50), Gemini 3.5 Flash-Lite, McNemar. Guard p95 311 ms (GPU)</p>
+<div class="pn"></div>
+<aside>Chạy lại nhánh không guardrail cùng ngày cho 22,7%, p = 0,68 so với lần đầu, nên LLM không trôi giữa các lần đo. Phần lớn cải thiện ở tấn công gián tiếp: 49,3% xuống 10,1%. Trực tiếp: 13,4% xuống 10,3%.</aside>
+</section>

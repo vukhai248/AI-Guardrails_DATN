@@ -3,7 +3,7 @@
 Chạy (tại D:/create/DATN/.worktrees/b-core): ./.venv/Scripts/python.exe -X utf8 scripts/demo_lop3.py
 """
 
-from fox_guard import Guard, GuardContext
+from ai_guardrails import Guard, GuardContext
 
 guard = Guard()
 A = {"session_id": "demo", "user_ref": "khach-A"}

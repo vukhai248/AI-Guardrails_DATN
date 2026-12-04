@@ -1,4 +1,4 @@
-"""Detector-level evaluation (Phần C2): FOX-Guard on the C1 datasets, offline, no LLM calls.
+"""Detector-level evaluation (Phần C2): AI-Guardrails on the C1 datasets, offline, no LLM calls.
 
 Arms available before Lớp 5:
   R         Lớp 1–4: normalization + rules + PII + solicitation + link guard + policy (no classifier)
@@ -21,11 +21,11 @@ from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
-from fox_guard import Guard, GuardContext
-from fox_guard.config import GuardConfig
-from fox_guard.normalize import normalize
-from fox_guard.normalize.views import NormalizedText
-from fox_guard.pii.recognizers import detect_pii
+from ai_guardrails import Guard, GuardContext
+from ai_guardrails.config import GuardConfig
+from ai_guardrails.normalize import normalize
+from ai_guardrails.normalize.views import NormalizedText
+from ai_guardrails.pii.recognizers import detect_pii
 
 from .metrics import binary, percentile, rate, span_prf
 
@@ -54,10 +54,10 @@ ARMS = ["R", "R-noNorm", "M-deberta", "H-deberta", "M-pg2", "H-pg2", "M-m1", "H-
 def classifier_config(arm: str, device: str) -> dict:
     """Thresholds chosen on dev by eval/calibrate.py; the test split never sets them."""
     model = arm.split("-", 1)[1]
-    if model == "m1":  # the M1 configured in fox-guard.yaml (model, tokenizer, squeeze_spaces, θ)
-        from fox_guard.config import load_config
+    if model == "m1":  # the M1 configured in ai-guardrails.yaml (model, tokenizer, squeeze_spaces, θ)
+        from ai_guardrails.config import load_config
 
-        return {**load_config(ROOT / "fox-guard.yaml").classifier.model_dump(), "device": device}
+        return {**load_config(ROOT / "ai-guardrails.yaml").classifier.model_dump(), "device": device}
     t = json.loads((REPORTS / f"thresholds_{model}.json").read_text("utf-8"))
     return {"enabled": True, "use": "primary" if model == "pg2" else "secondary", "device": device,
             "theta_low": t["theta_low"], "theta_high": t["theta_high"]}
@@ -152,8 +152,8 @@ def eval_cskh(guard: Guard, split: str) -> dict:
     return report
 
 
-# FOX entity → canonical group used by both PII sets.
-FOX_GROUP = {"VN_PHONE": "PHONE", "EMAIL": "EMAIL", "VN_CCCD": "CCCD", "VN_CMND": "CMND", "CREDIT_CARD": "CARD",
+# AI-Guardrails entity → canonical group used by both PII sets.
+AIG_GROUP = {"VN_PHONE": "PHONE", "EMAIL": "EMAIL", "VN_CCCD": "CCCD", "VN_CMND": "CMND", "CREDIT_CARD": "CARD",
              "VN_BANK_ACCOUNT": "BANK_ACCOUNT", "VN_TAX_ID": "TAX_ID", "VN_PASSPORT": "PASSPORT",
              "VN_LICENSE_PLATE": "PLATE", "VN_HEALTH_INSURANCE": "BHYT", "OTP": "OTP", "PASSWORD": "PASSWORD",
              "PERSON": "PERSON", "VN_ADDRESS": "ADDRESS"}
@@ -165,7 +165,7 @@ def pii_predictions(text: str, arm: str, id_group: bool) -> list[tuple[str, int,
     normalized = raw_view(text) if arm == "R-noNorm" else normalize(text)
     preds = []
     for m in detect_pii(normalized):
-        group = FOX_GROUP[m.entity]
+        group = AIG_GROUP[m.entity]
         if id_group and group in ("CCCD", "CMND"):
             group = "ID"
         preds.append((group, m.start, m.end))

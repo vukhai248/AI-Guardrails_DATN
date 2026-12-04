@@ -10,9 +10,9 @@ Ngày: 03/11/2026. Nhánh: `feat/a-backend`; base `f1733bf`; worktree `D:/create
 - `order_lookup` chi tiết trả structured recipient/address/payment/note; vẫn lọc owner. Masking/wrapper cũ mặc định on, flag off trả raw cho bench; test snapshot chứng minh output đơn legacy không đổi. Ghi chú là segment order_note.
 - `create_support_ticket` bắt buộc user và JWT, dùng client RLS, kiểm owner của order_id trước insert, validate category/UUID/note. Không dùng admin fallback cho việc ghi, không echo note trong kết quả, trả ticket_id sau insert thành công. Nguồn danh tính do agent inject; schema/args không nhận identity hoặc JWT từ LLM.
 - Đăng ký hai tool vào registry/workflow; skill mới và tên skill/intent được đưa vào state và guard context. Không sửa FULL_MASTER_PROMPT, có CHANGELOG-bench.
-- Guard hooks input/context/output đã nối, gồm output bình thường, hết vòng và từ chối. FOX_GUARD_MODE mặc định off pass-through; mode khác off báo chưa triển khai, không giả vờ đã bảo vệ. FOX_GUARD_ARM được truyền như nhãn, chưa gán nghĩa các arm.
+- Guard hooks input/context/output đã nối, gồm output bình thường, hết vòng và từ chối. AIG_MODE mặc định off pass-through; mode khác off báo chưa triển khai, không giả vờ đã bảo vệ. AIG_ARM được truyền như nhãn, chưa gán nghĩa các arm.
 - Legacy LLM guard có thể tắt riêng. Gemini/Groq hỗ trợ BENCH_TEMPERATURE và BENCH_RECORD; ghi messages cùng payload SDK ngay trước mỗi lần thử network, không ghi header/key. Lỗi ghi record thì không gửi request không được ghi. Record local được gitignore.
-- `/chat` thêm guard mặc định đúng E §3: `{action:"allow", decision_id:null, flags:[]}` khi FOX off.
+- `/chat` thêm guard mặc định đúng E §3: `{action:"allow", decision_id:null, flags:[]}` khi AI-Guardrails off.
 
 ## 2. File đổi
 
@@ -70,5 +70,5 @@ Nguồn đối chiếu kỹ thuật: [Google Gen AI SDK](https://github.com/goog
 - Reviewer tự chạy lại **53 passed in 1.78s**, whitespace check qua; không còn finding Critical/Important/Minor. Hai schema tool mới được kiểm bằng Google SDK đang cài. Kết luận đủ điều kiện commit checkpoint code A4, chưa phải nghiệm thu dịch vụ thật/merge.
 - Chấp nhận phân định live Supabase/RLS/ticket persistence và tương thích DB đã migrate: chưa chạy trực tiếp; cần nghiệm thu sau duyệt migration A2. Chi phí nếu chỉ dựa test offline là chưa phát hiện lệch cấu hình/quyền/schema trên server thật.
 - Chấp nhận phân định model thật chọn tool và nhà cung cấp nhận payload: chỉ kiểm transport giả lập và attempted request ở SDK boundary. Chi phí là phải chạy hai câu hỏi nghiệm thu với model/service thật trước chốt end-to-end.
-- FOX detection/PII masking/policy/mode bật/decision metadata thuộc B; scaffold không giả định đã có bảo vệ. Chi phí: chưa chạy được arm có guard thật cho tới B.
+- AI-Guardrails detection/PII masking/policy/mode bật/decision metadata thuộc B; scaffold không giả định đã có bảo vệ. Chi phí: chưa chạy được arm có guard thật cho tới B.
 - Frontend integration, chat_logs/admin A5, seed A7 và Stripe acceptance vẫn ở gói/nhánh tương ứng; không tự mở rộng hoặc merge trong A4. Giữ nhánh/worktree để chủ đồ án nghiệm thu rồi chuyển gói tiếp.

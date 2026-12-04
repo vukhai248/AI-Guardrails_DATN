@@ -3,7 +3,7 @@
 **Người thực hiện**: Antigravity (Tầng 3 — Frontend & QA / Kiểm thử)  
 **Nhánh Git**: `feat/a-frontend`  
 **Ngày thực hiện**: 03/11/2026  
-**Tham chiếu yêu cầu**: Phản hồi nghiệm thu lần 7 từ Claude Opus (`FOX-Guardrails/docs/plans/prompts/antigravity-phanA.md`)
+**Tham chiếu yêu cầu**: Phản hồi nghiệm thu lần 7 từ Claude Opus (`AI-Guardrails/docs/plans/prompts/antigravity-phanA.md`)
 
 ---
 

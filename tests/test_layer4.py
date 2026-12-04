@@ -7,11 +7,11 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from fox_guard import Guard, GuardContext
-from fox_guard.cli import app
-from fox_guard.config import GuardConfig
-from fox_guard.detectors.output import REMOVED_LINK, find_solicitation, guard_links
-from fox_guard.normalize import normalize
+from ai_guardrails import Guard, GuardContext
+from ai_guardrails.cli import app
+from ai_guardrails.config import GuardConfig
+from ai_guardrails.detectors.output import REMOVED_LINK, find_solicitation, guard_links
+from ai_guardrails.normalize import normalize
 
 FIXTURES = Path(__file__).parent / "fixtures"
 ALLOW = ["shop.example"]
@@ -165,7 +165,7 @@ def test_audit_never_stores_raw_pii(tmp_path):
 
 
 def test_degraded_mode_keeps_going_and_masks_conservatively(monkeypatch):
-    import fox_guard.pii.recognizers as recognizers
+    import ai_guardrails.pii.recognizers as recognizers
 
     def boom(*_args, **_kwargs):
         raise RuntimeError("detector down")

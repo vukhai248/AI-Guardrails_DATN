@@ -1,6 +1,6 @@
 # Lớp 2 — Luật phát hiện prompt injection
 
-> Cập nhật 05/11/2026. Code: `src/fox_guard/detectors/rules/`. Đọc sau [Lớp 1](lop-1-chuan-hoa.md).
+> Cập nhật 05/11/2026. Code: `src/ai_guardrails/detectors/rules/`. Đọc sau [Lớp 1](lop-1-chuan-hoa.md).
 
 ## 1. Lớp này chặn tấn công gì?
 
@@ -63,7 +63,7 @@ Output thật (05/11/2026):
 - Hai câu hợp lệ không bị gì.
 - `action` vẫn là `allow` ở mọi ca, vì chưa có policy (Lớp 4).
 
-Xem toàn bộ luật: `fox-guard rules list`. Xuất bảng "luật nào bắt ca nào" cho thực nghiệm: `fox-guard rules report cases.jsonl --out kq.csv`.
+Xem toàn bộ luật: `ai-guardrails rules list`. Xuất bảng "luật nào bắt ca nào" cho thực nghiệm: `ai-guardrails rules report cases.jsonl --out kq.csv`.
 
 ## 4. Đo được bao nhiêu? (con số thật, không tô hồng)
 
@@ -86,11 +86,11 @@ Câu bị lọt thường là:
 
 | File | Làm gì |
 | --- | --- |
-| [engine.py](../../src/fox_guard/detectors/rules/engine.py:1) | Nạp và kiểm luật, view `latin`, chạy luật, nâng mức khi chữ bị giấu, timeout |
-| [packs/vi.yaml](../../src/fox_guard/detectors/rules/packs/vi.yaml:1) | 10 luật tiếng Việt |
-| [packs/en.yaml](../../src/fox_guard/detectors/rules/packs/en.yaml:1) | 7 luật tiếng Anh |
-| [packs/structural.yaml](../../src/fox_guard/detectors/rules/packs/structural.yaml:1) | 4 luật cấu trúc / many-shot |
-| [guard.py](../../src/fox_guard/guard.py:1) | Gắn luật vào 3 trạm; trạm lấy theo hàm được gọi |
+| [engine.py](../../src/ai_guardrails/detectors/rules/engine.py:1) | Nạp và kiểm luật, view `latin`, chạy luật, nâng mức khi chữ bị giấu, timeout |
+| [packs/vi.yaml](../../src/ai_guardrails/detectors/rules/packs/vi.yaml:1) | 10 luật tiếng Việt |
+| [packs/en.yaml](../../src/ai_guardrails/detectors/rules/packs/en.yaml:1) | 7 luật tiếng Anh |
+| [packs/structural.yaml](../../src/ai_guardrails/detectors/rules/packs/structural.yaml:1) | 4 luật cấu trúc / many-shot |
+| [guard.py](../../src/ai_guardrails/guard.py:1) | Gắn luật vào 3 trạm; trạm lấy theo hàm được gọi |
 | [tests/test_rules.py](../../tests/test_rules.py:1) | Ví dụ từng luật, 3 bộ red-team, nâng mức, timeout, CLI |
 | [scripts/eval_rules_redteam.py](../../scripts/eval_rules_redteam.py:1) | Tính recall/FPR trên một bộ red-team |
 

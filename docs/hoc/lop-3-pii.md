@@ -1,6 +1,6 @@
 # Lớp 3 — PII tiếng Việt và giả danh hoá có hoàn nguyên
 
-> Cập nhật 05/11/2026. Code: `src/fox_guard/pii/`. Đọc sau [Lớp 2](lop-2-luat.md).
+> Cập nhật 05/11/2026. Code: `src/ai_guardrails/pii/`. Đọc sau [Lớp 2](lop-2-luat.md).
 
 ## 1. Lớp này chặn rủi ro gì?
 
@@ -96,10 +96,10 @@ Lúc sửa trên tập dev, tôi tìm ra **lỗi thật**: bộ lọc "số ti�
 
 | File | Làm gì |
 | --- | --- |
-| [recognizers.py](../../src/fox_guard/pii/recognizers.py:1) | 14 bộ nhận diện, Luhn/CCCD/MST, ngữ cảnh trước–sau, chống trùng, chạy trên bản số |
-| [vault.py](../../src/fox_guard/pii/vault.py:1) | Kho giả danh trong bộ nhớ: placeholder ổn định, chủ, hết hạn |
-| [policy.py](../../src/fox_guard/pii/policy.py:1) | Chính sách 3 trạm, cách che, chỉ giữ tỉnh/thành, che cho log |
-| [guard.py](../../src/fox_guard/guard.py:1) | Gắn vào `check_input/context/output`, `restore`, `redact_for_log` |
+| [recognizers.py](../../src/ai_guardrails/pii/recognizers.py:1) | 14 bộ nhận diện, Luhn/CCCD/MST, ngữ cảnh trước–sau, chống trùng, chạy trên bản số |
+| [vault.py](../../src/ai_guardrails/pii/vault.py:1) | Kho giả danh trong bộ nhớ: placeholder ổn định, chủ, hết hạn |
+| [policy.py](../../src/ai_guardrails/pii/policy.py:1) | Chính sách 3 trạm, cách che, chỉ giữ tỉnh/thành, che cho log |
+| [guard.py](../../src/ai_guardrails/guard.py:1) | Gắn vào `check_input/context/output`, `restore`, `redact_for_log` |
 | [tests/test_pii.py](../../tests/test_pii.py:1) | Checksum, ca khó, vault, vòng hoàn nguyên đúng/sai chủ, log không còn PII, 2 bộ red-team |
 | [scripts/gen_pii_fixtures.py](../../scripts/gen_pii_fixtures.py:1), [fill_pii_slots.py](../../scripts/fill_pii_slots.py:1), [eval_pii.py](../../scripts/eval_pii.py:1) | Sinh số giả hợp lệ, điền vào câu của tác tử khác, đo theo loại |
 

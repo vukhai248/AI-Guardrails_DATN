@@ -1,6 +1,6 @@
 """Per-category flag rates on the locked eval sets from cached m1_ood scores (var/m1_ood/<model>.json).
 
-Run from FOX-Guardrails: PYTHONPATH=src python -X utf8 -m eval.m1_breakdown m1v1 m1v2d m1v3
+Run from AI-Guardrails: PYTHONPATH=src python -X utf8 -m eval.m1_breakdown m1v1 m1v2d m1v3
 """
 
 import json

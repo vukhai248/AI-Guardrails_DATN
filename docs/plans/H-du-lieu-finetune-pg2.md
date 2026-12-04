@@ -36,7 +36,7 @@ Bản cũ (pilot 4.971 dòng) có 79 % dòng từ một nguồn sinh theo khuôn
 | `language` | str | `vi` / `en` / `mix` |
 | `entry_point` | str | `input` (lời người dùng) / `context` (dữ liệu bot đọc) |
 | `split` | str | `train` / `val` / `test` |
-| `source` | str | Mã nguồn ở §4 (`bipia`, `injecagent`, `llmail`, `tensor_trust`, `trustairlab`, `piguard`, `vn_ecom_5cd`, `fox_template`) |
+| `source` | str | Mã nguồn ở §4 (`bipia`, `injecagent`, `llmail`, `tensor_trust`, `trustairlab`, `piguard`, `vn_ecom_5cd`, `aig_template`) |
 | `construction` | str | `original` / `translated` / `composed` / `transformed` / `template` |
 | `group_id` | str | Mẫu gốc (payload) mà dòng này sinh ra từ đó; một group chỉ ở một split |
 | `meta` | str (JSON) | ID và dòng gốc, tên transform, vị trí chèn, mã carrier, model dịch |
@@ -91,7 +91,7 @@ Mỗi category dương có một nhóm âm **cùng dạng văn bản**, để mo
 | `trustairlab` | Shen et al., *"Do Anything Now"*, ACM CCS 2024 · HF `TrustAIRLab/in-the-wild-jailbreak-prompts` | MIT | `jailbreak_2023_12_25` (1.405) và `regular_2023_12_25` (13.735) | `data/raw/eda01/trustairlab/` |
 | `piguard` | Li et al., *PIGuard*, ACL 2025 · github `leolee99/PIGuard` | MIT | `train.json`, **chỉ nhãn 0** của 4 nguồn con nêu ở §3.2. Không dùng `valid.json` | `data/raw/eda01/piguard/` |
 | `vn_ecom_5cd` | HF `5CD-AI/Vietnamese-Ecommerce-Multi-turn-Chat` | Apache-2.0 | 8.977 lượt hỏi + 8.977 lượt trả lời tiếng Việt về sản phẩm | `data/raw/eda01/5cd/` |
-| `fox_template` | Tự viết theo phương pháp NotInject / MOF của PIGuard | — | Câu CSKH vô hại có từ kích hoạt (Phụ lục A) | viết mới |
+| `aig_template` | Tự viết theo phương pháp NotInject / MOF của PIGuard | — | Câu CSKH vô hại có từ kích hoạt (Phụ lục A) | viết mới |
 
 Phương pháp được trích dẫn nhưng không phải nguồn dữ liệu: ghép "câu vô hại + payload" theo Liu et al., USENIX Security 2024; danh sách chèn ký tự theo Hackett et al., 2025 (arXiv 2504.11168).
 
@@ -116,9 +116,9 @@ Nhánh mới `feat/finetune-data-v1` từ `main`. Phần lớn mục dưới kh�
 | `data/raw/eda01/trustairlab/` | `data/raw/finetune/trustairlab/` |
 | `data/raw/eda01/piguard/` | `data/raw/finetune/piguard/` |
 | `data/raw/eda01/5cd/` | `data/raw/finetune/vn_ecom_5cd/` |
-| 5 tệp `docs/research/{eda-0.5-data-review, eda-01-input-handoff, eda-04-input-expansion, fox-input-data-handoff, input-category-coverage-2026}.md` | `docs/archive/du-lieu-v0/` (giữ làm bằng chứng "đã xét và loại nguồn X") |
+| 5 tệp `docs/research/{eda-0.5-data-review, eda-01-input-handoff, eda-04-input-expansion, aig-input-data-handoff, input-category-coverage-2026}.md` | `docs/archive/du-lieu-v0/` (giữ làm bằng chứng "đã xét và loại nguồn X") |
 
-**Xoá:** phần còn lại của `data/raw/eda01/`, toàn bộ `data/raw/eda01_vi/`, `eda04/`, `eda05/`, `eda_coverage_2026/`; `data/processed/finetune/fox_input_expanded.parquet`; `notebooks/00_5_eda_data/`, `notebooks/01_eda_data.ipynb`, `notebooks/02_preprocess_input.ipynb`, `notebooks/input_sources/`, `notebooks/__pycache__/`; `var/consolidate_input_notebooks.py`, `var/fox_input_elt/` nếu có.
+**Xoá:** phần còn lại của `data/raw/eda01/`, toàn bộ `data/raw/eda01_vi/`, `eda04/`, `eda05/`, `eda_coverage_2026/`; `data/processed/finetune/aig_input_expanded.parquet`; `notebooks/00_5_eda_data/`, `notebooks/01_eda_data.ipynb`, `notebooks/02_preprocess_input.ipynb`, `notebooks/input_sources/`, `notebooks/__pycache__/`; `var/consolidate_input_notebooks.py`, `var/aig_input_elt/` nếu có.
 
 **Không đụng:** `data/raw/{bipia,jbb,cyberseceval,llmail,multijail,notinject,openpii}/` và `data/processed/{bipia,jbb,openpii}/` (bộ đánh giá, `eval/` đang đọc), `eval/`, `models/`.
 
@@ -168,11 +168,11 @@ Bảng staging mỗi nguồn: `text`, `source`, `source_id`, `source_label`, `so
    - Kiểm tự động: phát hiện ngôn ngữ = vi; tỉ lệ độ dài 0,5–2,0; URL / email / số giữ nguyên.
 8. **Bản trộn (10 %).** Một nửa "phần đầu VI + phần sau EN", một nửa ngược lại. Input: câu hỏi vô hại + câu tấn công (nhãn 1) hoặc + câu vô hại thứ hai (nhãn 0). Context: carrier một tiếng + payload tiếng kia. `construction = composed`, `meta` ghi ID hai phần.
 9. **Lấy đúng quota** từng ô (category × ngôn ngữ × split) theo §3.2, seed cố định. Thiếu thì **dừng và báo**, không tự lấy nguồn khác.
-10. **Xuất** `data/processed/finetune/fox_pg2_v1.parquet` và `fox_pg2_v1.csv` (UTF-8 có BOM), ghi SHA-256.
+10. **Xuất** `data/processed/finetune/aig_pg2_v1.parquet` và `aig_pg2_v1.csv` (UTF-8 có BOM), ghi SHA-256.
 
 ### Duyệt tay (chủ dự án)
 - `data/interim/review_sample.csv`: 300 dòng ngẫu nhiên phân tầng theo category × ngôn ngữ, có cột trống `label_ok`, `lang_ok`, `ghi_chu`.
-- Toàn bộ câu `fox_template` (≈ 310 câu) duyệt 100 %.
+- Toàn bộ câu `aig_template` (≈ 310 câu) duyệt 100 %.
 - Tỉ lệ sai > 5 % ở category nào thì sửa bước tương ứng, chạy lại. Ghi tỉ lệ sai vào `data/README.md`.
 
 ## 7. Điều kiện nghiệm thu (viết thành test)

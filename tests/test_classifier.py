@@ -2,11 +2,11 @@
 
 import pytest
 
-from fox_guard import Guard, GuardContext
-from fox_guard.config import GuardConfig
-from fox_guard.detectors import classifier as clf_module
-from fox_guard.policy.engine import merge_risk
-from fox_guard.types import Finding
+from ai_guardrails import Guard, GuardContext
+from ai_guardrails.config import GuardConfig
+from ai_guardrails.detectors import classifier as clf_module
+from ai_guardrails.policy.engine import merge_risk
+from ai_guardrails.types import Finding
 
 
 def ctx(station):
@@ -186,18 +186,18 @@ def test_device_auto_resolves_to_a_real_device():
 def test_yaml_model_dir_does_not_depend_on_cwd(tmp_path, monkeypatch):
     from pathlib import Path
 
-    from fox_guard.config import load_config
+    from ai_guardrails.config import load_config
 
     repo = Path(__file__).resolve().parents[1]
     monkeypatch.chdir(tmp_path)
-    config = load_config(repo / "fox-guard.yaml")
+    config = load_config(repo / "ai-guardrails.yaml")
     assert Path(config.classifier.model_dir) == repo / "var" / "m1_models"  # M1 Hb-FT (29/11)
 
 
 def test_missing_weights_degrade_with_a_warning(tmp_path, caplog):
     cfg = GuardConfig.model_validate({"classifier": {"enabled": True, "model_dir": str(tmp_path),
                                                      "theta_low": 0.1, "theta_high": 0.5}})
-    with caplog.at_level("WARNING", logger="fox_guard"):
+    with caplog.at_level("WARNING", logger="ai_guardrails"):
         d = Guard(cfg).check_input("Shop ơi áo này còn size M không?",
                                    GuardContext(session_id="s", user_ref="u", station="input"))
     assert d.action == "allow" and d.degraded
@@ -222,7 +222,7 @@ def test_window_budget_bounds_cost_and_is_reported_without_escalating(monkeypatc
 
 
 def test_decoded_view_scored_only_when_it_reads_shorter(monkeypatch):
-    from fox_guard.normalize.views import NormalizedText
+    from ai_guardrails.normalize.views import NormalizedText
 
     model = FakeModel(0.1)
     g = guard_with_model(model, monkeypatch)
@@ -325,7 +325,7 @@ def test_squeeze_spaces_applies_to_token_count(monkeypatch):
 
 
 def test_get_classifier_keeps_squeezed_and_plain_instances_apart():
-    from fox_guard.config import ClassifierConfig
+    from ai_guardrails.config import ClassifierConfig
 
     base = {"enabled": True, "use": "primary", "primary": "no-such-model", "model_dir": "models"}
     a = clf_module.get_classifier(ClassifierConfig(**base))

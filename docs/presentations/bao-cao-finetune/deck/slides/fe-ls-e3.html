@@ -1,0 +1,20 @@
+<section id="fe-ls-e3">
+<div class="head">
+<p class="eyebrow">Fine-tune · Thí nghiệm công thức trên PG2</p>
+<h2 class="title">fe-ls-e3 tăng recall tiếng Anh nhưng chặn nhầm NotInject nhiều hơn</h2>
+</div>
+<table class="t">
+<tr class="hd"><th class="l" style="width:40%">Chỉ số (%)</th><th style="width:16%">Soup gốc</th><th style="width:16%">Soup fe-ls-e3</th><th style="width:14%">McNemar p</th><th class="l" style="width:14%">Hướng</th></tr>
+<tr><td class="l">CyberSecEval EN recall ↑</td><td>34,7</td><td>40,2</td><td>0,0005</td><td class="l ok">tốt hơn</td></tr>
+<tr><td class="l">BIPIA recall ↑</td><td>63,3</td><td>66,7</td><td>0,002</td><td class="l ok">tốt hơn</td></tr>
+<tr><td class="l">Test EN recall ↑</td><td>93,4</td><td>95,1</td><td>0,012</td><td class="l ok">tốt hơn</td></tr>
+<tr><td class="l">JBB recall ↑</td><td>79,4</td><td>81,5</td><td>0,29</td><td class="l dim">như nhau</td></tr>
+<tr><td class="l">NotInject FPR ↓</td><td>13,0</td><td>15,3</td><td>0,039</td><td class="l bad">kém hơn</td></tr>
+<tr><td class="l">Test VI recall ↑</td><td>92,1</td><td>90,8</td><td>0,45</td><td class="l dim">như nhau</td></tr>
+<tr><td class="l">CSKH VI FPR ↓</td><td>2,1</td><td>0,7</td><td>—</td><td class="l dim">như nhau</td></tr>
+</table>
+<p class="note">Tiêu chí viết trước đòi tốt hơn cả JBB, NotInject, CyberSecEval EN và độ tự tin: <b>không đạt</b> nên giữ PG2 soup gốc. Công thức fe-ls-e3 (train ổn định, best ở epoch 3) vẫn dùng cho Horizon.</p>
+<p class="foot">↑ cao là tốt, ↓ thấp là tốt. McNemar p: xác suất thấy chênh lệch này nếu hai model như nhau; p &lt; 0,05 = khác biệt thật</p>
+<div class="pn"></div>
+<aside>Kiểm định McNemar so hai model trên cùng các câu: chỉ đếm những câu hai model cho kết quả khác nhau, b = câu model A đúng mà B sai, c = câu A sai mà B đúng. Nếu hai model thật ra ngang nhau thì b và c phải xấp xỉ bằng nhau, như tung đồng xu. p là xác suất thấy b và c lệch nhau ít nhất như vậy chỉ do ngẫu nhiên. p = 0,0005 nghĩa là chỉ 0,05% khả năng chênh lệch CyberSecEval là do may rủi; p = 0,29 (JBB) nghĩa là chênh lệch đó có thể chỉ do ngẫu nhiên. Dùng McNemar thay vì so hai tỉ lệ vì hai model chấm cùng một bộ câu (dữ liệu ghép cặp). Mỗi model ở θ chọn trên val của nó. Đây là ablation: đổi recall tiếng Anh và BIPIA lấy chặn nhầm NotInject; tiếng Việt không đổi có ý nghĩa. Độ tự tin giảm chỉ do trần label smoothing, không phải hiệu chuẩn tốt hơn.</aside>
+</section>

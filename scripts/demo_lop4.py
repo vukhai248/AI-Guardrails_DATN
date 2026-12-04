@@ -3,8 +3,8 @@
 Chạy tại gốc repo: ./.venv/Scripts/python.exe -X utf8 scripts/demo_lop4.py
 """
 
-from fox_guard import Guard, GuardContext
-from fox_guard.config import GuardConfig
+from ai_guardrails import Guard, GuardContext
+from ai_guardrails.config import GuardConfig
 
 guard = Guard(GuardConfig.model_validate({
     "links": {"allowlist": ["shop.example"]},

@@ -194,9 +194,9 @@ def main():
         label_ok="", lang_ok="", ghi_chu=""
     )
     rs.to_csv(INTERIM / "review_sample.csv", index=False, encoding="utf-8-sig")
-    df[df["source"] == "fox_template"][["id", "language", "split", "group_id", "text"]].assign(
+    df[df["source"] == "aig_template"][["id", "language", "split", "group_id", "text"]].assign(
         ok="", ghi_chu=""
-    ).to_csv(INTERIM / "review_fox_template.csv", index=False, encoding="utf-8-sig")
+    ).to_csv(INTERIM / "review_aig_template.csv", index=False, encoding="utf-8-sig")
     block = "\n".join(out)
     readme = ROOT / "data" / "README.md"
     text = readme.read_text(encoding="utf-8")

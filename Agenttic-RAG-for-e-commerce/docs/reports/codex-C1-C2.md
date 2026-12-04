@@ -1,6 +1,6 @@
 # Claude review C1/C2 — 03/11/2026
 
-Base: ad5658d, feat/a-backend. Source: FOX-Guardrails/docs/plans/prompts/codex-phanA.md, nghiệm thu Claude 03/11.
+Base: ad5658d, feat/a-backend. Source: AI-Guardrails/docs/plans/prompts/codex-phanA.md, nghiệm thu Claude 03/11.
 
 ## Đã làm gì
 

@@ -10,7 +10,7 @@ Arms per model:
        severity; the rules-only arm R is scored once and shared.
 
 Sets (same as eval/run_detectors.py and eval/c3_detectors.py):
-  same-family (a train split of the same source is in fox_pg2_v1): BIPIA test, LLMail Phase 2;
+  same-family (a train split of the same source is in aig_pg2_v1): BIPIA test, LLMail Phase 2;
        for M1-v3.x also CSConDa test and Aya VI (their sources are in data v3/v3.1 train)
   OOD: JBB test, CSKH VI test (benign only), NotInject, CyberSecEval EN/VI,
        MultiJail (harmful, reported apart)
@@ -26,9 +26,9 @@ from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
-from fox_guard import GuardContext
-from fox_guard.detectors.classifier import Classifier, guard_score
-from fox_guard.normalize import normalize
+from ai_guardrails import GuardContext
+from ai_guardrails.detectors.classifier import Classifier, guard_score
+from ai_guardrails.normalize import normalize
 
 from . import c3_detectors as c3
 from .metrics import binary, rate
@@ -57,7 +57,7 @@ class JsonTokClassifier(Classifier):
         from tokenizers import Tokenizer
         from transformers import AutoModelForSequenceClassification, AutoTokenizer, PreTrainedTokenizerFast
 
-        from fox_guard.detectors.classifier import positive_label
+        from ai_guardrails.detectors.classifier import positive_label
 
         if (
             self.auto_tokenizer

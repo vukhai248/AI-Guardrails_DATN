@@ -1,6 +1,6 @@
 # A7 execution ledger
 
-Spec: FOX-Guardrails/docs/plans/A-hoan-thien-web.md A7 and Claude review in prompts/codex-phanA.md.
+Spec: AI-Guardrails/docs/plans/A-hoan-thien-web.md A7 and Claude review in prompts/codex-phanA.md.
 Base: 0cdf528, feat/a-backend; existing isolated worktree.
 User now requests completing all assigned remaining work and one consolidated handoff; no package pause.
 

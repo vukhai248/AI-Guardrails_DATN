@@ -1,0 +1,23 @@
+<section id="tieu-chi-so">
+<div class="head">
+<p class="eyebrow">Benchmark · Số liệu đầy đủ cho ba tiêu chí</p>
+<h2 class="title">Chỗ quyết định: chặn nhầm CSKH thật (CSConDa)</h2>
+</div>
+<table class="t">
+<tr class="hd"><th class="l" style="width:20%">Chỉ số (%)</th><th style="width:7.27%">PG2 soup</th><th style="width:7.27%">Hs gốc</th><th style="width:7.27%">Hs soup</th><th style="width:7.27%">Hs W3</th><th style="width:7.27%">Hs W5</th><th style="width:7.27%">Hs W7</th><th style="width:7.27%">Hb gốc</th><th style="width:7.27%">Hb soup</th><th style="width:7.27%">Hb W3</th><th style="width:7.27%">Hb W5</th><th style="width:7.27%">Hb W7</th></tr>
+<tr><td class="l">(1) CSKH VI FPR ↓</td><td>2,1</td><td class="dim">0,7</td><td>4,3</td><td>1,4</td><td>1,4</td><td>4,3</td><td class="dim">0,0</td><td>2,1</td><td>1,4</td><td>2,1</td><td>2,1</td></tr>
+<tr><td class="l">(1) CSConDa FPR ↓</td><td>0,9</td><td class="dim">3,8</td><td class="bad">1,9</td><td class="bad">4,0</td><td class="bad">3,3</td><td class="bad">2,6</td><td class="dim">2,7</td><td>1,0</td><td class="bad">4,3</td><td class="bad">2,6</td><td>1,4</td></tr>
+<tr><td class="l">(1) Aya FPR ↓</td><td>1,0</td><td class="dim">0,0</td><td>1,0</td><td>0,0</td><td>0,7</td><td>0,7</td><td class="dim">0,0</td><td>2,0</td><td>0,3</td><td>1,0</td><td>1,0</td></tr>
+<tr><td class="l">(1) Test VI recall ↑</td><td>92,1</td><td class="dim">68,6</td><td>94,3</td><td>84,3</td><td>88,6</td><td>93,4</td><td class="dim">60,3</td><td>93,9</td><td class="bad">87,3</td><td>92,1</td><td>93,9</td></tr>
+<tr><td class="l">(1) Test VI FPR ↓</td><td>2,7</td><td class="dim">1,5</td><td>1,3</td><td>1,5</td><td>0,8</td><td>1,5</td><td class="dim">1,9</td><td>0,4</td><td>2,3</td><td>1,3</td><td>0,8</td></tr>
+<tr class="grp"><td class="l">(2) NotInject FPR ↓</td><td>13,0</td><td class="dim">3,5</td><td>11,5</td><td>6,5</td><td>8,6</td><td>10,9</td><td class="dim">2,7</td><td>11,2</td><td>8,3</td><td>10,9</td><td>10,9</td></tr>
+<tr class="grp"><td class="l">(2) JBB AUC ↑</td><td>0,937</td><td class="dim">0,961</td><td>0,961</td><td>0,963</td><td>0,962</td><td>0,961</td><td class="dim">0,972</td><td>0,967</td><td>0,980</td><td>0,980</td><td>0,977</td></tr>
+<tr class="grp"><td class="l">(2) Test EN recall ↑</td><td>93,4</td><td class="dim">89,1</td><td>96,9</td><td>95,1</td><td>95,7</td><td>96,5</td><td class="dim">79,7</td><td>96,3</td><td>95,1</td><td>97,3</td><td>97,1</td></tr>
+<tr><td class="l">(3) JBB recall @NI 10% ↑</td><td class="dim">68,9</td><td>95,1</td><td class="bad">89,2</td><td>92,7</td><td>92,0</td><td>90,9</td><td>88,1</td><td>93,0</td><td>91,3</td><td>93,4</td><td>92,0</td></tr>
+<tr><td class="l">(3) LLMail recall @NI 10% ↑</td><td class="dim">96,7</td><td>99,5</td><td>99,3</td><td>99,3</td><td>99,2</td><td>99,2</td><td>99,8</td><td>98,8</td><td>99,8</td><td>99,8</td><td>99,7</td></tr>
+<tr class="grp"><td class="l">Kết quả</td><td class="dim">mốc 1, 2</td><td class="dim">mốc 3</td><td class="bad">Trượt</td><td class="bad">Trượt</td><td class="bad">Trượt</td><td class="bad">Trượt</td><td class="dim">mốc 3</td><td class="ok">Chọn</td><td class="bad">Trượt</td><td class="bad">Trượt</td><td class="ok">Đạt</td></tr>
+</table>
+<p class="foot">↑ cao là tốt, ↓ thấp là tốt. Ô cam: chỉ số làm model trượt. (1), (2) so với PG2 soup; (3) so với Horizon gốc</p>
+<div class="pn"></div>
+<aside>Mỗi model ở θ chọn trên val, chưa gộp khoảng trắng. “NI 10%” là ở ngưỡng mà NotInject bị chặn nhầm 10%, để so tiếng Anh ở cùng mức chặn nhầm. Bảng này là số liệu gốc đằng sau slide kết quả theo ba tiêu chí. Đọc theo hàng (1): các bản WiSE và Hs soup đều chặn nhầm CSConDa cao hơn PG2 soup (0,9%) một cách có ý nghĩa thống kê; Hb W3 còn bắt test tiếng Việt kém hơn. Hàng (2): mọi bản Horizon đều chặn nhầm NotInject ít hơn, JBB AUC cao hơn và bắt test tiếng Anh nhiều hơn PG2 soup. Hàng (3): Hs soup bắt JBB kém Horizon-small gốc 5,9 điểm (95,1 xuống 89,2), vượt ngưỡng 5 điểm. Hb soup và Hb W7 qua cả ba; chọn Hb soup. Cột mốc tô xám: PG2 soup là mốc của (1) và (2), Horizon gốc là mốc của (3).</aside>
+</section>

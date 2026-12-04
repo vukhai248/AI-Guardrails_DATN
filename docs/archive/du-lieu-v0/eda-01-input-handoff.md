@@ -1,4 +1,4 @@
-# EDA 01 · Bàn giao dữ liệu FOX INPUT
+# EDA 01 · Bàn giao dữ liệu AI-Guardrails INPUT
 
 [Notebook đã chạy](../../notebooks/01_eda_data.ipynb) đọc 14 tệp có hash được ghim từ tám nguồn.
 Tổng cộng có 395.051 dòng gốc và 91.411 dòng sau bộ lọc theo từng nguồn.
@@ -7,7 +7,7 @@ Tổng cộng có 395.051 dòng gốc và 91.411 dòng sau bộ lọc theo từn
 ## Số liệu dùng để quyết định
 
 Bảng dưới đếm văn bản ứng viên có nhãn nguồn sau chuẩn hóa, bỏ exact duplicate,
-cách ly thành phần liên thông với benchmark FOX hoặc split test/val gốc và kiểm xung đột nhãn.
+cách ly thành phần liên thông với benchmark AI-Guardrails hoặc split test/val gốc và kiểm xung đột nhãn.
 Nhãn và ngôn ngữ vẫn cần rà. Tỷ lệ 45% VI, 45% EN và 10% trộn là kịch bản dự toán.
 Cột thiếu áp dụng giả định 0/1 cân bằng trong từng ngôn ngữ.
 

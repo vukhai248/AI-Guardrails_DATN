@@ -1,4 +1,4 @@
-"""Acceptance checks for `fox_pg2_v2` (E3: v1 + symmetric Vietnamese variants + minimal pairs).
+"""Acceptance checks for `aig_pg2_v2` (E3: v1 + symmetric Vietnamese variants + minimal pairs).
 
 Skipped when the dataset is not built on this machine (data/processed is gitignored).
 Build: `python -X utf8 -m scripts.finetune_data.augment_v2`.

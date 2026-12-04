@@ -58,7 +58,7 @@ models/
 test-research/
 
 # Kết quả fine-tune tải từ Kaggle (checkpoint ~1,1 GB, không commit)
-notebooks/fox-pg2-m*/
+notebooks/aig-pg2-m*/
 # Kết quả run Kaggle tải về theo ngày (checkpoint ~1,1 GB, không commit)
 notebooks/24.11/
 notebooks/9.42 25.11/

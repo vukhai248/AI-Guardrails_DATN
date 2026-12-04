@@ -2,7 +2,7 @@
   "run_name": "m1_v3.1_s52_fe-ls-e3_hzs",
   "data_version": "v3.1",
   "train_variants": null,
-  "data_file": "fox_pg2_v3.1.parquet",
+  "data_file": "aig_pg2_v3.1.parquet",
   "data_sha256": "4ddd398a44c8a17b8bf36c7f82a07dee3f42305cb87683931925ab46360b506a",
   "base_model": "/tmp/horizon-small",
   "tokenizer": "AutoTokenizer (khớp tokenizer.json)",
@@ -207,7 +207,7 @@
       "đúng (model gốc)": 0.8167
     }
   ],
-  "test_v3_file": "fox_pg2_v3.1_test_v3.parquet",
+  "test_v3_file": "aig_pg2_v3.1_test_v3.parquet",
   "test_plus_v3_by_category": [
     {
       "category": "benign_tool_output",

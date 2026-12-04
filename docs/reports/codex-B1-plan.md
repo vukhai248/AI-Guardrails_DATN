@@ -6,7 +6,7 @@ User authorized implementation after collision check; Claude requires K5 before 
 ## Collision check / rulings
 
 - Anti currently works in web repo qa/a-wave3 with uncommitted qa2_supplementary.spec.ts. No editing that checkout, its env, DB or servers during this round. K5 uses separate fix/a-k5 worktree.
-- B1/B2 own source and backend unit tests in FOX repo, Anti later owns teencode_vi.tsv and tests/fixtures/**. Specific prompt explicitly assigns evidence_unicode.json to Codex, overriding general fixture ownership for this single file. No other fixture edits.
+- B1/B2 own source and backend unit tests in AI-Guardrails repo, Anti later owns teencode_vi.tsv and tests/fixtures/**. Specific prompt explicitly assigns evidence_unicode.json to Codex, overriding general fixture ownership for this single file. No other fixture edits.
 - Shared DL Python environment: avoid installing/upgrading libraries or changing the global editable package binding. Tests use worktree-local PYTHONPATH; no dependency on Anti checkout state. All prescribed packages already installed. Editable install completed only inside ignored b-core/.venv with --system-site-packages, --no-deps, --no-build-isolation; pip confirmed the shared DL package was outside the environment and left it untouched.
 - B1 consumes B2 normalize(text, *, max_chars, decode_max_depth); normalization returns signals:Finding and clean. B2 imports Finding from types.py. Types/config established first; guard integration completed once normalization exists.
 - decoded is a bounded flat list of normalized view objects, each with no children; breadth-first depth2 and cumulative expansion budget. No hidden unbounded recursive tree.

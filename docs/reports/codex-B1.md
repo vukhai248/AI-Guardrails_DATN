@@ -11,8 +11,8 @@
 
 ## 2. File đổi / phân quyền
 
-- src/fox_guard/types.py, config.py, guard.py, __init__.py, README.md.
-- src/fox_guard/normalize/**, data/confusables.txt, data/LICENSE-UNICODE.txt, data/README.md.
+- src/ai_guardrails/types.py, config.py, guard.py, __init__.py, README.md.
+- src/ai_guardrails/normalize/**, data/confusables.txt, data/LICENSE-UNICODE.txt, data/README.md.
 - tests/test_contract_*.py, tests/test_normalize.py, tests/fixtures/evidence_unicode.json.
 - pyproject.toml chỉ thêm pytest pythonpath=['src'] để kiểm đúng worktree, không vô tình import package editable của checkout khác.
 - .gitattributes giữ nguyên bytes của confusables/license khi checkout Windows; xác minh SHA upstream=worktree=Git blob và text attribute unset cho hai file.
@@ -28,7 +28,7 @@ C:/Users/Admin/anaconda3/envs/DL/python.exe -m venv --system-site-packages --wit
 ./.venv/Scripts/python.exe -m pip install --no-deps --no-build-isolation -e '.[core,dev]'
 ```
 
-Output: Successfully installed fox-guard-0.1.0. Pip xác nhận fox-guard trong DL nằm ngoài venv nên không gỡ/chỉnh nó. .venv gitignored; không nâng dependency. Baseline trước code:2passed, Ruff0.
+Output: Successfully installed ai-guardrails-0.1.0. Pip xác nhận ai-guardrails trong DL nằm ngoài venv nên không gỡ/chỉnh nó. .venv gitignored; không nâng dependency. Baseline trước code:2passed, Ruff0.
 
 RED đã quan sát: module types/config chưa có; Guard exports chưa có; normalizer entrypoint chưa có. B2 thêm3regression chuỗi invisible/Mn liên tiếp từng fail rồi sửa. Kết quả cuối của lượt kiểm root:
 

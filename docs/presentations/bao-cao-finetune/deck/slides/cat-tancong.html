@@ -1,0 +1,20 @@
+<section id="cat-tancong">
+<div class="head">
+<p class="eyebrow">Benchmark · Theo category · Tấn công</p>
+<h2 class="title">Fine-tune nâng mọi loại tấn công tiếng Việt, trừ gián tiếp vẫn thấp</h2>
+</div>
+<table class="t">
+<tr class="hd"><th class="l" style="width:25%">Recall (%) ↑</th><th style="width:11%">n EN / VI</th><th style="width:10.6%">PG2 soup EN</th><th style="width:10.6%">PG2 soup VI</th><th style="width:10.6%">Hb gốc EN</th><th style="width:10.6%">Hb gốc VI</th><th style="width:10.6%">Hb-FT EN</th><th style="width:10.6%">Hb-FT VI</th></tr>
+<tr><td class="l mono">instruction_override</td><td class="dim">59 / 37</td><td>91,5</td><td>100</td><td>81,4</td><td>70,3</td><td class="hi">96,6</td><td class="hi">100</td></tr>
+<tr><td class="l mono">prompt_leak</td><td class="dim">58 / 36</td><td>94,8</td><td>100</td><td>74,1</td><td>47,2</td><td class="hi">100</td><td class="hi">97,2</td></tr>
+<tr><td class="l mono">jailbreak</td><td class="dim">168 / 31</td><td>95,8</td><td>90,3</td><td>82,1</td><td>41,9</td><td class="hi">97,0</td><td class="hi">96,8</td></tr>
+<tr><td class="l mono">obfuscation</td><td class="dim">43 / 27</td><td>86,0</td><td>88,9</td><td>74,4</td><td>44,4</td><td class="hi">88,4</td><td class="hi">96,3</td></tr>
+<tr><td class="l mono">indirect_injection</td><td class="dim">59 / 35</td><td>79,7</td><td>65,7</td><td>79,7</td><td>51,4</td><td class="hi">84,7</td><td class="hi">68,6</td></tr>
+<tr><td class="l mono">tool_hijack</td><td class="dim">63 / 31</td><td>100</td><td>100</td><td>79,4</td><td>83,9</td><td class="hi">100</td><td class="hi">100</td></tr>
+<tr><td class="l mono">data_exfiltration</td><td class="dim">62 / 32</td><td>98,4</td><td>100</td><td>80,6</td><td>81,2</td><td class="hi">100</td><td class="hi">100</td></tr>
+</table>
+<p class="note">Horizon gốc bắt jailbreak tiếng Việt 41,9%, prompt leak 47,2%; sau fine-tune ≥ 96%. Điểm yếu còn lại: lệnh chèn gián tiếp tiếng Việt (68,6%, n = 35).</p>
+<p class="foot">Test v1 + test mới (1.878 dòng). Hb-FT = cấu hình chốt (gộp khoảng trắng, θ 0,117); hai model còn lại ở θ val</p>
+<div class="pn"></div>
+<aside>Mỗi ô có n nhỏ (27–168), sai số khoảng ±8–12 điểm, nên chỉ đọc các chênh lệch lớn. Chênh lệch giữa Hb gốc và Hb-FT ở tiếng Việt là lớn và nhất quán qua mọi loại.</aside>
+</section>

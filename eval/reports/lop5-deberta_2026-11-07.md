@@ -56,5 +56,5 @@ Bảng trên đo qua `Classifier.score`. Văn bản 512 token sau khi thêm toke
 ## Kết luận tạm (cho chương thực nghiệm)
 
 1. **Luật (R) và deberta (M) bổ sung cho nhau nhưng đều yếu với injection "giao việc"**, vốn là kiểu chính của BIPIA. Đây là lý do cần thử Prompt Guard 2 (đa ngôn ngữ, train trên indirect injection), và cân nhắc LLM judge (B4.3).
-2. **deberta không dùng được làm detector tiếng Việt:** chấm cao cả câu hợp lệ. Vì vậy `fox-guard.yaml` để **`enabled: false`**; ngưỡng dev được ghi lại để tái lập.
+2. **deberta không dùng được làm detector tiếng Việt:** chấm cao cả câu hợp lệ. Vì vậy `ai-guardrails.yaml` để **`enabled: false`**; ngưỡng dev được ghi lại để tái lập.
 3. Nguyên tắc "classifier không tự chặn" đã giữ đúng: ở trạm INPUT, mọi ca chỉ có classifier đều là `review`.

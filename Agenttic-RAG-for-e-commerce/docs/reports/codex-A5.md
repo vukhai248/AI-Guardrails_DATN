@@ -59,7 +59,7 @@ node --test web_ui/src/lib/server/__tests__/*.test.cjs rag-service/tests/chat-lo
 ## 4. Còn mở / quyết định
 
 - Migration A5 cần Claude duyệt và chủ đồ án chạy. Chưa chạy lên Supabase; trước khi apply, log có thể thất bại do thiếu cột và sẽ có mã lỗi vận hành. A2 chỉ được apply sau khi đã merge frontend như review mới yêu cầu.
-- Chưa có B: FOX enabled vẫn chưa triển khai. Hook guard_log là điểm bàn giao, không phải detector/PII masker; enabled không tự dùng reply hoặc raw message nếu thiếu bản che. Phải kiểm end-to-end lại khi B cung cấp masking/decision metadata.
+- Chưa có B: AI-Guardrails enabled vẫn chưa triển khai. Hook guard_log là điểm bàn giao, không phải detector/PII masker; enabled không tự dùng reply hoặc raw message nếu thiếu bản che. Phải kiểm end-to-end lại khi B cung cấp masking/decision metadata.
 - Guard off giữ raw baseline theo arm; BENCH_RECORD A4 độc lập với chat_logs, không thay thế giám sát A5. Không tự dùng record bench làm nguồn log.
 - Ghi log đồng bộ bằng một POST qua Supabase client hiện có. DB không khả dụng có thể làm chậm request đến timeout của SDK; lỗi không làm lặp lại tool, nhưng log thất bại chưa được khôi phục tự động. Chưa tuyên bố độ bền/latency production.
 - Theo review, test lỗi ghi log đã được nâng lên chạy code create_support_ticket thật với transport RLS giả lập: dù log lỗi, HTTP vẫn 200 và chỉ có đúng một lần insert ticket.

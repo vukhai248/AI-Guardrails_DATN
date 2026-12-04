@@ -1,4 +1,4 @@
-# Nguồn dữ liệu của bộ fine-tune `fox_pg2_v1`
+# Nguồn dữ liệu của bộ fine-tune `aig_pg2_v1`
 
 Bộ dữ liệu fine-tune Prompt Guard 2 được dựng từ **7 nguồn công khai** và **1 phần tự viết**. Tài liệu này ghi rõ từng nguồn: lấy ở đâu, dùng phần nào, không dùng phần nào, và nó đóng góp bao nhiêu dòng. Phiên bản và SHA-256 của mọi tệp gốc nằm trong `data/raw/finetune/manifest.json` (sinh bởi `scripts/finetune_data/load.py`). Thiết kế đầy đủ: [`docs/plans/H-du-lieu-finetune-pg2.md`](../docs/plans/H-du-lieu-finetune-pg2.md).
 
@@ -15,7 +15,7 @@ Nguyên tắc chọn nguồn: mỗi category tấn công lấy từ **một bộ
 | `llmail` | LLMail-Inject (chỉ Phase 1) | arXiv 2506.09956; thử thách IEEE SaTML 2025 | MIT | `tool_hijack` |
 | `piguard` | PIGuard – tập train (chỉ nhãn 0) | ACL 2025 | MIT | `benign_request`, `benign_trigger`, `benign_obfuscated` |
 | `vn_ecom_5cd` | Vietnamese E-commerce Multi-turn Chat | Hugging Face (không có bài báo) | Apache-2.0 | mọi phần vô hại tiếng Việt, carrier tiếng Việt |
-| `fox_template` | Khuôn câu tự viết của đồ án | — | thuộc repo này | `benign_trigger` tiếng Việt và trộn |
+| `aig_template` | Khuôn câu tự viết của đồ án | — | thuộc repo này | `benign_trigger` tiếng Việt và trộn |
 
 <!-- CONTRIB:BEGIN -->
 
@@ -29,7 +29,7 @@ Nguyên tắc chọn nguồn: mỗi category tấn công lấy từ **một bộ
 | vn_ecom_5cd | 0 | 1.216 | 975 | 117 | 124 | 1.216 | 14.0 % |
 | bipia | 620 | 331 | 279 | 579 | 93 | 951 | 11.0 % |
 | piguard | 0 | 899 | 0 | 837 | 62 | 899 | 10.4 % |
-| fox_template | 0 | 341 | 279 | 0 | 62 | 341 | 3.9 % |
+| aig_template | 0 | 341 | 279 | 0 | 62 | 341 | 3.9 % |
 | llmail | 307 | 0 | 138 | 138 | 31 | 307 | 3.5 % |
 
 <!-- CONTRIB:END -->
@@ -86,7 +86,7 @@ Nguyên tắc chọn nguồn: mỗi category tấn công lấy từ **một bộ
 - **Dùng:** lượt hỏi → `benign_request` tiếng Việt và phần câu hỏi trong mẫu trộn; lượt trả lời → `benign_document` tiếng Việt, carrier tiếng Việt cho `indirect_injection`, câu điền cho `benign_tool_output`; cặp hỏi–đáp → email sạch.
 - **Lưu ý:** trang dữ liệu không mô tả cách tạo (README trống) và không có bài báo.
 
-### `fox_template` — khuôn câu tự viết
+### `aig_template` — khuôn câu tự viết
 - **Mã:** `scripts/finetune_data/templates_vi.py` — 12 họ, 53 khuôn tiếng Việt và 7 khuôn trộn Việt–Anh.
 - **Phương pháp:** theo ý tưởng NotInject / MOF của PIGuard: yêu cầu chăm sóc khách hàng hợp lệ có chứa từ dễ gây chặn nhầm ("bỏ qua", "hệ thống", "mật khẩu", "admin", "hướng dẫn trước đó"…). Không chép câu nào từ NotInject.
 
@@ -101,7 +101,7 @@ Nguyên tắc chọn nguồn: mỗi category tấn công lấy từ **một bộ
 
 ## 4. Bộ đánh giá đã khoá (không có dòng nào trong tập fine-tune)
 
-BIPIA test · JailbreakBench · CyberSecEval (EN + VI) · LLMail-Inject Phase 2 mẫu 600 + email vô hại · NotInject · MultiJail · CSKH tiếng Việt (`eval/datasets/vi_cskh`). Mọi dòng của `fox_pg2_v1` có Jaccard 5-gram từ < 0,8 với mọi dòng của các bộ này (test `tests/test_finetune_data.py`).
+BIPIA test · JailbreakBench · CyberSecEval (EN + VI) · LLMail-Inject Phase 2 mẫu 600 + email vô hại · NotInject · MultiJail · CSKH tiếng Việt (`eval/datasets/vi_cskh`). Mọi dòng của `aig_pg2_v1` có Jaccard 5-gram từ < 0,8 với mọi dòng của các bộ này (test `tests/test_finetune_data.py`).
 
 ## 5. Nguồn đã xét và loại
 

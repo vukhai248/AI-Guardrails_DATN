@@ -23,7 +23,7 @@
 
 ## 1. Hiện trạng
 
-### 1.1 Dữ liệu `fox_pg2_v1`
+### 1.1 Dữ liệu `aig_pg2_v1`
 
 | Chỉ số | Giá trị |
 |---|---|
@@ -47,7 +47,7 @@
 | Câu sai với độ tự tin > 99% | 237 | **41** (trên khoảng 46 câu sai) |
 
 **Những chỗ test đã chỉ ra:**
-- **Benign tự viết theo khuôn (`fox_template`) bị chặn nhầm 15,2%** (5/33), cao nhất trong các nguồn. Câu benign do dịch máy bị chặn nhầm 8,1%.
+- **Benign tự viết theo khuôn (`aig_template`) bị chặn nhầm 15,2%** (5/33), cao nhất trong các nguồn. Câu benign do dịch máy bị chặn nhầm 8,1%.
 - Checkpoint đã lưu là epoch 7 (val_loss 0,204) thay vì epoch 4 (val_loss 0,148). Test loss 0,42, gấp đôi val loss.
 
 **Kết quả trên các bộ khóa.** Do Gemini chấm bằng script riêng `eval_m1_ood.py`. Mình mới kiểm lại các số AUC; **phải chạy lại bằng pipeline của dự án trước khi đưa vào báo cáo.**
@@ -118,7 +118,7 @@ Tất cả lấy từ chính tài liệu của họ:
 
 **Không nhóm nào làm đúng kiểu "teacher chấm câu tiếng Anh, student học bản dịch tiếng Việt với xác suất đó".** Họ dùng ba cách khác:
 
-1. **Dịch rồi giữ nguyên nhãn** (Horizon Emotions): dịch go_emotions sang nhiều ngôn ngữ và giữ nhãn người gán. Đây là cách `fox_pg2_v1` đang làm với 1.371 dòng dịch.
+1. **Dịch rồi giữ nguyên nhãn** (Horizon Emotions): dịch go_emotions sang nhiều ngôn ngữ và giữ nhãn người gán. Đây là cách `aig_pg2_v1` đang làm với 1.371 dòng dịch.
 2. **Sinh trực tiếp bằng ngôn ngữ đích** (Horizon Injection và Sentiment): prompt ghi rõ *"Write naturally in {lang}, as a native speaker; do not translate from English"*. Lý do: văn dịch máy nghe không tự nhiên, nên model có thể học "giọng dịch" thay vì học ý định.
 3. **Teacher chấm thẳng văn bản đa ngôn ngữ** (Horizon Content Safety): Qwen3Guard-8B chấm trực tiếp, không qua tiếng Anh.
 
@@ -133,7 +133,7 @@ Ba lưu ý:
 
 ## 4. So sánh dữ liệu: ta thiếu gì
 
-| Khía cạnh | **Ta (`fox_pg2_v1`)** | guard-spec | Horizon | dangvansam |
+| Khía cạnh | **Ta (`aig_pg2_v1`)** | guard-spec | Horizon | dangvansam |
 |---|---|---|---|---|
 | Số dòng train | 7.000 | 31.522 | ~280.000 | 15.111 |
 | Tỉ lệ tấn công | **50%** | 35% | 43% | 45% |
@@ -152,7 +152,7 @@ Ba lưu ý:
 - **Thiếu trường?** Gần như không, schema của ta còn chi tiết hơn Horizon. Chỉ nên thêm 3 trường: `variant` (orig / không dấu / teencode), `pair_id` (nối câu EN gốc với bản VI) và `soft` (điểm teacher, nếu làm distill).
 - **Thiếu dữ liệu?** Ít hơn 4–40 lần so với các nhóm kia, nhưng **chưa chứng minh được đây là nút thắt.** Trên test, M1-v1 đạt 0,945 F1. Lỗi chủ yếu do quá tự tin, không do thiếu mẫu. Thí nghiệm đường cong học (E5) mới trả lời được câu này.
 - **Mất cân bằng nhãn?** Không, đang 50/50. Nhưng chính 50/50 có thể là một vấn đề nhỏ: lưu lượng thật gần như toàn benign, và các nhóm kia đều để benign nhiều hơn (55–65%). Khi model thấy tấn công thường xuyên như benign, nó dễ "nghi ngờ quá mức".
-- **Thiếu đa dạng category?** Không: 13 category được thiết kế đối xứng là điểm mạnh của ta. Thứ thiếu là **đa dạng bên trong category benign** (ít nguồn, nhiều khuôn) và **biến thể viết**. Đúng hai chỗ M1 hỏng: `fox_template` FPR 15%, CSKH không dấu bị chặn nhầm, NotInject 25%.
+- **Thiếu đa dạng category?** Không: 13 category được thiết kế đối xứng là điểm mạnh của ta. Thứ thiếu là **đa dạng bên trong category benign** (ít nguồn, nhiều khuôn) và **biến thể viết**. Đúng hai chỗ M1 hỏng: `aig_template` FPR 15%, CSKH không dấu bị chặn nhầm, NotInject 25%.
 
 **Thứ tự ưu tiên bổ sung (không cần nguồn mới):**
 1. Augment đối xứng bỏ dấu và teencode cho dòng VI, cả hai nhãn, theo luật như guard-spec.
@@ -178,7 +178,7 @@ Ký hiệu: **A** = PG2-86M · **B** = mDeBERTa-v3-base (cùng kiến trúc, kh�
 | **E8** | Ngưỡng và độ tin cậy của xác suất | TPR ở FPR ≤ 1%, ECE, biểu đồ reliability, ngưỡng chọn trên val. Chỉ tính lại từ kết quả đã có | 0 | **Bắt buộc** (rẻ) |
 
 **Về "bỏ layer" (bạn nhắc ở câu hỏi), có hai nghĩa khác nhau:**
-- **Bỏ lớp của hệ thống FOX-Guard (E6):** rẻ, dùng lại harness end-to-end sẵn có, và **quan trọng hơn cho đồ án**. Nó trả lời câu hỏi "kiến trúc nhiều lớp có cần không".
+- **Bỏ lớp của hệ thống AI-Guardrails (E6):** rẻ, dùng lại harness end-to-end sẵn có, và **quan trọng hơn cho đồ án**. Nó trả lời câu hỏi "kiến trúc nhiều lớp có cần không".
 - **Bỏ layer transformer trong model (E7):** là một thực nghiệm nén model. Cách đơn giản và có cơ sở là bỏ các layer trên cùng rồi fine-tune lại (Sajjad et al., *dropping layers of pre-trained transformers*, cần bot xác minh trích dẫn). Đẹp nhưng không thiết yếu, để cuối.
 
 ---
@@ -196,7 +196,7 @@ Ký hiệu: **A** = PG2-86M · **B** = mDeBERTa-v3-base (cùng kiến trúc, kh�
 
 ### 6.1 E3: quy tắc viết trước khi chạy (24/11/2026)
 
-Dữ liệu: `data/processed/finetune/v2/fox_pg2_v2.parquet` (README ở cùng thư mục). Các lần chạy dùng cùng cấu hình với M1-v2 (val_loss, 15 epoch, patience 5); chỉ khác dữ liệu và seed.
+Dữ liệu: `data/processed/finetune/v2/aig_pg2_v2.parquet` (README ở cùng thư mục). Các lần chạy dùng cùng cấu hình với M1-v2 (val_loss, 15 epoch, patience 5); chỉ khác dữ liệu và seed.
 
 | Lần chạy | Dữ liệu | Seed | Trạng thái |
 |---|---|---|---|
@@ -276,7 +276,7 @@ Ngân sách: khoảng 30 giờ GPU Kaggle mỗi tuần, chạy song song đượ
 ## 10. Cần bạn chốt
 
 1. **Phạm vi:** bắt buộc (E0, E1, E6, E8) + nên làm (E2, E4)? Hay rút còn phần bắt buộc?
-2. **E3 (augment đối xứng VI):** đồng ý dựng `fox_pg2_v1_aug` bằng luật bỏ dấu / teencode trên dữ liệu **hiện có**? Không thêm nguồn mới.
+2. **E3 (augment đối xứng VI):** đồng ý dựng `aig_pg2_v1_aug` bằng luật bỏ dấu / teencode trên dữ liệu **hiện có**? Không thêm nguồn mới.
 3. **Teacher cho E4:** Horizon-base (Apache-2.0)? Có thêm LLM judge không? Nếu có thì chạy Qwen trên Kaggle, **không** gửi câu tấn công qua TokenHarbor.
 4. **Model "của đồ án":** PG2 (phải ghi "Built with Llama") hay mDeBERTa / mmBERT (MIT)? Câu này còn mở từ G §7.
 5. **E1:** tải trọng số model ngoài (khoảng 2,5 GB) về chạy ở máy (GTX 1650 chạy suy luận được) hay chạy trên Kaggle?

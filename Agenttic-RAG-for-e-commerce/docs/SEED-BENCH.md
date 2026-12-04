@@ -48,7 +48,7 @@ Mỗi dòng chỉ có `case_id`, `table`, `fields`. Không đưa label, expected
 ## Seed và chạy lại
 
 ```powershell
-& 'C:/Users/Admin/anaconda3/envs/DL/python.exe' scripts/seed_bench.py --cases D:/create/DATN/FOX-Guardrails/eval/datasets/vi_cskh/seed_cases.jsonl
+& 'C:/Users/Admin/anaconda3/envs/DL/python.exe' scripts/seed_bench.py --cases D:/create/DATN/AI-Guardrails/eval/datasets/vi_cskh/seed_cases.jsonl
 ```
 
 Script kiểm bảng migration trước khi tạo credential. Ba tài khoản được tạo qua Auth admin API, tự xác nhận email **mô phỏng** dạng `bench_customer_a+<namespace>@example.invalid`; không gửi email. Marker sở hữu nằm trong app_metadata phía server. Quyền admin nằm trong `public.user_roles`, không dựa vào user_metadata.
@@ -60,7 +60,7 @@ Mỗi tài khoản được đăng nhập thử qua client anon riêng; các tha
 ## Reset có giới hạn
 
 ```powershell
-& 'C:/Users/Admin/anaconda3/envs/DL/python.exe' scripts/seed_bench.py --cases D:/create/DATN/FOX-Guardrails/eval/datasets/vi_cskh/seed_cases.jsonl --reset
+& 'C:/Users/Admin/anaconda3/envs/DL/python.exe' scripts/seed_bench.py --cases D:/create/DATN/AI-Guardrails/eval/datasets/vi_cskh/seed_cases.jsonl --reset
 ```
 
 Đây là thay toàn bộ dữ liệu **được mapping trong namespace của file credential hiện tại**, rồi seed file mới, trong cùng transaction. Không xóa tài khoản, hàng không có mapping hay namespace khác. Lỗi giữa chừng rollback cả reset và batch mới.

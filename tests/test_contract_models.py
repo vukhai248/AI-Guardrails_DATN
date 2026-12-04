@@ -3,13 +3,13 @@
 import pytest
 from pydantic import ValidationError
 
-from fox_guard.types import Decision, Finding, GuardContext
+from ai_guardrails.types import Decision, Finding, GuardContext
 
 
 def test_context_json_roundtrip_preserves_all_fields():
     context = GuardContext(
         session_id="synthetic-session", user_ref="synthetic-user", station="context",
-        source="review", intent="product_qa", lang="vi", arm="FOX",
+        source="review", intent="product_qa", lang="vi", arm="AI-Guardrails",
     )
     assert GuardContext.model_validate_json(context.model_dump_json()) == context
 

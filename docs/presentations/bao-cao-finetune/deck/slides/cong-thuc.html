@@ -1,0 +1,21 @@
+<section id="cong-thuc" class="alt">
+<div class="head">
+<p class="eyebrow">Fine-tune · Công thức train</p>
+<h2 class="title">Cùng dữ liệu, cùng công thức cho mọi backbone</h2>
+</div>
+<table class="t">
+<tr class="hd"><th class="l" style="width:22%">Thành phần</th><th class="l" style="width:78%">Giá trị và ý nghĩa</th></tr>
+<tr><td class="l">Backbone</td><td class="l">PG2 86M (Meta) · Horizon-small 141M · Horizon-base 308M</td></tr>
+<tr><td class="l">Batch</td><td class="l">16 câu mỗi lần cập nhật trọng số (8 câu × gộp 2 lần, vừa bộ nhớ GPU T4); tối đa 512 token mỗi câu</td></tr>
+<tr><td class="l">Số bước</td><td class="l">3 epoch (đọc hết 14.979 câu train 3 lần) × 937 bước = 2.811 lần cập nhật trọng số</td></tr>
+<tr><td class="l">Tốc độ học</td><td class="l">AdamW, đỉnh 2e-5; tăng dần trong 281 bước đầu, rồi giảm đều về 0 (slide sau)</td></tr>
+<tr><td class="l">Đóng băng embedding</td><td class="l">Không train bảng vector từ; chỉ train các lớp transformer và lớp phân loại</td></tr>
+<tr><td class="l">Label smoothing 0,05</td><td class="l">Đích của nhãn “tấn công” là 0,975 thay vì 1: model không được tự tin tuyệt đối</td></tr>
+<tr><td class="l">Weight decay 0,01</td><td class="l">Kéo nhẹ trọng số về 0 mỗi bước để tránh học thuộc (không áp cho bias và lớp norm)</td></tr>
+<tr><td class="l">Seed</td><td class="l">20261116 và 52: mỗi backbone train 2 lần với thứ tự dữ liệu, dropout khác nhau, rồi lấy soup</td></tr>
+<tr><td class="l">Chọn checkpoint</td><td class="l">Epoch có loss trên val thấp nhất: epoch 3 (Horizon-small: epoch 2)</td></tr>
+</table>
+<p class="note">Tên công thức <b>fe-ls-e3</b> = <b>f</b>reeze <b>e</b>mbedding + <b>l</b>abel <b>s</b>moothing + 3 <b>e</b>poch. Đóng băng embedding vì đo thấy fine-tune chỉ đổi embedding token tiếng Việt ~0,2%.</p>
+<div class="pn"></div>
+<aside>Các model Horizon dùng đúng công thức fe-ls-e3 của PG2, chỉ đổi backbone, để so sánh công bằng. Sửa thêm cho kiến trúc ModernBERT: các lớp norm tên attn_norm, mlp_norm trước đó bị áp weight decay, đã loại khỏi decay. Ghi chú kỹ thuật: config ghi WARMUP_STEPS = 300 nhưng code giới hạn khởi động ở 10% tổng số bước, nên thực tế là 281 bước.</aside>
+</section>

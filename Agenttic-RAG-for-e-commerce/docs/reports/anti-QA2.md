@@ -3,7 +3,7 @@
 **Người thực hiện**: Antigravity (Tầng 3 — Frontend & QA / Kiểm thử)  
 **Nhánh Git**: `qa/a-wave3`  
 **Ngày thực hiện**: 03/11/2026  
-**Tham chiếu chỉ đạo**: Phê duyệt nghiệm thu Lần 12 từ Claude Opus (`docs/reports/nghiem-thu-A.md` & `FOX-Guardrails/docs/plans/prompts/antigravity-phanA.md` dòng 319–328)  
+**Tham chiếu chỉ đạo**: Phê duyệt nghiệm thu Lần 12 từ Claude Opus (`docs/reports/nghiem-thu-A.md` & `AI-Guardrails/docs/plans/prompts/antigravity-phanA.md` dòng 319–328)  
 **Trạng thái tổng thể**: **HOÀN TẤT ĐẦY ĐỦ CÁC MỤC QA2 (Phát hiện & ghi nhận 01 lỗi backend BUG-A-01)**
 
 ---

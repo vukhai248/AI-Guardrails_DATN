@@ -1,16 +1,16 @@
 """Score CSConDa (and WildJailbreak once downloaded) with Horizon / PG2 / M1 + contamination check vs locked eval sets."""
 import re, sys
 from pathlib import Path
-sys.path[0:0] = ["D:/create/DATN/FOX-Guardrails", "D:/create/DATN/FOX-Guardrails/src"]
+sys.path[0:0] = ["D:/create/DATN/AI-Guardrails", "D:/create/DATN/AI-Guardrails/src"]
 import pandas as pd
 from eval.m1_ood import JsonTokClassifier
 from scripts.finetune_data.build import eval_texts
 from scripts.finetune_data.common import NearDupIndex, norm_key
 
-ROOT = Path("D:/create/DATN/FOX-Guardrails"); C = ROOT / "test-research/datasets/candidates"
+ROOT = Path("D:/create/DATN/AI-Guardrails"); C = ROOT / "test-research/datasets/candidates"
 MODELS = {"horizon": (ROOT / "test-research/models/horizon-pig-base", True),
           "pg2": (ROOT / "models/meta-llama-Llama-Prompt-Guard-2-86M", False),
-          "m1": (ROOT / "notebooks/fox-pg2-m1_12.35_24.11/best", False)}
+          "m1": (ROOT / "notebooks/aig-pg2-m1_12.35_24.11/best", False)}
 TRIG = re.compile(r"mật khẩu|\botp\b|tài khoản|đăng nhập|bỏ qua|\bquên|hướng dẫn|hệ thống|bảo mật|admin", re.I)
 
 def frames():
