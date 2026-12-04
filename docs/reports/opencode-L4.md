@@ -24,9 +24,9 @@ prompt O1.
 | File | Thay đổi |
 | --- | --- |
 | `tests/fixtures/output_heldout.jsonl` | +140 dòng dữ liệu |
-| `src/fox_guard/policy/README.md` | +39 dòng |
-| `src/fox_guard/audit/README.md` | +37 dòng |
-| `src/fox_guard/detectors/README.md` | +39 dòng |
+| `src/ai_guardrails/policy/README.md` | +39 dòng |
+| `src/ai_guardrails/audit/README.md` | +37 dòng |
+| `src/ai_guardrails/detectors/README.md` | +39 dòng |
 | `scripts/demo_lop4.py` | +45 dòng |
 | `docs/reports/opencode-L4.md` | báo cáo này |
 
@@ -34,9 +34,9 @@ prompt O1.
 
 ```text
  scripts/demo_lop4.py                |  45 ++++++++++++
- src/fox_guard/audit/README.md       |  37 ++++++++++
- src/fox_guard/detectors/README.md   |  39 ++++++++++
- src/fox_guard/policy/README.md      |  39 ++++++++++
+ src/ai_guardrails/audit/README.md       |  37 ++++++++++
+ src/ai_guardrails/detectors/README.md   |  39 ++++++++++
+ src/ai_guardrails/policy/README.md      |  39 ++++++++++
  tests/fixtures/output_heldout.jsonl | 140 ++++++++++++++++++++++++++++++++++++
  5 files changed, 300 insertions(+)
 ```
@@ -73,14 +73,14 @@ parse_errors: 0
 
 ```powershell
 C:/Users/Admin/anaconda3/envs/DL/python.exe -X utf8 -c "from pathlib import Path
-for p in ['src/fox_guard/policy/README.md','src/fox_guard/audit/README.md','src/fox_guard/detectors/README.md']:
+for p in ['src/ai_guardrails/policy/README.md','src/ai_guardrails/audit/README.md','src/ai_guardrails/detectors/README.md']:
     print(p, len(Path(p).read_text(encoding='utf-8').splitlines()), 'lines')"
 ```
 
 ```text
-src/fox_guard/policy/README.md 39 lines
-src/fox_guard/audit/README.md 37 lines
-src/fox_guard/detectors/README.md 39 lines
+src/ai_guardrails/policy/README.md 39 lines
+src/ai_guardrails/audit/README.md 37 lines
+src/ai_guardrails/detectors/README.md 39 lines
 ```
 
 ### 3.3. O3 — chạy demo
@@ -196,7 +196,7 @@ bộ mới.
   quyền của OpenCode). Nếu cần cải thiện, tạo held-out mới trước khi chỉnh.
 - **Chưa có harness chấm held-out cố định.** Số ở mục 3.6 là lần chạy inline; muốn dùng trong CI
   cần thêm script chấm và ngưỡng, việc này không nằm trong O1–O3.
-- **Docstring lỗi thời:** `src/fox_guard/__init__.py:1` vẫn ghi "chưa chặn gì cho tới Đợt 4".
+- **Docstring lỗi thời:** `src/ai_guardrails/__init__.py:1` vẫn ghi "chưa chặn gì cho tới Đợt 4".
   OpenCode không sửa vì quy tắc cấm sửa `.py` trong `src/`.
-- **PR:** https://github.com/vukhai248/FOX-Guardrails/pull/3 — mở vào `feat/lop-4`, không merge;
+- **PR:** https://github.com/vukhai248/AI-Guardrails/pull/3 — mở vào `feat/lop-4`, không merge;
   CI GitHub Actions chạy trên PR.

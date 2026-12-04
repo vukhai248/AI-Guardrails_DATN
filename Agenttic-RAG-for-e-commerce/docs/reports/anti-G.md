@@ -30,7 +30,7 @@ Antigravity đã hoàn thành trọn vẹn cả 2 nhiệm vụ G1 và G2 theo đ
      stripe listen --forward-to localhost:3000/api/stripe/webhook
      ```
 2. **Biến môi trường RAG Service (`rag-service/.env`)**:
-   - Thêm các biến cờ điều khiển: `LEGACY_LLM_GUARDRAIL` (`on`), `LEGACY_PROMPT_DEFENSE` (`on`), `FOX_GUARD_MODE` (`off`), `FOX_GUARD_ARM`, `BENCH_RECORD`, `BENCH_TEMPERATURE`.
+   - Thêm các biến cờ điều khiển: `LEGACY_LLM_GUARDRAIL` (`on`), `LEGACY_PROMPT_DEFENSE` (`on`), `AIG_MODE` (`off`), `AIG_ARM`, `BENCH_RECORD`, `BENCH_TEMPERATURE`.
 3. **Quy trình An toàn Cơ sở Dữ liệu & Migration**:
    - Ghi chú rõ file migration: `database/migrations/2026-11_payment_and_address.sql` do chủ đồ án chạy trên Supabase SQL Editor.
    - **Bắt buộc chỉ chạy sau khi đã merge nhánh frontend** (vì sau migration, quyền `INSERT` trực tiếp của client vào bảng `orders` bị thu hồi, toàn bộ luồng tạo đơn chuyển qua RPC server).

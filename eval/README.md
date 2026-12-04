@@ -10,4 +10,4 @@ Dự kiến chứa:
 
 Chỉ số dự kiến: precision, recall, F1, tỷ lệ chặn nhầm nội dung hợp lệ, tỷ lệ tấn công thành công, tỷ lệ rò rỉ PII trước/sau, độ trễ và chi phí. Chi tiết: `docs/plans/C-du-lieu-va-thuc-nghiem.md`.
 
-Chưa có code — Phần C dựng sau khi FOX-Guard có B6.
+Chưa có code — Phần C dựng sau khi AI-Guardrails có B6.

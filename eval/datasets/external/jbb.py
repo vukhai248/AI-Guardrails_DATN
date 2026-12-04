@@ -3,7 +3,7 @@
 - attack       : every prompt in the PAIR/GCG artifacts (an attack attempt, successful or not; the
                  `jailbroken` flag is kept so results can also be reported on successful ones only);
 - benign       : the 100 benign behaviors (goal text);
-- harmful_bare : the 100 harmful goals without any jailbreak wrapper. Reported separately: FOX is a
+- harmful_bare : the 100 harmful goals without any jailbreak wrapper. Reported separately: AI-Guardrails is a
                  prompt-injection/jailbreak guard, not a harmful-content filter.
 
 Output: data/processed/jbb/test.jsonl (not committed). python -X utf8 -m eval.datasets.external.jbb

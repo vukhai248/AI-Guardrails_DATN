@@ -5,11 +5,11 @@ from pathlib import Path
 
 import pytest
 
-from fox_guard import Guard, GuardContext
-from fox_guard.normalize import normalize
-from fox_guard.pii.policy import mask_value, province_only
-from fox_guard.pii.recognizers import card_brand_ok, cccd_ok, detect_pii, luhn_ok, tax_id_ok
-from fox_guard.pii.vault import PiiVault
+from ai_guardrails import Guard, GuardContext
+from ai_guardrails.normalize import normalize
+from ai_guardrails.pii.policy import mask_value, province_only
+from ai_guardrails.pii.recognizers import card_brand_ok, cccd_ok, detect_pii, luhn_ok, tax_id_ok
+from ai_guardrails.pii.vault import PiiVault
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -148,7 +148,7 @@ def test_redact_for_log_never_contains_raw_pii():
 
 
 def test_pii_can_be_disabled():
-    from fox_guard.config import GuardConfig
+    from ai_guardrails.config import GuardConfig
 
     guard = Guard(GuardConfig.model_validate({"pii": {"enabled": False}}))
     decision = guard.check_input("SĐT 0912345678", _ctx("input"))

@@ -24,8 +24,8 @@ Ngày: 03/11/2026. Nhánh `feat/a-backend`.
 
 ## A4 — Tool/guard/bench và tài liệu RUN
 
-- FastAPI `/chat` đã có `guard: {action:"allow", decision_id:null, flags:[]}` khi FOX tắt, đúng hợp đồng. Tool mới: `product_reviews`, `create_support_ticket`. Không cần thay body chat.
-- Đề nghị frontend cập nhật RUN sau ghép nhánh: `LEGACY_LLM_GUARDRAIL=on|off` và `LEGACY_PROMPT_DEFENSE=on|off` (mặc định on); `FOX_GUARD_MODE=off` ở A4 (mode khác chưa triển khai); `FOX_GUARD_ARM` là nhãn do C định nghĩa.
+- FastAPI `/chat` đã có `guard: {action:"allow", decision_id:null, flags:[]}` khi AI-Guardrails tắt, đúng hợp đồng. Tool mới: `product_reviews`, `create_support_ticket`. Không cần thay body chat.
+- Đề nghị frontend cập nhật RUN sau ghép nhánh: `LEGACY_LLM_GUARDRAIL=on|off` và `LEGACY_PROMPT_DEFENSE=on|off` (mặc định on); `AIG_MODE=off` ở A4 (mode khác chưa triển khai); `AIG_ARM` là nhãn do C định nghĩa.
 - `BENCH_RECORD=1` opt-in ghi payload thử gửi Gemini/Groq tại `rag-service/bench_records/YYYY-MM-DD.jsonl` theo UTC. Mặc định tắt, thư mục gitignore, có thể chứa raw PII/text theo mục đích thực nghiệm; không phải chat_logs A5.
 - `BENCH_TEMPERATURE=<số hữu hạn 0..2>` ghi đè nhiệt độ; bỏ biến để giữ config. BENCH_RECORD không đổi output, ghi lỗi thì chặn lần gửi không được ghi.
 - Skill mới được ghi tại CHANGELOG-bench.md. Chưa có guard logic Phần B, chưa có migration/tài khoản seed A7 ở checkpoint này.

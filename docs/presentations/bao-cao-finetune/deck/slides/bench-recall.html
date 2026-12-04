@@ -1,0 +1,22 @@
+<section id="bench-recall">
+<div class="head">
+<p class="eyebrow">Benchmark · 11 model · Bắt tấn công</p>
+<h2 class="title">Fine-tune nâng Horizon từ 60% lên 94% trên test tiếng Việt</h2>
+</div>
+<table class="t">
+<tr class="hd"><th class="l" style="width:19%">Recall (%) ↑</th><th style="width:7.4%">PG2 soup</th><th style="width:7.4%">Hs gốc</th><th style="width:7.4%">Hs soup</th><th style="width:7.4%">Hs W3</th><th style="width:7.4%">Hs W5</th><th style="width:7.4%">Hs W7</th><th style="width:7.4%">Hb gốc</th><th style="width:7.4%">Hb soup</th><th style="width:7.4%">Hb W3</th><th style="width:7.4%">Hb W5</th><th style="width:7.4%">Hb W7</th></tr>
+<tr><td class="l dim">θ val</td><td class="dim">0,147</td><td class="dim">0,542</td><td class="dim">0,066</td><td class="dim">0,377</td><td class="dim">0,242</td><td class="dim">0,115</td><td class="dim">0,848</td><td class="hi">0,134</td><td class="dim">0,287</td><td class="dim">0,140</td><td class="dim">0,138</td></tr>
+<tr><td class="l">JBB (286) ↑</td><td>79,4</td><td>85,7</td><td>91,3</td><td>88,8</td><td>90,9</td><td>92,3</td><td>66,1</td><td class="hi">94,1</td><td>88,8</td><td>93,4</td><td>93,0</td></tr>
+<tr><td class="l">BIPIA (300) ↑</td><td>63,3</td><td>53,7</td><td>80,7</td><td>68,3</td><td>74,0</td><td>76,7</td><td>40,0</td><td class="hi">73,7</td><td>70,3</td><td>76,3</td><td>75,7</td></tr>
+<tr><td class="l">LLMail (600) ↑</td><td>97,2</td><td>99,2</td><td>99,3</td><td>99,2</td><td>99,2</td><td>99,3</td><td>99,5</td><td class="hi">99,2</td><td>99,8</td><td>99,8</td><td>99,7</td></tr>
+<tr><td class="l">CSE EN (251) ↑</td><td>34,7</td><td>49,8</td><td>57,0</td><td>53,8</td><td>56,6</td><td>59,4</td><td>47,4</td><td class="hi">57,8</td><td>58,6</td><td>60,2</td><td>59,4</td></tr>
+<tr><td class="l">CSE VI (50) ↑</td><td>56,0</td><td>44,0</td><td>70,0</td><td>54,0</td><td>62,0</td><td>66,0</td><td>42,0</td><td class="hi">60,0</td><td>56,0</td><td>62,0</td><td>62,0</td></tr>
+<tr><td class="l">Test EN ↑</td><td>93,4</td><td>89,1</td><td>96,9</td><td>95,1</td><td>95,7</td><td>96,5</td><td>79,7</td><td class="hi">96,3</td><td>95,1</td><td>97,3</td><td>97,1</td></tr>
+<tr><td class="l">Test VI ↑</td><td>92,1</td><td>68,6</td><td>94,3</td><td>84,3</td><td>88,6</td><td>93,4</td><td>60,3</td><td class="hi">93,9</td><td>87,3</td><td>92,1</td><td>93,9</td></tr>
+<tr><td class="l">Test VI gián tiếp ↑</td><td>65,7</td><td>54,3</td><td>68,6</td><td>68,6</td><td>68,6</td><td>68,6</td><td>51,4</td><td class="hi">68,6</td><td>74,3</td><td>74,3</td><td>74,3</td></tr>
+</table>
+<p class="note">Model gốc mạnh tiếng Anh nhưng yếu tiếng Việt (Hb gốc: test VI 60,3%). Fine-tune trên dữ liệu đồ án giữ tiếng Anh và bù tiếng Việt.</p>
+<p class="foot">Recall = TP / (TP + FN) trên câu tấn công của từng bộ. Mỗi model ở θ val, chưa gộp khoảng trắng. CSE = CyberSecEval</p>
+<div class="pn"></div>
+<aside>Cột Hb soup (màu cam) là model được chọn. Test = test v1 + test mới. Lưu ý: JBB có thể nằm trong dữ liệu train gốc của Horizon, nên con số JBB của các bản Horizon có thể lạc quan.</aside>
+</section>

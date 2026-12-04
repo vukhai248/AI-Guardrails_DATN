@@ -2,9 +2,9 @@
 
 import regex
 
-from fox_guard import Guard, GuardContext
-from fox_guard.config import GuardConfig
-from fox_guard.policy.localize import datamark, localize, split_sentences
+from ai_guardrails import Guard, GuardContext
+from ai_guardrails.config import GuardConfig
+from ai_guardrails.policy.localize import datamark, localize, split_sentences
 
 
 def ctx():

@@ -3,7 +3,7 @@
 **Người thực hiện**: Antigravity (Tầng 3 — Frontend & QA / Kiểm thử)  
 **Nhánh Git**: `qa/a-wave3` (phân nhánh từ `main` @ `f3885bf`)  
 **Ngày thực hiện**: 03/11/2026  
-**Tham chiếu chỉ đạo**: Hướng dẫn "Bắt đầu Đợt 3" từ Claude Opus (`FOX-Guardrails/docs/plans/prompts/antigravity-phanA.md`) & Checklist §5 (`FOX-Guardrails/docs/plans/E-phan-cong-agent.md`)
+**Tham chiếu chỉ đạo**: Hướng dẫn "Bắt đầu Đợt 3" từ Claude Opus (`AI-Guardrails/docs/plans/prompts/antigravity-phanA.md`) & Checklist §5 (`AI-Guardrails/docs/plans/E-phan-cong-agent.md`)
 
 ---
 

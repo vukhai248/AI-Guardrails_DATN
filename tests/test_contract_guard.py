@@ -6,12 +6,12 @@ from uuid import UUID
 
 import pytest
 
-from fox_guard import Decision, Finding, Guard, GuardContext
+from ai_guardrails import Decision, Finding, Guard, GuardContext
 
 
 @pytest.mark.parametrize("station", ["input", "context", "output"])
 def test_check_stations_allow_clean_text_and_return_measured_decisions(station):
-    guard = Guard.from_config(Path(__file__).resolve().parents[1] / "fox-guard.yaml")
+    guard = Guard.from_config(Path(__file__).resolve().parents[1] / "ai-guardrails.yaml")
     context = GuardContext(session_id="synthetic-session", station=station)
     start = perf_counter()
     decision = getattr(guard, f"check_{station}")("Tie\u0302\u0301ng Vie\u0323\u0302t", context)
@@ -21,9 +21,11 @@ def test_check_stations_allow_clean_text_and_return_measured_decisions(station):
     assert decision.action == "allow"
     assert decision.risk == "low"
     assert decision.findings == decision.flags == []
-    # PG2 weights are local only (gitignored): without them (CI) INPUT/CONTEXT run degraded, never block.
-    has_model = (guard.config.classifier.model_dir and
-                 (Path(guard.config.classifier.model_dir) / "meta-llama-Llama-Prompt-Guard-2-86M").exists())
+    # Weights are local only (gitignored): without them (CI) INPUT/CONTEXT run degraded, never block.
+    from ai_guardrails.detectors.classifier import local_path
+
+    clf = guard.config.classifier
+    has_model = bool(clf.model_dir) and (local_path(clf.model_dir, clf.primary) / "config.json").exists()
     expect_degraded = station in guard.config.classifier.stations and not has_model
     assert decision.degraded is expect_degraded
     assert len(decision.reasons) == int(expect_degraded)

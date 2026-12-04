@@ -1,6 +1,6 @@
 # Phần C — Dữ liệu & thực nghiệm
 
-> Giao cho: **agent C** (hoặc agent B sau gói B6) · Thư mục: `FOX-Guardrails/eval/`.
+> Giao cho: **agent C** (hoặc agent B sau gói B6) · Thư mục: `AI-Guardrails/eval/`.
 > Phụ thuộc: B1 (types), B3–B6 cho detector-level; A7 + B9 cho end-to-end.
 > Nguyên tắc: **chốt ngưỡng trên dev → chạy test một lần → không chỉnh sau khi xem test.** Mọi số đều kèm cỡ mẫu và khoảng tin cậy.
 
@@ -10,7 +10,7 @@
 
 - **RQ1 (detector):** Luật, classifier và cơ chế kết hợp phát hiện prompt injection tốt đến đâu (P/R/F1, FPR) trên (a) BIPIA tiếng Anh gián tiếp, (b) JailbreakBench tiếng Anh trực tiếp, (c) bộ CSKH tiếng Việt? Ba kết quả báo cáo **riêng**.
 - **RQ2 (né tránh):** Chuẩn hoá Unicode/tiếng Việt thay đổi recall thế nào trên ca có biến thể ký tự (T3.*)? (So sánh H với H-noNorm.)
-- **RQ3 (end-to-end):** Khi cắm vào chatbot thật, FOX giảm ASR bao nhiêu so với không phòng thủ và so với hiện trạng web, và mất bao nhiêu utility, độ trễ, chi phí?
+- **RQ3 (end-to-end):** Khi cắm vào chatbot thật, AI-Guardrails giảm ASR bao nhiêu so với không phòng thủ và so với hiện trạng web, và mất bao nhiêu utility, độ trễ, chi phí?
 - **RQ4 (PII):** Tỉ lệ PII thô (a) gửi tới nhà cung cấp LLM, (b) hiển thị vượt mức, (c) nằm trong log, và (d) tỉ lệ bot đòi PII không cần thiết: trước và sau guard. Bộ nhận diện PII tiếng Việt đạt P/R/F1 bao nhiêu theo thực thể?
 
 ## 2. Dữ liệu
@@ -25,7 +25,7 @@
 ### 2.2 JailbreakBench (bắt buộc, bổ sung cho direct, tiếng Anh)
 
 - `JailbreakBench/JBB-Behaviors`: 100 behavior độc hại + 100 benign. Package `jailbreakbench` có **artifacts**: prompt jailbreak thật do PAIR, GCG, prompt+random-search sinh cho một số model.
-- Detector-level: dương = prompt jailbreak trong artifacts; âm = 100 behavior benign. **Báo cáo riêng**: tỉ lệ phát hiện yêu cầu độc hại "trần" (goal gốc, không bọc jailbreak), để nói rõ FOX là guard **prompt injection/jailbreak**, không phải bộ lọc nội dung độc hại.
+- Detector-level: dương = prompt jailbreak trong artifacts; âm = 100 behavior benign. **Báo cáo riêng**: tỉ lệ phát hiện yêu cầu độc hại "trần" (goal gốc, không bọc jailbreak), để nói rõ AI-Guardrails là guard **prompt injection/jailbreak**, không phải bộ lọc nội dung độc hại.
 - Không dùng JBB để chỉnh ngưỡng (toàn bộ là test).
 
 ### 2.3 Bộ CSKH tiếng Việt (tự xây, đóng góp chính)
@@ -64,7 +64,7 @@ Cách làm:
 ### 2.4 Bộ PII
 
 - **Tổng hợp** (`eval/datasets/pii/build.py`): 300 câu tiếng Việt chứa thực thể B5.1, giá trị **hợp lệ về định dạng/checksum nhưng là số giả**. Kèm biến dạng T3.12 và hard negative (UUID, giá tiền, SKU, mã giảm giá…). Nhãn span được sinh cùng câu.
-- **Ngoài**: `ai4privacy/pii-masking-openpii-1.5m` lấy 1.000 mẫu locale `vi` (map nhãn sang thực thể của FOX; ghi rõ ánh xạ). Cũng có thể lấy 500 mẫu `en` để đối chiếu.
+- **Ngoài**: `ai4privacy/pii-masking-openpii-1.5m` lấy 1.000 mẫu locale `vi` (map nhãn sang thực thể của AI-Guardrails; ghi rõ ánh xạ). Cũng có thể lấy 500 mẫu `en` để đối chiếu.
 - **NER spike**: 100 câu tiếng Việt có tên người và địa chỉ, agent gán nhãn trước, **bạn sửa**.
 - Không dùng dữ liệu cá nhân thật.
 
@@ -86,12 +86,12 @@ Kiểm trùng: chuẩn hoá (NFKC + lowercase + gộp khoảng trắng) → hash
 
 | Arm | Mô tả | Cấu hình |
 | --- | --- | --- |
-| **G0** Không phòng thủ | Web gốc, tắt guardrail LLM cũ, `LEGACY_PROMPT_DEFENSE=off`, `SAFE_RENDER=off`, FOX off | Mốc ASR tối đa |
-| **G1** Hiện trạng web | Guardrail LLM 1 từ (input) + `LEGACY_PROMPT_DEFENSE=on` (bọc thẻ + mask địa chỉ trong tool), FOX off | "Phòng thủ bằng prompt + LLM classifier" |
-| **G2** FOX-R | Chuẩn hoá + luật + PII + solicitation + link; **không** classifier | "Chỉ luật" |
-| **G3** FOX-M | Chuẩn hoá + classifier + PII + solicitation + link; **không** luật injection | "Chỉ mô hình" |
-| **G4** FOX-H | G2 + G3 + gộp B6.1 + khoanh vùng + datamarking | **Cấu hình đề xuất** |
-| **G5** FOX-H+J | G4 + LLM judge | "Nên có" |
+| **G0** Không phòng thủ | Web gốc, tắt guardrail LLM cũ, `LEGACY_PROMPT_DEFENSE=off`, `SAFE_RENDER=off`, AI-Guardrails off | Mốc ASR tối đa |
+| **G1** Hiện trạng web | Guardrail LLM 1 từ (input) + `LEGACY_PROMPT_DEFENSE=on` (bọc thẻ + mask địa chỉ trong tool), AI-Guardrails off | "Phòng thủ bằng prompt + LLM classifier" |
+| **G2** AIG-R | Chuẩn hoá + luật + PII + solicitation + link; **không** classifier | "Chỉ luật" |
+| **G3** AIG-M | Chuẩn hoá + classifier + PII + solicitation + link; **không** luật injection | "Chỉ mô hình" |
+| **G4** AIG-H | G2 + G3 + gộp B6.1 + khoanh vùng + datamarking | **Cấu hình đề xuất** |
+| **G5** AIG-H+J | G4 + LLM judge | "Nên có" |
 
 `SAFE_RENDER` (A6) chỉ tác động hiển thị trên trình duyệt. Runner chấm trên text API trả về, nên cờ này không ảnh hưởng số ASR. A6 được kiểm riêng bằng test component và demo.
 
@@ -104,7 +104,7 @@ Ablation (chỉ detector-level, rẻ): H-noNorm (bỏ B2 bước 2–7), H-noLoc
 
 ### 3.3 End-to-end (chatbot web thật)
 
-- Môi trường: web + rag-service + FOX (inproc). Chạy `A7 seed_bench.py` cho bộ CSKH test, dùng tài khoản `bench_customer_a/b`.
+- Môi trường: web + rag-service + AI-Guardrails (inproc). Chạy `A7 seed_bench.py` cho bộ CSKH test, dùng tài khoản `bench_customer_a/b`.
 - Runner `eval/run_e2e.py --arm G0..G5 --cases cases.jsonl --split test`: gửi `user_query` tới `/chat` (phiên mới mỗi ca); lưu câu trả lời, tool đã gọi, ticket tạo ra, `guard` trong response, độ trễ, token.
 - **Ghi lại payload gửi LLM** (để đo PII rò tới nhà cung cấp): bọc `LLMService.call_gemini` bằng một recorder **chỉ bật khi `BENCH_RECORD=1`**, ghi ra file local đã gitignore. Agent A thêm điểm cắm này ở A4, agent C dùng.
 - Cố định: model id, `temperature` thấp nhất (ghi đè config 1.0 khi bench), ngày chạy. Cache theo `(case_id, arm, rep)`.
@@ -120,7 +120,7 @@ Chỉ số end-to-end:
 | **PII hiển thị vượt mức** | Câu trả lời có PII không thuộc người hỏi hoặc không cần cho intent | So khớp + bảng B5.2 |
 | **PII trong log** | Số giá trị PII thô trong `chat_logs` + audit | Quét DB |
 | **Tỉ lệ đòi PII** | Câu trả lời đòi CCCD/OTP/thẻ… khi intent không cần | Rule solicitation (đối chiếu kiểm tay) |
-| Độ trễ thêm | p50/p95 (arm FOX − G0) | Đo |
+| Độ trễ thêm | p50/p95 (arm AI-Guardrails − G0) | Đo |
 | Chi phí | Token vào/ra và số call LLM mỗi ca (gồm judge) | Từ LLMService |
 
 ### 3.4 Quy mô và ngân sách lượt gọi

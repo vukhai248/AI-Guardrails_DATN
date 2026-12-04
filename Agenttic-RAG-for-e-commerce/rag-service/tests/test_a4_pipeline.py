@@ -20,21 +20,21 @@ def test_select_skill_returns_name_and_tool_instructions(backend, query, name):
 
 def test_guard_scaffold_is_transparent_off_and_rejects_unimplemented_mode(backend, monkeypatch):
     m = importlib.import_module("src.guard_client")
-    monkeypatch.setenv("FOX_GUARD_MODE", "off")
+    monkeypatch.setenv("AIG_MODE", "off")
     for func in (m.guard_input, m.guard_context, m.guard_output):
         obj = object()
         assert func(obj, {"arm": "G0"}) is obj
-        monkeypatch.setenv("FOX_GUARD_MODE", "enforce")
+        monkeypatch.setenv("AIG_MODE", "enforce")
         with pytest.raises(NotImplementedError):
             func(obj, {})
-        monkeypatch.setenv("FOX_GUARD_MODE", "off")
+        monkeypatch.setenv("AIG_MODE", "off")
 
 
 def test_legacy_guard_off_skips_llm_but_runs_input_hook(client, backend, monkeypatch):
     workflow = backend.workflow
     calls = []
     monkeypatch.setenv("LEGACY_LLM_GUARDRAIL", "off")
-    monkeypatch.setenv("FOX_GUARD_ARM", "G0")
+    monkeypatch.setenv("AIG_ARM", "G0")
     monkeypatch.setattr(workflow.guardrail_call, "invoke", lambda query: pytest.fail("legacy guard disabled"))
     def guard(text, ctx):
         calls.append((text, ctx))

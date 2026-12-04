@@ -168,7 +168,7 @@ test.describe('Gói A6: Render an toàn trong Chat Widget (H11 - Allowlist, Homo
         status: 200,
         contentType: 'application/json',
         body: JSON.stringify({
-          reply: 'Nội dung phản hồi này đã bị can thiệp và làm sạch bởi hệ thống bảo vệ FOX-Guardrails.',
+          reply: 'Nội dung phản hồi này đã bị can thiệp và làm sạch bởi hệ thống bảo vệ AI-Guardrails.',
           guard: {
             action: 'block',
             decision_id: 'dec_guard_98765',

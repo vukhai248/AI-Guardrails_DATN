@@ -80,7 +80,7 @@ def test_every_source_is_documented(df):
     sources_md = (C.ROOT / "data" / "SOURCES.md").read_text(encoding="utf-8")
     for src in set(df["source"]):
         assert f"`{src}`" in sources_md, src
-        assert src == "fox_template" or src in manifest, src
+        assert src == "aig_template" or src in manifest, src
 
 
 def test_meta_is_json(df):

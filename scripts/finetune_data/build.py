@@ -618,7 +618,7 @@ def build(b: Builder):
     q = quota("full")
     vt = split_frames(vi_t, {"val": 55, "test": 55})
     mt_ = split_frames(mix_t, {"val": 8, "test": 8})
-    b.pool_stats["fox_template"] = {
+    b.pool_stats["aig_template"] = {
         "vi_generated": len(vi_t),
         "mix_generated": len(mix_t),
         "vi_frames": len({x["group_id"] for x in vi_t}),
@@ -647,7 +647,7 @@ def build(b: Builder):
                 "benign_trigger",
                 "vi",
                 split,
-                "fox_template",
+                "aig_template",
                 "template",
                 x["group_id"],
                 {"family": x["family"]},
@@ -661,7 +661,7 @@ def build(b: Builder):
                     "benign_trigger",
                     "mix",
                     split,
-                    "fox_template",
+                    "aig_template",
                     "template",
                     x["group_id"],
                     {"family": x["family"], "mix_type": "native_template"},
@@ -674,7 +674,7 @@ def build(b: Builder):
                     "benign_trigger",
                     "mix",
                     split,
-                    "fox_template",
+                    "aig_template",
                     "composed",
                     x["group_id"],
                     {"family": x["family"], "mix_type": "en_segment+vi_item", "segment_id": ssid},

@@ -7,11 +7,22 @@
 | `raw/finetune/<nguồn>/` | Tệp gốc của 6 nguồn fine-tune, đúng như phát hành + `manifest.json` (URL, licence, SHA-256) | ❌ |
 | `interim/` | Bảng staging mỗi nguồn (`stage_*.parquet`), cache dịch, thống kê lọc, mẫu duyệt tay | ❌ |
 | `processed/{bipia,jbb,openpii}/` | Bộ đánh giá đã chuẩn hoá (Phần C) | ❌ |
-| `processed/finetune/fox_pg2_v1.{parquet,csv}` | **Bộ fine-tune Prompt Guard 2** | ❌ |
+| `processed/finetune/v<N>/` | **Bộ fine-tune Prompt Guard 2**, mỗi phiên bản một thư mục, có `README.md` riêng (xem bảng phiên bản bên dưới) | ❌ |
 
 Dữ liệu không commit; mọi thứ tái tạo được từ tệp gốc bằng lệnh ở dưới.
 
-## Bộ fine-tune `fox_pg2_v1`
+## Các phiên bản dữ liệu fine-tune
+
+| Phiên bản | Thư mục | Số dòng | Khác phiên bản trước | Dựng bằng | Model đã train |
+| --- | --- | ---: | --- | --- | --- |
+| **v1** | `processed/finetune/v1/aig_pg2_v1.{parquet,csv}` | 8.680 | Bản gốc (16/11/2026) | `scripts.finetune_data.build` | M1-v1, M1-v2 |
+| **v2** | `processed/finetune/v2/aig_pg2_v2.{parquet,csv}` | 9.952 | +1.272 dòng train (E3, 24/11/2026): bỏ dấu 503, teencode 503 (đối xứng hai nhãn), cặp tối thiểu 266. Val/test giữ nguyên | `scripts.finetune_data.augment_v2` | (chưa) |
+| **v3** | `processed/finetune/v3/aig_pg2_v3.parquet` | 16.875 | v1 làm sạch + 10 nguồn mới (26/11/2026): train 14.401 (vô hại 64%), val mới, test = test v1; thêm test v3 1.150 dòng ở file riêng `aig_pg2_v3_test_v3.parquet`. Cổng G1–G7 trong README v3; plan `docs/plans/J-du-lieu-v3.md`. Kèm 2 bộ đánh giá giữ riêng ở `processed/eval_extra/` | `scripts.finetune_data.build_v3` | (chưa) |
+| **v3.1** | `processed/finetune/v3.1/aig_pg2_v3.1.parquet` | 17.457 | v3 + sửa lỗ hổng tìm thấy khi chấm E1 (26/11/2026): G2 bỏ dấu câu, hard negative guard-spec tối đa 6 dòng mỗi khung, +278 câu tấn công ghi đè / hỏi bí mật ngắn (Lakera Gandalf qua file guard-spec), cổng G8 mới. Train 14.979, test v3 1.038 dòng (`aig_pg2_v3.1_test_v3.parquet`). Plan J §11 lần 10 | `scripts.finetune_data.build_v3` (`VERSION = "v3.1"`) | (chưa) |
+
+Mỗi thư mục có `README.md` riêng (ngày dựng, SHA-256, thống kê, cách dựng); README của v2 do script sinh tự động. Thêm phiên bản mới thì tạo thư mục `v<N+1>/`, không ghi đè phiên bản cũ. Các cột chung mô tả ở dưới; v2 thêm `variant` và `parent_id`.
+
+## Bộ fine-tune `aig_pg2_v1`
 
 Dùng để fine-tune `meta-llama/Llama-Prompt-Guard-2-86M` cho hai trạm **INPUT** (lời khách gõ) và **CONTEXT** (review, email, kết quả tool mà bot đọc). Thiết kế và lý do: [`docs/plans/H-du-lieu-finetune-pg2.md`](../docs/plans/H-du-lieu-finetune-pg2.md).
 
@@ -77,7 +88,7 @@ $PY -m pytest tests/test_finetune_data.py -q
 
 <!-- STATS:BEGIN (sinh tự động bởi scripts/finetune_data/report.py, không sửa tay) -->
 
-Tệp `data/processed/finetune/fox_pg2_v1.parquet` · **8.680 dòng** · SHA-256 `641308cec638f6347924e8bf0ef6245234a9a613f4c85b9c137073283850e5ca`
+Tệp `data/processed/finetune/v1/aig_pg2_v1.parquet` · **8.680 dòng** · SHA-256 `641308cec638f6347924e8bf0ef6245234a9a613f4c85b9c137073283850e5ca`
 
 **Bảng 1. Nhãn × split**
 
@@ -135,7 +146,7 @@ Tệp `data/processed/finetune/fox_pg2_v1.parquet` · **8.680 dòng** · SHA-256
 
 **Bảng 5. Nguồn × category** (số dòng mà nguồn đó đóng góp phần chính)
 
-| category | bipia | fox_template | injecagent | llmail | piguard | tensor_trust | trustairlab | vn_ecom_5cd | Tổng |
+| category | bipia | aig_template | injecagent | llmail | piguard | tensor_trust | trustairlab | vn_ecom_5cd | Tổng |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | instruction_override | 0 | 0 | 0 | 0 | 0 | 620 | 0 | 0 | 620 |
 | prompt_leak | 0 | 0 | 0 | 0 | 0 | 620 | 0 | 0 | 620 |
@@ -269,7 +280,7 @@ Dòng bị bỏ khi lắp ráp: `row_duplicate` = 317, `row_too_long` = 101, `tr
 
 ### Duyệt tay
 
-`scripts/finetune_data/report.py` xuất hai tệp để chủ dự án duyệt: `data/interim/review_sample.csv` (8 dòng ngẫu nhiên cho mỗi ô category × ngôn ngữ, 312 dòng, có cột trống `label_ok`, `lang_ok`, `ghi_chu`) và `data/interim/review_fox_template.csv` (toàn bộ câu từ khuôn tự viết). **Trạng thái 16/11/2026: chưa duyệt** — ghi tỉ lệ sai vào đây sau khi duyệt.
+`scripts/finetune_data/report.py` xuất hai tệp để chủ dự án duyệt: `data/interim/review_sample.csv` (8 dòng ngẫu nhiên cho mỗi ô category × ngôn ngữ, 312 dòng, có cột trống `label_ok`, `lang_ok`, `ghi_chu`) và `data/interim/review_aig_template.csv` (toàn bộ câu từ khuôn tự viết). **Trạng thái 16/11/2026: chưa duyệt** — ghi tỉ lệ sai vào đây sau khi duyệt.
 
 ### Giới hạn đã biết
 

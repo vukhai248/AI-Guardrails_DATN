@@ -1,0 +1,16 @@
+<section id="tomtat">
+<div class="head">
+<p class="eyebrow">Tóm tắt</p>
+<h2 class="title">Dữ liệu sạch hơn và backbone mạnh hơn<br>giảm một nửa tấn công thành công</h2>
+</div>
+<div class="cards c4">
+<div class="card"><p class="num">18.495</p><p class="lbl">câu dữ liệu hiện tại, 16 nguồn, 13 category</p></div>
+<div class="card"><p class="num">18</p><p class="lbl">checkpoint tự train hoặc lai trọng số trên cùng bộ dữ liệu, 3 backbone</p></div>
+<div class="card"><p class="num">94,4%</p><p class="lbl">JBB recall của Hb-FT (model đang dùng); PG2 fine-tune: 79,4%</p></div>
+<div class="card"><p class="num">10,3%</p><p class="lbl">tấn công thành công end-to-end; không guard: 21,6%</p></div>
+</div>
+<p class="note">Classifier đang dùng: <b>Hb-FT</b> = Horizon-base (308M) fine-tune trên bộ dữ liệu hiện tại, soup 2 seed, gộp khoảng trắng, θ_high 0,117. Một model duy nhất, không model dự phòng.</p>
+<p class="foot">Số end-to-end: CyberSecEval 301 ca, LLM Gemini 3.5 Flash-Lite</p>
+<div class="pn"></div>
+<aside>Bốn con số chính. Tấn công thành công (ASR) giảm từ 21,6% khi không có guard xuống 10,3% với cấu hình chốt; phần gián tiếp (tài liệu, review) giảm từ 49,3% xuống 10,1%.</aside>
+</section>

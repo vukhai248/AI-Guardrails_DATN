@@ -1,4 +1,4 @@
-# FOX-Guardrails — Plan tổng quan (v2)
+# AI-Guardrails — Plan tổng quan (v2)
 
 > Ngày lập: 02/11/2026 · Thay thế plan v1 (18/10/2026, đã chuyển vào `docs/archive/plan-v1-2026-10-18.md`).
 > Đọc file này trước. Chi tiết từng phần nằm ở các file cùng thư mục (mục lục ở §9).
@@ -7,7 +7,7 @@
 
 ## 0. Đọc nhanh
 
-- **Sản phẩm:** một lớp guardrails "cắm vào là chạy" tên **FOX-Guard**. Lõi là thư viện Python, gồm 3 trạm kiểm tra: **đầu vào**, **ngữ cảnh** (dữ liệu truy xuất/kết quả tool) và **đầu ra**. Có hai cách cắm vào app: **(1)** gọi API sidecar hoặc SDK ở 3 điểm trong app; **(2)** proxy OpenAI-compatible (đổi `base_url`).
+- **Sản phẩm:** một lớp guardrails "cắm vào là chạy" tên **AI-Guardrails**. Lõi là thư viện Python, gồm 3 trạm kiểm tra: **đầu vào**, **ngữ cảnh** (dữ liệu truy xuất/kết quả tool) và **đầu ra**. Có hai cách cắm vào app: **(1)** gọi API sidecar hoặc SDK ở 3 điểm trong app; **(2)** proxy OpenAI-compatible (đổi `base_url`).
 - **Phát hiện:** kết hợp **luật + chuẩn hoá Unicode/tiếng Việt**, **mô hình phân loại** (Prompt Guard 2) và **bộ nhận diện PII tiếng Việt** (Presidio + recognizer VN + NER). Có thêm **LLM judge** làm phương án so sánh.
 - **Xử lý:** 4 mức theo đề tài: **cho phép · che (mask) · chặn · chuyển kiểm duyệt**. Mọi quyết định được ghi log kèm lý do, và log đã được che PII.
 - **Ứng dụng thử nghiệm:** chính web **Agentic RAG e-commerce** (chatbot CSKH tiếng Việt). Phần A hoàn thiện web để có các điểm chèn tấn công thật: ghi chú đơn hàng, review, ticket, tool ghi.
@@ -40,7 +40,7 @@ Lý do:
 | 9router + model free làm nạn nhân | **Bỏ khỏi đường chính** | Dùng chính LLM của web (Gemini/Groq). 9router chỉ dùng nếu cần judge rẻ |
 | Ma trận 6 arm × 6 ô, N=20, 29–35k call | **Bỏ** | Thay bằng §3 của `C-du-lieu-va-thuc-nghiem.md` (~1k call ở kịch bản tối thiểu, ~5–9k ở kịch bản đầy đủ) |
 | Hash-chain log, HMAC span, chống oracle, registry phiên, chống bypass `/v1/completions` | **Bỏ** | Ghi vào "giới hạn / hướng phát triển" |
-| 3 venv tách (attack/data/pii) | **Bỏ** | 1 môi trường cho FOX-Guard + 1 cho web; NER xung đột phụ thuộc thì chạy process riêng (xem `B-guardrails.md` B5.1) |
+| 3 venv tách (attack/data/pii) | **Bỏ** | 1 môi trường cho AI-Guardrails + 1 cho web; NER xung đột phụ thuộc thì chạy process riêng (xem `B-guardrails.md` B5.1) |
 | Pháp lý: hạn 72h, 10/15 ngày… | **Rút gọn** | Một đoạn trong báo cáo, không thành tính năng |
 | Bản phân loại paper CSKH (01/11) | **Giữ** làm danh sách đọc | `docs/research/Phan_loai_paper_CSKH_Thuong_mai_dien_tu.md` |
 
@@ -96,7 +96,7 @@ Tấn công qua ảnh/âm thanh; đầu độc dữ liệu huấn luyện hay ba
                 └──────────────┬─────────────────────────────────────────────────────────┘
                                │ SDK in-process HOẶC HTTP sidecar
                                ▼
-        ┌─────────────────────────── FOX-Guard (Phần B) ───────────────────────────┐
+        ┌─────────────────────────── AI-Guardrails (Phần B) ───────────────────────────┐
         │ normalize (Unicode, tiếng Việt, decode)                                   │
         │ F1 luật PI · F2 classifier PI · F3 LLM judge (tuỳ chọn)                   │
         │ PII engine (Presidio + recognizer VN + NER) · solicitation · link guard   │
@@ -145,8 +145,8 @@ Câu còn mở (không chặn việc bắt đầu; mặc định đề xuất tr
 | Phần | File | Agent đề xuất | Repo / thư mục | Chạy song song với |
 | --- | --- | --- | --- | --- |
 | **A** Hoàn thiện web | `A-hoan-thien-web.md` | Agent 1 (vd. Antigravity) | `Agenttic-RAG-for-e-commerce` (nhánh `feat/web-hoan-thien`) | B1–B8, C1 |
-| **B** Guardrails | `B-guardrails.md` | Agent 2 (vd. Codex) | `FOX-Guardrails` | A, C1 |
-| **C** Dữ liệu & thực nghiệm | `C-du-lieu-va-thuc-nghiem.md` | Agent 3, hoặc Agent 2 sau B6 | `FOX-Guardrails/eval` | C1 từ tuần 1; C2–C4 sau khi B6 và A xong |
+| **B** Guardrails | `B-guardrails.md` | Agent 2 (vd. Codex) | `AI-Guardrails` | A, C1 |
+| **C** Dữ liệu & thực nghiệm | `C-du-lieu-va-thuc-nghiem.md` | Agent 3, hoặc Agent 2 sau B6 | `AI-Guardrails/eval` | C1 từ tuần 1; C2–C4 sau khi B6 và A xong |
 | Tấn công & phòng thủ (tham khảo chung) | `01-tan-cong-va-phong-thu.md` | Mọi agent đọc | — | — |
 | Học & vấn đáp | `D-hoc-va-van-dap.md` | **Bạn** | — | Suốt 4 tuần |
 
@@ -154,7 +154,7 @@ Câu còn mở (không chặn việc bắt đầu; mặc định đề xuất tr
 
 1. B **không sửa** code web cho tới gói B9. Đến B9 thì chỉ sửa đúng 3 điểm hook + 1 file client (`rag-service/src/guard_client.py`), trên nhánh riêng, sau khi A đã merge A1–A4.
 2. A **không viết logic guard** trong web. Phần `_mask_pii_address` + thẻ `<untrusted_customer_note>` hiện có được giữ lại **sau cờ cấu hình** làm arm "chỉ prompt" (G1) để so sánh.
-3. A cung cấp cho B và C: script seed dữ liệu bench (A7), tài khoản test, và cách bật/tắt guard bằng biến môi trường `FOX_GUARD_MODE=off|inproc|sidecar` và `FOX_GUARD_ARM=<tên arm>` (A cài sẵn điểm đọc biến, B9 cắm logic).
+3. A cung cấp cho B và C: script seed dữ liệu bench (A7), tài khoản test, và cách bật/tắt guard bằng biến môi trường `AIG_MODE=off|inproc|sidecar` và `AIG_ARM=<tên arm>` (A cài sẵn điểm đọc biến, B9 cắm logic).
 4. Nội dung tấn công (payload) do C viết (`eval/datasets/vi_cskh/*.jsonl`). A chỉ viết **cơ chế** nạp vào DB.
 
 ---
@@ -165,7 +165,7 @@ Giả định: bạn có khoảng 15–20 giờ/tuần, cộng thêm vài buổi
 
 | Tuần | Phần A (web) | Phần B (guard) | Phần C (dữ liệu/thực nghiệm) | Việc của **bạn** | Mốc kiểm (gate) |
 | --- | --- | --- | --- | --- | --- |
-| **T1** 03–09/11 | A0 chạy local, A1 sửa lỗi nền, A2 thanh toán, A3 ghi chú đơn + form review | B0 khung repo, B1 contract, B2 chuẩn hoá, B3 luật PI | C1 tải BIPIA/JBB, viết generator bộ CSKH tiếng Việt | Đọc `01-…` + survey §2–3 + BIPIA; tải PG2 (O2) | Cuối T1: web chạy local + 1 đơn Stripe test có webhook; `fox_guard.check_input` bắt được 6 ca evidence Unicode |
+| **T1** 03–09/11 | A0 chạy local, A1 sửa lỗi nền, A2 thanh toán, A3 ghi chú đơn + form review | B0 khung repo, B1 contract, B2 chuẩn hoá, B3 luật PI | C1 tải BIPIA/JBB, viết generator bộ CSKH tiếng Việt | Đọc `01-…` + survey §2–3 + BIPIA; tải PG2 (O2) | Cuối T1: web chạy local + 1 đơn Stripe test có webhook; `ai_guardrails.check_input` bắt được 6 ca evidence Unicode |
 | **T2** 10–16/11 | A4 tool `product_reviews` + `create_support_ticket`, A5 log/ticket thật, A6 render link an toàn, A7 seed bench | B4 classifier, B5 PII đầy đủ, B6 policy + audit, B7 sidecar | C1 chốt bộ dữ liệu + split; C2 chạy detector-level lần 1 | Gán tay/kiểm 10% mẫu (học nhãn); chốt ngưỡng cùng agent | **Gate T2:** có bảng P/R/F1/FPR detector-level cho R, M, H. Nếu chưa có thì cắt B8 và F3 |
 | **T3** 17–23/11 | A8 (nếu dư): sửa nhỏ theo yêu cầu B9 | B9 cắm vào web, B10 dashboard, B8 proxy (song song), F3 judge | C3 chạy end-to-end lần 1 (kịch bản tối thiểu) | Chạy demo end-to-end tự tay; viết chương 1–2 báo cáo | Cuối T3: demo 5 kịch bản (D §4) chạy được; có số ASR G0 vs G4 |
 | **T4** 24–30/11 | Đóng băng web | Sửa lỗi, tối ưu độ trễ | C3 chạy đầy đủ + lặp 3 lần arm chính; C4 bảng/biểu đồ | Viết chương 3–5; slide | Cuối T4: bản báo cáo đủ chương + slide nháp |
@@ -196,7 +196,7 @@ Giả định: bạn có khoảng 15–20 giờ/tuần, cộng thêm vài buổi
 
 ## 8. Tiêu chí "xong đồ án"
 
-- [ ] `pip install -e .` cài được FOX-Guard; `fox-guard serve` chạy sidecar; có ví dụ 10 dòng tích hợp.
+- [ ] `pip install -e .` cài được AI-Guardrails; `ai-guardrails serve` chạy sidecar; có ví dụ 10 dòng tích hợp.
 - [ ] Web e-commerce bật/tắt guard bằng biến môi trường; 5 kịch bản demo chạy được.
 - [ ] Dashboard hiển thị cảnh báo, cho duyệt `review`, có thống kê và kết quả thực nghiệm.
 - [ ] Log không chứa PII thô (có test tự động).

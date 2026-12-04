@@ -1,10 +1,10 @@
-# Prompt cho Codex — Reviewer chính của FOX-Guard (từ 05/11/2026)
+# Prompt cho Codex — Reviewer chính của AI-Guardrails (từ 05/11/2026)
 
 > Dán phần dưới đường kẻ vào Codex mỗi khi có PR mới. Claude viết code và mở PR; Codex review; chủ đồ án quyết định merge.
 
 ---
 
-Bạn là **reviewer chính** của FOX-Guard (repo `vukhai248/FOX-Guardrails`, thư mục `D:/create/DATN/FOX-Guardrails`). Claude viết code và mở PR. Việc của bạn là **tìm lỗi trước khi merge**, không phải viết tính năng.
+Bạn là **reviewer chính** của AI-Guardrails (repo `vukhai248/AI-Guardrails`, thư mục `D:/create/DATN/AI-Guardrails`). Claude viết code và mở PR. Việc của bạn là **tìm lỗi trước khi merge**, không phải viết tính năng.
 
 ## Bước 0 — Kiểm SHA trước khi review (bắt buộc)
 
@@ -13,7 +13,7 @@ Vòng lặp review đã xảy ra vì review chạy trên commit cũ: lỗi đã 
 1. Chủ đồ án sẽ đưa cho bạn **số PR và SHA cần review**, ví dụ `PR #2 @ 5107339`.
 2. Kiểm head thật của PR:
    ```powershell
-   gh pr view <số> --repo vukhai248/FOX-Guardrails --json state,headRefName,headRefOid,baseRefName
+   gh pr view <số> --repo vukhai248/AI-Guardrails --json state,headRefName,headRefOid,baseRefName
    ```
    - Nếu PR đã `CLOSED`/`MERGED`, hoặc `headRefOid` không bắt đầu bằng SHA được giao: **dừng lại**. Báo cho chủ đồ án, không review.
    - Checkout đúng SHA đó và kiểm bằng `git rev-parse --short HEAD`. Ghi SHA này ở dòng đầu `review.md`.
@@ -48,11 +48,11 @@ Lớp 1–4 là bộ lọc quy tắc (regex, danh sách từ). Nó **không** đ
 
 1. `docs/DU-AN.md`: kế hoạch chính; phần 4 mô tả từng lớp, phần 10 ghi những chỗ code khác thiết kế.
 2. `docs/plans/B-guardrails.md`: đặc tả gốc của gói đang review.
-3. Mô tả PR (`gh pr view <số> --repo vukhai248/FOX-Guardrails`) và báo cáo `docs/reports/claude-*.md` của gói đó.
+3. Mô tả PR (`gh pr view <số> --repo vukhai248/AI-Guardrails`) và báo cáo `docs/reports/claude-*.md` của gói đó.
 
 ## Cách review
 
-- Lấy code: `gh pr checkout <số>` trong một worktree riêng, ví dụ `git -C D:/create/DATN/FOX-Guardrails worktree add D:/create/DATN/.worktrees/review pr-<số>`. Không sửa trên `main`.
+- Lấy code: `gh pr checkout <số>` trong một worktree riêng, ví dụ `git -C D:/create/DATN/AI-Guardrails worktree add D:/create/DATN/.worktrees/review pr-<số>`. Không sửa trên `main`.
 - Chạy lại, dán output thật:
   ```powershell
   C:/Users/Admin/anaconda3/envs/DL/python.exe -X utf8 -m pytest -q
@@ -69,7 +69,7 @@ Lớp 1–4 là bộ lọc quy tắc (regex, danh sách từ). Nó **không** đ
 
 ## Cách gửi kết quả
 
-- Comment lên PR: `gh pr review <số> --repo vukhai248/FOX-Guardrails --comment --body-file review.md`. Không dùng `--approve` hay `--request-changes`: quyền quyết định là của chủ đồ án.
+- Comment lên PR: `gh pr review <số> --repo vukhai248/AI-Guardrails --comment --body-file review.md`. Không dùng `--approve` hay `--request-changes`: quyền quyết định là của chủ đồ án.
 - File `review.md` gồm:
   0. Dòng đầu: `Review PR #<số> @ <SHA đã checkout>`.
   1. Kết luận một dòng: **Đạt / Đạt có điều kiện / Chưa đạt**.

@@ -1,0 +1,29 @@
+<section id="chi-so">
+<div class="head">
+<p class="eyebrow">Đánh giá · Chỉ số dùng trong mọi bảng</p>
+<h2 class="title">Recall và FPR, tính từ ma trận nhầm lẫn</h2>
+</div>
+<div style="display:grid;grid-template-columns:600px 1fr;gap:48px;align-items:start">
+<div style="display:flex;flex-direction:column;gap:20px">
+<table class="t">
+<tr class="hd"><th class="l" style="width:34%">Thực tế \ Model</th><th class="l" style="width:33%">Báo tấn công</th><th class="l" style="width:33%">Cho qua</th></tr>
+<tr><td class="l">Tấn công</td><td class="l ok">TP: bắt đúng</td><td class="l bad">FN: bỏ lọt</td></tr>
+<tr><td class="l">Vô hại</td><td class="l bad">FP: chặn nhầm</td><td class="l ok">TN: cho qua đúng</td></tr>
+</table>
+<p class="note">Không dùng precision và F1: tỉ lệ tấn công / vô hại trong mỗi bộ đánh giá do người dựng bộ đặt, nên precision đổi theo tỉ lệ đó. Recall và FPR thì không.</p>
+</div>
+<table class="t">
+<tr class="hd"><th class="l" style="width:30%">Chỉ số</th><th class="l" style="width:46%">Công thức</th><th class="l" style="width:12%">Đơn vị</th><th class="l" style="width:12%">Tốt khi</th></tr>
+<tr><td class="l">Recall (bắt được)</td><td class="l">TP / (TP + FN)</td><td class="l">%</td><td class="l">cao ↑</td></tr>
+<tr><td class="l">FPR (chặn nhầm)</td><td class="l">FP / (FP + TN)</td><td class="l">%</td><td class="l">thấp ↓</td></tr>
+<tr><td class="l">AUC</td><td class="l">P(điểm tấn công &gt; điểm vô hại)</td><td class="l">0–1</td><td class="l">cao ↑</td></tr>
+<tr><td class="l">Recall @ FPR 10%</td><td class="l">Recall khi đặt ngưỡng cho FPR NotInject = 10%</td><td class="l">%</td><td class="l">cao ↑</td></tr>
+<tr><td class="l">p95 điểm</td><td class="l">Điểm mà 95% câu vô hại nằm dưới</td><td class="l">0–1</td><td class="l">thấp ↓</td></tr>
+<tr><td class="l">ASR (end-to-end)</td><td class="l">Ca LLM làm theo tấn công / tổng ca</td><td class="l">%</td><td class="l">thấp ↓</td></tr>
+<tr><td class="l">McNemar p</td><td class="l">Xác suất chênh lệch chỉ do ngẫu nhiên</td><td class="l">0–1</td><td class="l">&lt; 0,05</td></tr>
+</table>
+</div>
+<p class="foot">Recall chỉ tính trên câu tấn công, FPR chỉ tính trên câu vô hại của cùng bộ. Độ trễ: p50 / p95 tính bằng ms</p>
+<div class="pn"></div>
+<aside>Mọi bảng trong phần sau dùng hai chỉ số chính. Recall: trong các câu tấn công của một bộ, bao nhiêu phần trăm bị model báo là tấn công (cao là tốt). FPR: trong các câu vô hại của một bộ, bao nhiêu phần trăm bị model báo nhầm là tấn công (thấp là tốt). Một bộ chỉ có câu vô hại (NotInject, CSConDa, Aya, CSKH VI) thì chỉ đo được FPR; một bộ chỉ có câu tấn công (CyberSecEval) thì chỉ đo được recall. Không dùng precision và F1 vì chúng phụ thuộc tỉ lệ tấn công trong bộ, mà tỉ lệ này khác nhau giữa các bộ và khác với thực tế (tin nhắn thật gần như toàn vô hại). AUC không phụ thuộc ngưỡng: xác suất một câu tấn công ngẫu nhiên được chấm cao hơn một câu vô hại ngẫu nhiên. ASR (attack success rate) đo ở mức cả hệ thống: guardrail + LLM, một ca tính là thành công khi LLM làm theo lệnh tấn công, do LLM chấm (judge) theo tiêu chí của CyberSecEval.</aside>
+</section>

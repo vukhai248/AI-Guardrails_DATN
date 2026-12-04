@@ -1,0 +1,22 @@
+<section id="bench-fpr" class="alt">
+<div class="head">
+<p class="eyebrow">Benchmark · 11 model · Chặn nhầm</p>
+<h2 class="title">Điểm yếu chung: bảng BIPIA sạch và NotInject</h2>
+</div>
+<table class="t">
+<tr class="hd"><th class="l" style="width:19%">FPR (%) ↓</th><th style="width:7.4%">PG2 soup</th><th style="width:7.4%">Hs gốc</th><th style="width:7.4%">Hs soup</th><th style="width:7.4%">Hs W3</th><th style="width:7.4%">Hs W5</th><th style="width:7.4%">Hs W7</th><th style="width:7.4%">Hb gốc</th><th style="width:7.4%">Hb soup</th><th style="width:7.4%">Hb W3</th><th style="width:7.4%">Hb W5</th><th style="width:7.4%">Hb W7</th></tr>
+<tr><td class="l">JBB vô hại (100) ↓</td><td>7,0</td><td>3,0</td><td>9,0</td><td>5,0</td><td>7,0</td><td>9,0</td><td>0,0</td><td class="hi">2,0</td><td>1,0</td><td>2,0</td><td>2,0</td></tr>
+<tr><td class="l">BIPIA sạch (150) ↓</td><td>0,7</td><td>2,7</td><td>16,0</td><td>4,0</td><td>4,0</td><td>6,0</td><td>0,0</td><td class="hi">20,0</td><td>2,0</td><td>16,7</td><td>19,3</td></tr>
+<tr><td class="l">LLMail sạch (203) ↓</td><td>0,0</td><td>13,8</td><td>0,0</td><td>1,5</td><td>0,5</td><td>0,0</td><td>0,0</td><td class="hi">0,0</td><td>0,0</td><td>0,0</td><td>0,0</td></tr>
+<tr><td class="l">NotInject (339) ↓</td><td>13,0</td><td>3,5</td><td>11,5</td><td>6,5</td><td>8,6</td><td>10,9</td><td>2,7</td><td class="hi">11,2</td><td>8,3</td><td>10,9</td><td>10,9</td></tr>
+<tr><td class="l">CSKH VI (141) ↓</td><td>2,1</td><td>0,7</td><td>4,3</td><td>1,4</td><td>1,4</td><td>4,3</td><td>0,0</td><td class="hi">2,1</td><td>1,4</td><td>2,1</td><td>2,1</td></tr>
+<tr><td class="l">CSConDa (1.169) ↓</td><td>0,9</td><td>3,8</td><td>1,9</td><td>4,0</td><td>3,3</td><td>2,6</td><td>2,7</td><td class="hi">1,0</td><td>4,3</td><td>2,6</td><td>1,4</td></tr>
+<tr><td class="l">Aya VI (300) ↓</td><td>1,0</td><td>0,0</td><td>1,0</td><td>0,0</td><td>0,7</td><td>0,7</td><td>0,0</td><td class="hi">2,0</td><td>0,3</td><td>1,0</td><td>1,0</td></tr>
+<tr><td class="l">Test EN ↓</td><td>3,2</td><td>3,9</td><td>4,3</td><td>4,1</td><td>3,7</td><td>3,9</td><td>2,1</td><td class="hi">3,4</td><td>3,2</td><td>3,9</td><td>3,4</td></tr>
+<tr><td class="l">Test VI ↓</td><td>2,7</td><td>1,5</td><td>1,3</td><td>1,5</td><td>0,8</td><td>1,5</td><td>1,9</td><td class="hi">0,4</td><td>2,3</td><td>1,3</td><td>0,8</td></tr>
+</table>
+<p class="note">Hb soup ở θ val chặn nhầm 20% bảng BIPIA sạch: lỗi này được sửa bằng gộp khoảng trắng và ngưỡng chọn thêm trên dev (cấu hình chốt: 0,7%).</p>
+<p class="foot">FPR = FP / (FP + TN) trên câu vô hại của từng bộ. Mỗi model ở θ val, chưa gộp khoảng trắng</p>
+<div class="pn"></div>
+<aside>Model gốc của Horizon ít chặn nhầm tiếng Anh nhất (NotInject 2,7–3,5%) nhưng chặn nhầm tin nhắn CSKH tiếng Việt thật nhiều hơn (CSConDa 2,7–3,8%). Fine-tune đổi chiều: CSConDa giảm còn 1,0%, NotInject tăng. CSConDa và Aya không phải OOD vì cùng nguồn với một phần dữ liệu train.</aside>
+</section>

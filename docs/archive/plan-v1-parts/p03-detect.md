@@ -110,6 +110,6 @@ log      ⟸  còn lại
 
 Mỗi quyết định = 1 record JSONL (schema đầy đủ ở **10.3**) với các nhóm: định danh (`record_id`, `ts_utc`, `session_id`, `subject_key`, `station`, `direction`, `model`) · đầu vào (`raw_sha256`, `raw_len`, `views_used[]`, `decoded_layers`) · **biến đổi đã áp** (`transforms[]` theo thứ tự: `{step:"B3", removed:3, cps:[...]}`, `{step:"B10", kind:"base64", bytes:64, preview_sha256}`) · phát hiện (`findings[]` với `span` quy về raw + `score` + `severity` + `evidence`) · quyết định (`action`, `rule_id`, `quorum[]`, `thresholds_version`, `config_hash`) · vận hành (`fail_mode_used`, `latency_total_ms`, `breaker_state`, `escalation_queue_id`, `retry_count`, `http_status`).
 
-**Tiêu chí nghiệm thu (test được, vào CI):** `fox logs why --record <id>` in ra lý do chặn **chỉ từ record** (không cần text gốc). Không đạt → coi như chưa có audit trail.
+**Tiêu chí nghiệm thu (test được, vào CI):** `aig logs why --record <id>` in ra lý do chặn **chỉ từ record** (không cần text gốc). Không đạt → coi như chưa có audit trail.
 
 **Bảo vệ log (vá #5)** — chi tiết ở §4.5: hash-chain toàn vẹn · test "raw không rò ngoài store" · viewer escape/CSP · **`span_hash` = HMAC + salt per-deployment** (không hash trần — SĐT sau khi biết đầu số còn ~10⁷; CCCD biết tỉnh+năm sinh còn vài nghìn ⇒ hash trần là oracle từ điển).

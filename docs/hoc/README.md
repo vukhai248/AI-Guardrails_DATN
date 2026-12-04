@@ -1,4 +1,4 @@
-# Tài liệu học — từng lớp bảo mật của FOX-Guard
+# Tài liệu học — từng lớp bảo mật của AI-Guardrails
 
 Mỗi lớp làm xong có một file ở đây. Đọc theo thứ tự. Mẫu nội dung: `docs/plans/F-phan-cong-phan-B.md` §5.
 

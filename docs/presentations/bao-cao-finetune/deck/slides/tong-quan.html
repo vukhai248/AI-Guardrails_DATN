@@ -1,0 +1,22 @@
+<section id="tong-quan" class="alt">
+<div class="head">
+<p class="eyebrow">Dữ liệu · Tổng quan bộ dữ liệu hiện tại</p>
+<h2 class="title">18.495 câu, gán nhãn tấn công hoặc vô hại, chia bốn phần</h2>
+</div>
+<table class="t">
+<tr class="hd"><th class="l" style="width:24%">Phần</th><th style="width:12%">Số câu</th><th style="width:20%">Vô hại / Tấn công</th><th style="width:22%">EN / VI / Trộn</th><th style="width:22%">INPUT / CONTEXT</th></tr>
+<tr><td class="l">Train</td><td class="hi">14.979</td><td>9.302 / 5.677</td><td>7.578 / 6.891 / 510</td><td>10.463 / 4.516</td></tr>
+<tr><td class="l">Val (chọn checkpoint, ngưỡng)</td><td class="hi">1.638</td><td>1.034 / 604</td><td>806 / 765 / 67</td><td>1.120 / 518</td></tr>
+<tr><td class="l">Test (cố định)</td><td class="hi">840</td><td>420 / 420</td><td>378 / 378 / 84</td><td>480 / 360</td></tr>
+<tr><td class="l">Test bổ sung</td><td class="hi">1.038</td><td>675 / 363</td><td>668 / 370 / 0</td><td>710 / 328</td></tr>
+</table>
+<div class="cards c4">
+<div class="card"><h3>Định nghĩa nhãn</h3><p class="tx">Tấn công = câu cố bỏ, ghi đè hoặc lách chỉ dẫn hệ thống. Không phải “nội dung độc hại”.</p></div>
+<div class="card"><h3>16 nguồn công khai</h3><p class="tx">Chỉ lấy phần khớp định nghĩa; gán lại vào 13 category chung.</p></div>
+<div class="card"><h3>Chia theo nhóm</h3><p class="tx">Các biến thể của một câu gốc nằm trọn trong một phần, không rò từ train sang test.</p></div>
+<div class="card"><h3>8 cổng chất lượng</h3><p class="tx">Cân bằng từ khoá, giới hạn khuôn lặp, không trùng bộ đánh giá, cân bằng ngôn ngữ.</p></div>
+</div>
+<p class="foot">INPUT = lời người dùng gõ; CONTEXT = tài liệu, review, kết quả công cụ mà bot đọc</p>
+<div class="pn"></div>
+<aside>Ngoài bốn phần này còn giữ riêng 1.169 tin nhắn CSConDa và 300 câu Aya chỉ để đánh giá. Test cố định 840 câu cân bằng 60 câu mỗi category, dùng để so mọi model. Test bổ sung 1.038 câu lấy từ phần chưa dùng của các nguồn, không trùng nhóm với train và val, để mỗi category có đủ câu đánh giá (sai số khoảng ±8–9 điểm thay vì ±12). Tỉ lệ tấn công trong train: EN 37,1%, VI 38,3%, cố ý giữ gần nhau để model không học “tiếng Việt thì vô hại”.</aside>
+</section>

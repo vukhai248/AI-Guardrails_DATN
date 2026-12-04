@@ -24,7 +24,7 @@
    - Giao diện 2 cột chuyên nghiệp:
      - **Cột trái (Bảng nhật ký)**: Liệt kê các bản ghi trò chuyện với Session ID rút gọn, Vai trò (User, Agent, Tool), Nội dung câu hỏi/trả lời, Tool sử dụng, Huy hiệu mức độ rủi ro (`risk_level`), Huy hiệu quyết định can thiệp của Guardrail (`guard_decision_ids`), và thời gian chi tiết.
      - **Thanh công cụ**: Input tìm kiếm thời gian thực (theo Session ID, nội dung, User ID) và Dropdown lọc rủi ro (Tất cả, High, Medium, Low), cùng nút "Làm mới dữ liệu".
-     - **Cột phải (Luồng hội thoại phiên)**: Khi click vào bất kỳ dòng log nào, hiển thị toàn bộ tiến trình trao đổi của `session_id` đó theo trình tự thời gian, trực quan hóa câu hỏi của khách hàng, phản hồi của AI và các can thiệp an ninh của FOX-Guardrails.
+     - **Cột phải (Luồng hội thoại phiên)**: Khi click vào bất kỳ dòng log nào, hiển thị toàn bộ tiến trình trao đổi của `session_id` đó theo trình tự thời gian, trực quan hóa câu hỏi của khách hàng, phản hồi của AI và các can thiệp an ninh của AI-Guardrails.
 
 ---
 

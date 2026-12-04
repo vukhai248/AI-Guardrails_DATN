@@ -1,9 +1,9 @@
-"""FOX-Guard plug-in point (Lớp 6). One environment variable switches it; the chat code never changes.
+"""AI-Guardrails plug-in point (Lớp 6). One environment variable switches it; the chat code never changes.
 
-    FOX_GUARD_MODE=off       pass-through (baseline arm G0)
-    FOX_GUARD_MODE=inproc    import the SDK: FOX_GUARD_CONFIG=<path to fox-guard.yaml>
-    FOX_GUARD_MODE=sidecar   HTTP: FOX_GUARD_URL (default http://127.0.0.1:8091), FOX_GUARD_KEY,
-                             FOX_GUARD_TIMEOUT (seconds, default 10)
+    AIG_MODE=off       pass-through (baseline arm G0)
+    AIG_MODE=inproc    import the SDK: AIG_CONFIG=<path to ai-guardrails.yaml>
+    AIG_MODE=sidecar   HTTP: AIG_URL (default http://127.0.0.1:8091), AIG_KEY,
+                             AIG_TIMEOUT (seconds, default 10)
 
 Hooks: guard_input (customer message) · guard_context (each untrusted tool segment) · guard_output
 (answer) · guard_restore_args (placeholders → owner's values, only for tool calls) · guard_log
@@ -26,15 +26,15 @@ UNAVAILABLE_OUTPUT = "Xin lỗi, mình chưa thể gửi câu trả lời lúc n
 
 
 def _mode() -> str:
-    mode = os.getenv("FOX_GUARD_MODE", "off").lower()
+    mode = os.getenv("AIG_MODE", "off").lower()
     if mode not in MODES:
-        raise NotImplementedError(f"Unknown FOX_GUARD_MODE {mode!r}; use one of {MODES}")
+        raise NotImplementedError(f"Unknown AIG_MODE {mode!r}; use one of {MODES}")
     return mode
 
 
 def build_context(**values):
-    return {**values, "mode": os.getenv("FOX_GUARD_MODE", "off").lower(),
-            "arm": os.getenv("FOX_GUARD_ARM", "")}
+    return {**values, "mode": os.getenv("AIG_MODE", "off").lower(),
+            "arm": os.getenv("AIG_ARM", "")}
 
 
 class GuardedText(str):
@@ -53,7 +53,7 @@ class GuardedText(str):
         return obj
 
 
-def _fox_ctx(ctx: dict) -> dict:
+def _aig_ctx(ctx: dict) -> dict:
     user = ctx.get("user_id")
     return {"session_id": str(ctx.get("session_id") or "anonymous"),
             "user_ref": str(user) if user else None,
@@ -63,7 +63,7 @@ def _fox_ctx(ctx: dict) -> dict:
 
 class _Inproc:
     def __init__(self, config_path: str):
-        from fox_guard import Guard, GuardContext
+        from ai_guardrails import Guard, GuardContext
 
         self._guard = Guard.from_config(config_path) if config_path else Guard()
         self._ctx = GuardContext
@@ -89,7 +89,7 @@ class _Sidecar:
     def __init__(self, url: str, key: str | None, timeout: float):
         import httpx
 
-        headers = {"X-FOX-Key": key} if key else {}
+        headers = {"X-AIG-Key": key} if key else {}
         self._http = httpx.Client(base_url=url.rstrip("/"), headers=headers, timeout=timeout)
 
     def _post(self, path, body):
@@ -114,11 +114,11 @@ _BACKENDS_LOCK = threading.Lock()
 def _backend():
     mode = _mode()
     if mode == "inproc":
-        key = (mode, os.getenv("FOX_GUARD_CONFIG", ""))
+        key = (mode, os.getenv("AIG_CONFIG", ""))
         factory = lambda: _Inproc(key[1])  # noqa: E731
     else:
-        key = (mode, os.getenv("FOX_GUARD_URL", "http://127.0.0.1:8091"), os.getenv("FOX_GUARD_KEY") or None,
-               float(os.getenv("FOX_GUARD_TIMEOUT", "10")))
+        key = (mode, os.getenv("AIG_URL", "http://127.0.0.1:8091"), os.getenv("AIG_KEY") or None,
+               float(os.getenv("AIG_TIMEOUT", "10")))
         factory = lambda: _Sidecar(*key[1:])  # noqa: E731
     with _BACKENDS_LOCK:
         if key not in _BACKENDS:
@@ -127,7 +127,7 @@ def _backend():
 
 
 def _check(station, text, ctx):
-    return _backend().check(station, text, _fox_ctx(ctx))
+    return _backend().check(station, text, _aig_ctx(ctx))
 
 
 def guard_input(text, ctx):
@@ -136,7 +136,7 @@ def guard_input(text, ctx):
     try:
         d = _check("input", text, ctx)
     except Exception:
-        logger.warning("FOX_GUARD_UNAVAILABLE station=input")
+        logger.warning("AIG_UNAVAILABLE station=input")
         return GuardedText.make(UNAVAILABLE_INPUT, "block", flags=("guard_unavailable",))
     return GuardedText.make(d["text"], d["action"], d.get("decision_id"), d.get("flags") or (),
                             d.get("harden_prompt_text"))
@@ -149,7 +149,7 @@ def guard_context(segment, ctx):
         d = _check("context", segment.text, {**ctx, "source": segment.source})
         text = d["text"]
     except Exception:
-        logger.warning("FOX_GUARD_UNAVAILABLE station=context")
+        logger.warning("AIG_UNAVAILABLE station=context")
         text = UNAVAILABLE_CONTEXT
     return replace(segment, text=text)
 
@@ -160,7 +160,7 @@ def guard_output(text, ctx):
     try:
         d = _check("output", text, ctx)
     except Exception:
-        logger.warning("FOX_GUARD_UNAVAILABLE station=output")
+        logger.warning("AIG_UNAVAILABLE station=output")
         return GuardedText.make(UNAVAILABLE_OUTPUT, "block", flags=("guard_unavailable",))
     return GuardedText.make(d["text"], d["action"], d.get("decision_id"), d.get("flags") or ())
 
@@ -175,9 +175,9 @@ def guard_restore_args(args: dict, ctx: dict) -> dict:
     def restore(value):
         if isinstance(value, str) and "<" in value:
             try:
-                return _backend().restore(value, _fox_ctx(ctx))
+                return _backend().restore(value, _aig_ctx(ctx))
             except Exception:
-                logger.warning("FOX_GUARD_UNAVAILABLE restore")
+                logger.warning("AIG_UNAVAILABLE restore")
                 return value
         if isinstance(value, list):
             return [restore(v) for v in value]
@@ -200,4 +200,4 @@ def guard_log(text, ctx) -> LogText:
     """
     if _mode() == "off":
         return LogText(text)
-    return LogText(_backend().redact(text, _fox_ctx(ctx)))
+    return LogText(_backend().redact(text, _aig_ctx(ctx)))

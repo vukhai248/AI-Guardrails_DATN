@@ -1,4 +1,4 @@
-# Phụ thuộc Python của FOX-Guard. Nguồn chuẩn là pyproject.toml (các nhóm core/ml/pii/dash/dev);
+# Phụ thuộc Python của AI-Guardrails. Nguồn chuẩn là pyproject.toml (các nhóm core/ml/pii/dash/dev);
 # file này liệt kê lại để cài nhanh và ghi phiên bản đã kiểm trên env conda `DL` (Python 3.13, 03/11/2026).
 #
 # Cài (env DL đã có sẵn tất cả, chỉ cần gắn package ở chế độ editable):
@@ -7,7 +7,7 @@
 #   pip install -r requirements.txt
 #
 # Ổ C: gần đầy. Trước khi cài/tải model đặt:
-#   PIP_CACHE_DIR=D:/create/DATN/.cache/pip   HF_HOME=D:/create/DATN/FOX-Guardrails/.cache/hf
+#   PIP_CACHE_DIR=D:/create/DATN/.cache/pip   HF_HOME=D:/create/DATN/AI-Guardrails/.cache/hf
 # Lưu ý: env DL dùng chung với rag-service của web. Cài thêm gì phải chạy lại pytest của rag-service.
 
 # --- base ---

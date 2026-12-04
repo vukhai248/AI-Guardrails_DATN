@@ -3,9 +3,9 @@ requires = ["setuptools>=69", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "fox-guard"
+name = "ai-guardrails"
 version = "0.1.0"
-description = "FOX-Guard: guardrails 3 trạm (input/context/output) phát hiện prompt injection và che PII cho ứng dụng LLM"
+description = "AI-Guardrails: guardrails 3 trạm (input/context/output) phát hiện prompt injection và che PII cho ứng dụng LLM"
 readme = "README.md"
 requires-python = ">=3.11"
 # Phụ thuộc chung tối thiểu để import được package và chạy CLI.
@@ -52,13 +52,13 @@ dev = [
 ]
 
 [project.scripts]
-fox-guard = "fox_guard.cli:app"
+ai-guardrails = "ai_guardrails.cli:app"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-fox_guard = ["data/*", "detectors/rules/packs/*.yaml", "policy/*.yaml"]
+ai_guardrails = ["data/*", "detectors/rules/packs/*.yaml", "policy/*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

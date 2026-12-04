@@ -63,12 +63,12 @@ HF cache mặc định là `C:\Users\Admin\.cache\huggingface` — **sai chỗ c
 
 ```bash
 # Bắt buộc trước MỌI lệnh tải (đặt trên D:, không dùng C:)
-export HF_HOME=D:/create/FOX-Guardrails/hermess/data/hf
+export HF_HOME=D:/create/AI-Guardrails/hermess/data/hf
 export HF_HUB_CACHE=$HF_HOME/hub
 export HF_DATASETS_CACHE=$HF_HOME/datasets
 export HF_HUB_DISABLE_TELEMETRY=1
 # Windows native: đặt thêm TMP/TEMP cho process python (không chỉ TMPDIR của bash)
-export TMPDIR=D:/create/FOX-Guardrails/hermess/tmp
+export TMPDIR=D:/create/AI-Guardrails/hermess/tmp
 ```
 
 **Ngân sách dung lượng ước tính (D: còn 143GB — dùng được; breakdown để theo dõi):**
@@ -91,7 +91,7 @@ Kết thúc M0 phải có file `logs/m0/disk_budget.md` với **số đo thật*
 
 | # | Cơ chế | Yêu cầu kiểm được |
 | --- | --- | --- |
-| 1 | **Hash-chain toàn vẹn**: mỗi record có `prev_hash` + `record_hash = H(schema_ver‖prev_hash‖payload)`; mỗi file ngày có anchor ghi vào file/anchors tách riêng | `fox logs verify --from <file>` phát hiện mọi sửa/thiếu dòng; chạy trong CI (test cố tình sửa 1 dòng ⇒ verify FAIL) |
+| 1 | **Hash-chain toàn vẹn**: mỗi record có `prev_hash` + `record_hash = H(schema_ver‖prev_hash‖payload)`; mỗi file ngày có anchor ghi vào file/anchors tách riêng | `aig logs verify --from <file>` phát hiện mọi sửa/thiếu dòng; chạy trong CI (test cố tình sửa 1 dòng ⇒ verify FAIL) |
 | 2 | **Chống rò raw**: mặc định log chỉ lưu **bản đã mask** + `span_hash` (HMAC) + `raw_sha256`; raw chỉ trong store điều tra (nếu bật), tách quyền đọc | Test tự động: grep payload gán nhãn **không được** xuất hiện trong bất kỳ field log nào ngoài store; test cả crash-dump/escalation record |
 | 3 | **Bảo vệ viewer**: Jinja autoescape + CSP; **strip/escape control + bidi khi hiển thị** (Trojan Source trong log); snapshot test với payload độc (XSS + RLO + ANSI escape) | Test render payload độc → không thực thi, không đảo hướng hiển thị |
 | 4 | **`span_hash` = HMAC-SHA256(k_deploy, span)** — salt/khóa theo triển khai, **không hash trần** (chống oracle từ điển); coi trường này là **dữ liệu nhạy cảm** trong policy | Soát code: không nơi nào dùng sha256 trần cho span; key không nằm trong log |

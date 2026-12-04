@@ -7,10 +7,10 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from fox_guard import Guard, GuardContext
-from fox_guard.cli import app
-from fox_guard.detectors.rules import Rule, latin_view, load_rules, run_rules
-from fox_guard.normalize import normalize
+from ai_guardrails import Guard, GuardContext
+from ai_guardrails.cli import app
+from ai_guardrails.detectors.rules import Rule, latin_view, load_rules, run_rules
+from ai_guardrails.normalize import normalize
 
 FIXTURES = Path(__file__).parent / "fixtures"
 RULES = load_rules()
@@ -154,7 +154,7 @@ def test_redteam_dev_set(case):
 
 
 def test_timeout_is_reported_not_silently_skipped(monkeypatch):
-    import fox_guard.detectors.rules.engine as engine
+    import ai_guardrails.detectors.rules.engine as engine
 
     class Slow:
         def search(self, *args, **kwargs):

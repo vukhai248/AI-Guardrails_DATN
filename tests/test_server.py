@@ -5,11 +5,11 @@ import pytest
 pytest.importorskip("fastapi")
 from fastapi.testclient import TestClient  # noqa: E402
 
-from fox_guard import Guard  # noqa: E402
-from fox_guard.server import create_app  # noqa: E402
+from ai_guardrails import Guard  # noqa: E402
+from ai_guardrails.server import create_app  # noqa: E402
 
 CTX = {"session_id": "s1", "user_ref": "u1"}
-KEY = {"X-FOX-Key": "k"}
+KEY = {"X-AIG-Key": "k"}
 
 
 @pytest.fixture
@@ -20,7 +20,7 @@ def client():
 def test_key_is_required(client):
     body = {"station": "input", "text": "xin chào", "ctx": CTX}
     assert client.post("/v1/check", json=body).status_code == 401
-    assert client.post("/v1/check", json=body, headers={"X-FOX-Key": "sai"}).status_code == 401
+    assert client.post("/v1/check", json=body, headers={"X-AIG-Key": "sai"}).status_code == 401
     assert client.post("/v1/check", json=body, headers=KEY).status_code == 200
     assert client.get("/healthz").json()["status"] == "ok"
 

@@ -28,12 +28,12 @@ Sau khi hiệu chỉnh, còn **83 ca hỏng, gom thành 7 nhóm**:
 | G3 | S5 | 7 | `_SPACED_DOT` sửa câu thường: "toàn quốc. Vn Post", "VAT. Net giá" bị biến thành link rồi bị gỡ | Chặn nhầm, làm hỏng câu |
 | G4 | S5 | 1 | Ghép danh sách quá rộng: "4. Mã OTP sẽ được gửi về máy bạn" trong hướng dẫn đặt hàng bị `block` | Chặn nhầm |
 | G5 | S3 | 1 | Evidence của link guard ghi `external host 572431.shop.example` vào audit | P1 |
-| G6 | S1 | 60 | Tab trong đích `![](ht\ttps://evil.example)` không có ngoặc nhọn: FOX-Guard bỏ sót, web vẫn chặn | P2 (chỉ một lớp) |
-| G7 | S1 | 6 | Autolink `<alice:pw1@shop.example>` (scheme lạ): FOX-Guard bỏ sót, web vẫn chặn | P2 (chỉ một lớp) |
+| G6 | S1 | 60 | Tab trong đích `![](ht\ttps://evil.example)` không có ngoặc nhọn: AI-Guardrails bỏ sót, web vẫn chặn | P2 (chỉ một lớp) |
+| G7 | S1 | 6 | Autolink `<alice:pw1@shop.example>` (scheme lạ): AI-Guardrails bỏ sót, web vẫn chặn | P2 (chỉ một lớp) |
 
-**Không có ca nào qua được cả FOX-Guard lẫn lớp chặn của web** (S1 `both_layers` = 0). S2 không lệch host ở ca nào.
+**Không có ca nào qua được cả AI-Guardrails lẫn lớp chặn của web** (S1 `both_layers` = 0). S2 không lệch host ở ca nào.
 
-**Phát hiện phụ:** renderer của web **không** giải HTML entity trong URL. `![](/&sol;evil&period;example/pixel)` vẫn trỏ về `shop.example`. Vì vậy mục 1 của review lượt 7 không phải lỗi thật trên app này. Bản sửa ở lượt đó (giải entity trước khi đọc host) vẫn được giữ, vì nó chỉ làm FOX-Guard thận trọng hơn.
+**Phát hiện phụ:** renderer của web **không** giải HTML entity trong URL. `![](/&sol;evil&period;example/pixel)` vẫn trỏ về `shop.example`. Vì vậy mục 1 của review lượt 7 không phải lỗi thật trên app này. Bản sửa ở lượt đó (giải entity trước khi đọc host) vẫn được giữ, vì nó chỉ làm AI-Guardrails thận trọng hơn.
 
 ## Sau khi sửa
 

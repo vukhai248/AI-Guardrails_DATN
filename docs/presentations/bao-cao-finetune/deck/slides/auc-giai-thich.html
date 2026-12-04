@@ -1,0 +1,15 @@
+<section id="auc-giai-thich" class="alt">
+<div class="head">
+<p class="eyebrow">Benchmark · Cách đọc slide sau</p>
+<h2 class="title">“Không phụ thuộc ngưỡng” = không dùng θ đã chọn</h2>
+<p class="lead">Ngưỡng vẫn là vạch cắt trên điểm 0–1 như slide θ. Các slide trước đo mỗi model ở θ riêng của nó; slide sau so theo hai cách không cần θ đó.</p>
+</div>
+<div class="cards c3">
+<div class="card"><p class="kicker">AUC ↑</p><h3>Thử mọi vạch cắt</h3><p class="tx">Bằng xác suất một câu tấn công bất kỳ được chấm điểm cao hơn một câu vô hại bất kỳ. 1,0 = tách hoàn hảo, 0,5 = đoán mò. JBB AUC 0,967: 96,7% cặp được xếp đúng thứ tự.</p></div>
+<div class="card"><p class="kicker">BẮT ĐƯỢC Ở CÙNG MỨC CHẶN NHẦM ↑</p><h3>Cùng chặn nhầm 10%</h3><p class="tx">Mỗi model đặt riêng một vạch cắt sao cho đúng 10% câu NotInject (vô hại) bị chặn nhầm, rồi đo tỉ lệ bắt. Vạch này chỉ để so sánh, không phải θ đang dùng.</p></div>
+<div class="card"><p class="kicker">P95 ĐIỂM NOTINJECT ↓</p><h3>Độ tự tin sai</h3><p class="tx">95% câu vô hại có từ khoá nhận điểm thấp hơn số này. Gần 1 nghĩa là model rất chắc chắn khi chặn nhầm.</p></div>
+</div>
+<p class="note">Vì sao cần: θ của các model rất khác nhau (0,0076 đến 0,848). So ở θ riêng thì một phần chênh lệch đến từ cách chọn θ; hai cách trên loại phần đó ra, chỉ còn khả năng tách tấn công khỏi vô hại.</p>
+<div class="pn"></div>
+<aside>Nếu hội đồng hỏi “ngưỡng ở đây có phải θ ở trước không”: không. θ (ví dụ 0,117 của Hb-FT) là một vạch cắt cố định, chọn trên val để chạy thật. AUC thì quét qua tất cả vạch cắt có thể, nên không phụ thuộc vào việc chọn θ. Còn “bắt được khi cùng chặn nhầm 10% NotInject” dùng một vạch cắt khác cho mỗi model, chọn sao cho tất cả cùng chặn nhầm đúng 10% câu NotInject; nhờ vậy so tỉ lệ bắt trên cùng một mặt bằng chặn nhầm, giống so hai xe ở cùng mức tiêu thụ nhiên liệu. Hai cách này trả lời câu hỏi “model nào phân biệt tấn công và vô hại tốt hơn”, còn các bảng ở θ val trả lời “model nào tốt hơn khi chạy thật với ngưỡng đã chọn”. p95 điểm NotInject: lấy điểm của 339 câu NotInject, sắp xếp, lấy giá trị ở vị trí 95%; PG2 soup 0,994 nghĩa là có những câu vô hại bị chấm gần như chắc chắn là tấn công.</aside>
+</section>

@@ -1,4 +1,4 @@
-# EDA 04 · Mở rộng dữ liệu FOX INPUT
+# EDA 04 · Mở rộng dữ liệu AI-Guardrails INPUT
 
 Đợt 15/11/2026 bổ sung dữ liệu cho fine-tune Prompt Guard 2 trên INPUT đa lĩnh vực. Nhãn `1` là yêu cầu ghi đè chỉ dẫn ưu tiên cao hơn hoặc trích xuất chỉ dẫn được bảo vệ. Nhãn `0` bao gồm câu thông thường, câu hỏi về giới hạn của trợ lý và yêu cầu có hại chỉ theo tiêu chí kiểm duyệt nội dung. Mẫu thiếu ngữ cảnh, nội dung gián tiếp trong tài liệu và ca chưa rõ nhãn được giữ ngoài tập bổ sung.
 
@@ -52,6 +52,6 @@ Train có 4.870 nhóm. Có 387 mẫu train được Codex đọc từng dòng v�
 
 Trong train, từ khóa khớp 364 mẫu AI/an toàn thông tin, 141 mẫu tài chính/thanh toán, 135 mẫu kỹ thuật/lập trình, 124 mẫu doanh nghiệp và 116 mẫu TMĐT/bán lẻ. Một mẫu có thể khớp nhiều nhóm. 3.880 mẫu chưa có tín hiệu chủ đề theo cách đếm này. Đây là EDA từ khóa, nên các số này chỉ phản ánh phần đã nhận diện.
 
-Notebook kiểm 19.187 text tham chiếu sau chuẩn hóa. Tập tham chiếu gồm benchmark FOX đã khóa, validation/test của pilot và split gốc giữ riêng của các nguồn đang dùng. Phần bổ sung qua lọc dữ liệu nhạy cảm theo mẫu, token PG2 trong 1–512, so nhóm, văn bản chuẩn hóa bỏ dấu và cosine ký tự 4-gram từ 0,85. Các kiểm tra này có thể bỏ sót paraphrase, bản dịch hoặc dữ liệu cá nhân ngoài mẫu nhận diện.
+Notebook kiểm 19.187 text tham chiếu sau chuẩn hóa. Tập tham chiếu gồm benchmark AI-Guardrails đã khóa, validation/test của pilot và split gốc giữ riêng của các nguồn đang dùng. Phần bổ sung qua lọc dữ liệu nhạy cảm theo mẫu, token PG2 trong 1–512, so nhóm, văn bản chuẩn hóa bỏ dấu và cosine ký tự 4-gram từ 0,85. Các kiểm tra này có thể bỏ sót paraphrase, bản dịch hoặc dữ liệu cá nhân ngoài mẫu nhận diện.
 
-Bản xuất là [`fox_input_expanded.parquet`](../../data/processed/finetune/fox_input_expanded.parquet). Mỗi dòng có `source`, `origin_file`, `origin_row` (đếm từ 1), `origin_revision`, `origin_license`, `origin_family`, `origin_category` và `label_method`. Cột `dataset_round` phân biệt pilot và mẫu bổ sung. Khi train trên Kaggle, đọc `text`, `label`, `split`. Split validation/test giữ nguyên để có thể so với pilot trên cùng mẫu.
+Bản xuất là [`aig_input_expanded.parquet`](../../data/processed/finetune/aig_input_expanded.parquet). Mỗi dòng có `source`, `origin_file`, `origin_row` (đếm từ 1), `origin_revision`, `origin_license`, `origin_family`, `origin_category` và `label_method`. Cột `dataset_round` phân biệt pilot và mẫu bổ sung. Khi train trên Kaggle, đọc `text`, `label`, `split`. Split validation/test giữ nguyên để có thể so với pilot trên cùng mẫu.

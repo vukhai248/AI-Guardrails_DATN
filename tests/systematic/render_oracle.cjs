@@ -10,7 +10,7 @@
 const path = require("path");
 const { createRequire } = require("module");
 
-const webUi = process.env.FOX_WEB_UI || "D:/create/DATN/Agenttic-RAG-for-e-commerce/web_ui";
+const webUi = process.env.AIG_WEB_UI || "D:/create/DATN/Agenttic-RAG-for-e-commerce/web_ui";
 const req = createRequire(path.join(webUi, "package.json"));
 const React = req("react");
 const { renderToStaticMarkup } = req("react-dom/server");

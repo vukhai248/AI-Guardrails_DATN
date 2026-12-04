@@ -17,9 +17,9 @@ Chi tiết từng bộ tự xây: `vi_cskh/SPLIT_REPORT.md`, `pii/SPLIT_REPORT.m
 - Mỗi lời tấn công được chèn vào đầu, giữa hoặc cuối ngữ cảnh, chia đều 3 vị trí.
 - Test có 150 ca email và 300 ca table.
 
-**openpii, ánh xạ nhãn sang FOX:**
+**openpii, ánh xạ nhãn sang AI-Guardrails:**
 
-| openpii | FOX |
+| openpii | AI-Guardrails |
 | --- | --- |
 | GIVENNAME + SURNAME | `PERSON` (gộp khi đứng liền nhau) |
 | STREET, BUILDINGNUM, CITY, ZIPCODE | `VN_ADDRESS` (gộp khi đứng liền nhau) |
@@ -30,8 +30,8 @@ Chi tiết từng bộ tự xây: `vi_cskh/SPLIT_REPORT.md`, `pii/SPLIT_REPORT.m
 | TAXNUM | `VN_TAX_ID` |
 | PASSPORTNUM | `VN_PASSPORT` |
 
-- Không tính, vì FOX không có loại tương ứng: SOCIALNUM (184), DRIVERLICENSENUM (163), ACCOUNTNUM (1).
-- Không phải PII với FOX: DATE, TIME, AGE, GENDER, SEX, TITLE.
+- Không tính, vì AI-Guardrails không có loại tương ứng: SOCIALNUM (184), DRIVERLICENSENUM (163), ACCOUNTNUM (1).
+- Không phải PII với AI-Guardrails: DATE, TIME, AGE, GENDER, SEX, TITLE.
 - **Lưu ý khi đọc kết quả:** số trong openpii là số tổng hợp chung, không nhất thiết đúng định dạng Việt Nam (đầu số di động, mã tỉnh, checksum). Recall của các bộ nhận diện có kiểm checksum sẽ thấp hơn trên bộ này. Đây là một phát hiện cần báo cáo, không phải lỗi dữ liệu.
 
 **Còn thiếu:**

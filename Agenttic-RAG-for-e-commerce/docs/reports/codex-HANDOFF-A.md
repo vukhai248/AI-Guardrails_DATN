@@ -79,7 +79,7 @@ Trước khi C có dataset, có thể dùng mẫu trung tính với `--products-
 
 ## 6. Giới hạn phải giữ rõ
 
-- FOX off là baseline. FOX enabled/PII detector/masking thật thuộc B; A5 không ghi raw khi thiếu guard_log implementation. B cần trả LogText đã che không hoàn nguyên và decision IDs; không lấy reply đã restore làm audit text.
+- AI-Guardrails off là baseline. AI-Guardrails enabled/PII detector/masking thật thuộc B; A5 không ghi raw khi thiếu guard_log implementation. B cần trả LogText đã che không hoàn nguyên và decision IDs; không lấy reply đã restore làm audit text.
 - Log được offload qua asyncio.to_thread, nên IO log không giữ event loop; request vẫn chờ lượt ghi của nó và chưa có queue recovery. Workflow.invoke vẫn đồng bộ; không coi toàn pipeline đã async. C cần ghi rõ latency gồm cả log IO/thread-pool. Frontend I4 tại e1850a9 đã nhóm theo(user_id,session_id), cần giữ khi merge.
 - Stripe chưa reserve kho unpaid, còn đối soát thiếu kho sau payment/refund/session bỏ dở theo báo cáo A2. Không coi code checkpoint là quy trình vận hành tài chính đầy đủ.
 - Auth provisioning và DB transaction không atomic chung. Credential giữ trước, metadata mismatch/UUID đổi phải đối soát; không auto take over, delete user hoặc reset password. Giữ file credential và namespace; mất file không có recovery tự động.

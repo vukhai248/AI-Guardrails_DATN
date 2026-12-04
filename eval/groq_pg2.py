@@ -20,8 +20,8 @@ import os
 import threading
 from pathlib import Path
 
-from fox_guard.config import ClassifierConfig
-from fox_guard.detectors import classifier as clf_module
+from ai_guardrails.config import ClassifierConfig
+from ai_guardrails.detectors import classifier as clf_module
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "var" / "groq_pg2_cache.jsonl"

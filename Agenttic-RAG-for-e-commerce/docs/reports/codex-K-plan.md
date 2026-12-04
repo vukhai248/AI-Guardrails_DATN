@@ -1,6 +1,6 @@
 # K1–K4 execution ledger
 
-Spec: FOX-Guardrails/docs/plans/prompts/codex-phanA.md, Đợt1 K1–K4 (03/11/2026).
+Spec: AI-Guardrails/docs/plans/prompts/codex-phanA.md, Đợt1 K1–K4 (03/11/2026).
 Base2df89f9, feat/a-backend; isolated worktree retained. User previously authorized completing assigned work in one handoff.
 
 - [x] K1 lazy admin clients, safe missing-config response, no-env build.

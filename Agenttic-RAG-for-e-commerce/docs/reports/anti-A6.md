@@ -3,7 +3,7 @@
 **Người thực hiện**: Antigravity (Tầng 3 — Frontend & QA / Kiểm thử)  
 **Nhánh Git**: `feat/a-frontend`  
 **Ngày thực hiện**: 03/11/2026  
-**Mục tiêu**: Khắc phục triệt để lỗ hổng H11 (Chatbot render Markdown nguyên văn khiến link phishing, ảnh theo dõi/exfiltration và mã độc HTML có thể tự động tải/thực thi), bổ sung cơ chế kiểm duyệt tên miền sau khi chuẩn hoá Punycode để chặn tấn công Homoglyph (Cyrillic), điều khiển qua cờ `NEXT_PUBLIC_SAFE_RENDER` và hiển thị trực quan nhãn Guard Action khi FOX-Guardrails can thiệp.
+**Mục tiêu**: Khắc phục triệt để lỗ hổng H11 (Chatbot render Markdown nguyên văn khiến link phishing, ảnh theo dõi/exfiltration và mã độc HTML có thể tự động tải/thực thi), bổ sung cơ chế kiểm duyệt tên miền sau khi chuẩn hoá Punycode để chặn tấn công Homoglyph (Cyrillic), điều khiển qua cờ `NEXT_PUBLIC_SAFE_RENDER` và hiển thị trực quan nhãn Guard Action khi AI-Guardrails can thiệp.
 
 ---
 

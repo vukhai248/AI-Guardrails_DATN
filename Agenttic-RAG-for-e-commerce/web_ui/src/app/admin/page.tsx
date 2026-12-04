@@ -4521,7 +4521,7 @@ export default function AdminPage() {
                   </span>
                 </h1>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Giám sát các phiên trò chuyện, phát hiện rủi ro và các can thiệp an ninh của FOX-Guardrails
+                  Giám sát các phiên trò chuyện, phát hiện rủi ro và các can thiệp an ninh của AI-Guardrails
                 </p>
               </div>
 

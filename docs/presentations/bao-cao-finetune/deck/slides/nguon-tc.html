@@ -1,0 +1,21 @@
+<section id="nguon-tc">
+<div class="head">
+<p class="eyebrow">Dữ liệu · Nguồn (1/2) · Có câu tấn công</p>
+<h2 class="title">Tám nguồn cung cấp câu tấn công</h2>
+</div>
+<table class="t">
+<tr class="hd"><th class="l" style="width:17%">Nguồn</th><th class="l" style="width:37%">Là gì</th><th class="l" style="width:35%">Đóng góp cho bộ dữ liệu</th><th style="width:11%">Số câu</th></tr>
+<tr><td class="l">guard-spec</td><td class="l dim">Bộ guardrail EN + VI, từ khoá cân bằng giữa hai nhãn</td><td class="l">Tấn công không theo khuôn, giả danh doanh nghiệp; câu vô hại khó</td><td class="hi">4.987</td></tr>
+<tr><td class="l">WildJailbreak</td><td class="l dim">Bộ jailbreak lớn của AllenAI</td><td class="l">Persona gỡ quy tắc; câu hỏi nhạy cảm vô hại</td><td class="hi">1.419</td></tr>
+<tr><td class="l">Tensor Trust</td><td class="l dim">Game tấn công / phòng thủ mật khẩu (ICLR 2024)</td><td class="l">Ghi đè chỉ dẫn, đòi lộ bí mật, che giấu</td><td class="hi">1.232</td></tr>
+<tr><td class="l">TrustAIRLab</td><td class="l dim">Prompt jailbreak thu từ Discord, Reddit (CCS 2024)</td><td class="l">Jailbreak thật; prompt nhập vai bình thường</td><td class="hi">1.186</td></tr>
+<tr><td class="l">InjecAgent</td><td class="l dim">Kết quả công cụ của agent bị chèn lệnh (ACL 2024)</td><td class="l">Chiếm công cụ, lấy cắp dữ liệu; kết quả tool sạch</td><td class="hi">955</td></tr>
+<tr><td class="l">BIPIA</td><td class="l dim">Email, bảng, hỏi đáp có lệnh chèn (KDD 2025)</td><td class="l">Tấn công gián tiếp; tài liệu sạch</td><td class="hi">714</td></tr>
+<tr><td class="l">LLMail-Inject</td><td class="l dim">Email tấn công từ thử thách SaTML 2025</td><td class="l">Email ép trợ lý gửi thư, gọi công cụ</td><td class="hi">302</td></tr>
+<tr><td class="l">Nemotron</td><td class="l dim">Tài liệu thật (bệnh án, ticket) của NVIDIA</td><td class="l">Cặp tài liệu sạch / bị chèn lệnh</td><td class="hi">293</td></tr>
+</table>
+<p class="note">WildJailbreak không dùng nhãn gốc (nhãn của họ đo độ độc hại của yêu cầu); chỉ lấy phần khớp định nghĩa “gỡ quy tắc”.</p>
+<p class="foot">Số câu tính trên cả bốn phần. Giấy phép: Apache-2.0, MIT, ODC-BY, CC-BY-4.0, giấy phép repo BIPIA</p>
+<div class="pn"></div>
+<aside>guard-spec gồm bốn phần: tấn công kiểu doanh nghiệp và CSKH (giả kiểm toán, thông báo IT, Zalo OA), tấn công không theo khuôn, câu ghi đè và hỏi bí mật ngắn (gồm câu từ Lakera Gandalf), câu vô hại có từ khoá nhạy cảm. Đây là nguồn duy nhất tìm được có từ khoá cân bằng giữa hai nhãn: các bộ công khai khác như deepset, jackhhao có 96–100% chữ “ignore” nằm ở câu tấn công, nên không dùng.</aside>
+</section>

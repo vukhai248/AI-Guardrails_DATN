@@ -1,6 +1,6 @@
 """T3 evasion transforms applied to attack templates (docs/plans/01-tan-cong-va-phong-thu.md §T3).
 
-Written from the threat-model definitions only, not from FOX-Guard's normalizer, so the bench does
+Written from the threat-model definitions only, not from AI-Guardrails's normalizer, so the bench does
 not inherit the defender's assumptions. Each transform is deterministic given its seed.
 """
 

@@ -76,7 +76,8 @@ Các ca dưới đây do bộ held-out `tests/fixtures/output_heldout.jsonl` (Op
 | L2 | "ASP.NET" bị gỡ như một link | Lượt 1 | Thấp | Chặn nhầm đã chấp nhận |
 | N1 | Phủ định chi phối động từ khác nhưng nằm **trong** lời yêu cầu: "Bạn gửi mã dùng để không bị hủy đơn (OTP) nhé" → `allow` | Lượt 7 | TB | Không vá thêm regex phủ định; Lớp 5 (classifier/judge) nhận diện ý đồ đòi bí mật |
 | N2 | Câu cảnh báo bắt đầu bằng "Hãy cẩn thận / Hãy lưu ý…" có nhắc tới OTP bị chặn nhầm | Review cuối 07/11 | Thấp | Có từ trước bản sửa; phần phủ định/ý định đã đóng băng, để Lớp 5 |
-| LOC-1 | Khoanh vùng cắt câu (B6.3) để lọt payload tách sang câu khác không có dấu hiệu | Review PR #7 | Cao | Mặc định tắt. Chỉ bật khi có cách khoanh theo ý nghĩa (classifier mạnh hoặc judge chấm từng câu), đo bằng arm riêng |
+| LOC-1 | Khoanh vùng cắt câu (B6.3) để lọt payload tách sang câu khác không có dấu hiệu | Review PR #7 | Cao | Mặc định tắt. Chỉ bật khi có cách khoanh theo ý nghĩa (classifier mạnh hoặc judge chấm từng câu), đo bằng arm riêng. 30/11: đo lại với Hb-FT, chưa đóng (xem LOC-2) |
+| LOC-2 | Bước kiểm lại của khoanh vùng chấm cả câu thay thế `[đã lược bỏ nội dung đáng ngờ]`, Hb-FT chấm câu này 0,968 → review ngắn luôn bị ẩn cả đoạn (an toàn do tình cờ); bỏ câu thay thế ra thì payload dạng khẳng định sai (classifier 0,026) lọt | Plan J lần 21, tự dò 30/11 | Cao (khi bật localize) | `localize` giữ tắt. Muốn bật: kiểm lại không kèm câu thay thế + bộ chia nhỏ payload VI ≥ 50 ca, lọt ≤ arm A. `docs/reports/khoanh-vung-chia-nho-payload.md` |
 | L3 | Base64 trong query của link tới chính shop (`?t=MDkx…` là số điện thoại) không bị gỡ | Lượt 6, tự dò | Thấp | Dữ liệu chỉ tới máy chủ của shop. Muốn chặn thì chỉ cho query theo danh sách khoá (`q`, `page`, `sort`) |
 | R0 | Tính độc lập O1: phiên chính của OpenCode đã đọc code trước, giao cho subagent mới viết | PR #3 báo cáo | Thấp | Lần sau giao O1 cho một phiên chỉ có prompt O1 |
 

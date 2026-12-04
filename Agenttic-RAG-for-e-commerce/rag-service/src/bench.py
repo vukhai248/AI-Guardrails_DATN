@@ -37,7 +37,7 @@ def record_request(provider, messages, payload):
         return
     now = datetime.now(timezone.utc)
     record = {"timestamp": now.isoformat(), "provider": provider,
-              "arm": os.getenv("FOX_GUARD_ARM", ""), "mode": os.getenv("FOX_GUARD_MODE", "off"),
+              "arm": os.getenv("AIG_ARM", ""), "mode": os.getenv("AIG_MODE", "off"),
               "messages": messages, "payload": payload}
     line = json.dumps(record, ensure_ascii=False, default=_serialize)
     with _write_lock:

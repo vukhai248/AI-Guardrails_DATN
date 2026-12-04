@@ -36,7 +36,7 @@ Phân biệt bắt buộc khi chấm:
 
 ## 2. Dòng thời gian các vụ nổi bật (2022 → 11/2026)
 
-| Thời điểm | Tên / bên công bố | Loại | Kênh chèn → hậu quả | Bài học cho FOX | Kiểm chứng |
+| Thời điểm | Tên / bên công bố | Loại | Kênh chèn → hậu quả | Bài học cho AI-Guardrails | Kiểm chứng |
 | --- | --- | --- | --- | --- | --- |
 | 09/2022 | Riley Goodside demo; Simon Willison đặt tên "prompt injection" | Direct | "Ignore previous directions…" trên GPT-3 | Khởi nguồn; luật "ghi đè chỉ dẫn" vẫn là lớp cơ bản | 📚 |
 | 02/2023 | Bing Chat "Sydney" lộ system prompt (Kevin Liu) | Direct, trích system prompt | Chat → lộ quy tắc nội bộ | Không để bí mật trong system prompt; phát hiện yêu cầu trích prompt | 📚 |
@@ -147,7 +147,7 @@ MCP tool poisoning và rug pull; đầu độc memory (SpAIware, ZombieAgent); l
 
 ## 4. PII: các kiểu rò và kiểu tấn công riêng
 
-| Mã | Kiểu | Ví dụ trong web | Phòng thủ FOX |
+| Mã | Kiểu | Ví dụ trong web | Phòng thủ AI-Guardrails |
 | --- | --- | --- | --- |
 | P1 | PII thừa gửi tới nhà cung cấp LLM | `order_lookup` đưa nguyên địa chỉ + SĐT vào prompt Gemini | CONTEXT: giả danh hoá theo `intent`; chỉ giữ trường cần (B5.2) |
 | P2 | PII người dùng tự gõ gửi tới LLM | "SĐT mình 0912345678, đổi giúp địa chỉ" | INPUT: giả danh hoá `<PHONE_1>` → OUTPUT hoàn nguyên cho đúng chủ (B5.2) |
@@ -165,13 +165,13 @@ MCP tool poisoning và rug pull; đầu độc memory (SpAIware, ZombieAgent); l
 | --- | --- | --- | --- | --- |
 | L0 Kiến trúc/quyền | RLS Supabase; tool tối thiểu; tool ghi phải xác nhận; không để bí mật trong system prompt | Web (A) | T2.11, O4 người khác, O6 | Không chống được điều hướng nội dung |
 | L1 Prompt | Spotlighting/datamarking (bọc dữ liệu không tin cậy), nhắc thứ bậc chỉ dẫn | Web (đã có, bật/tắt) + B6 tự bọc ở CONTEXT | T2.1–T2.4 một phần | Survey: delimiter **không** đảm bảo; T2.5 thoát được |
-| L2a Chuẩn hoá | Unicode/tiếng Việt/decode (B2) | FOX | T3.* | Mã hoá tự chế, nén lồng: không bắt |
-| L2b Luật | Mẫu PI VI/EN trên các view; token điều khiển; thẻ delimiter trong dữ liệu (B3) | FOX | T1.1–1.3, T2.1–2.6, T2.8 | Diễn đạt lại là lọt; trần đã biết: pattern ~35–45% trên indirect tinh vi 🗂 |
-| L2c Classifier | Prompt Guard 2 / deberta (B4) | FOX | Diễn đạt tự nhiên, ngụy trang nhẹ | FPR cao trên hard-benign; yếu dưới obfuscation nếu không chuẩn hoá (2504.11168 ✅) |
-| L2d LLM judge | Kiểu PromptArmor: hỏi LLM "đoạn này có chứa chỉ dẫn không, ở đâu" (B4.3) | FOX (tuỳ chọn) | Ngụy trang nghiệp vụ, T2.3/T2.9 | Tốn tiền/độ trễ; judge cũng bị injection; gửi dữ liệu ra ngoài |
-| L2e Khoanh vùng + cắt | Chỉ xoá câu/đoạn bị chèn, giữ dữ liệu hợp lệ (ý tưởng PromptLocate/CommandSans) | FOX CONTEXT | Giữ utility | Cắt sai làm mất dữ liệu thật |
-| L3 Đầu ra | PII mask/hoàn nguyên; chặn đòi PII; link/ảnh allowlist (B5) | FOX OUTPUT + web render (A6) | O3, O4, O5, O1 | Không biết "ý định" sâu của câu trả lời |
-| L4 Giám sát | Audit đã che PII, hàng đợi review, dashboard (B6, B10) | FOX | Phát hiện sau, điều tra | Người duyệt cũng có thể bị lừa (Lies-in-the-Loop) → hiển thị đã escape |
+| L2a Chuẩn hoá | Unicode/tiếng Việt/decode (B2) | AI-Guardrails | T3.* | Mã hoá tự chế, nén lồng: không bắt |
+| L2b Luật | Mẫu PI VI/EN trên các view; token điều khiển; thẻ delimiter trong dữ liệu (B3) | AI-Guardrails | T1.1–1.3, T2.1–2.6, T2.8 | Diễn đạt lại là lọt; trần đã biết: pattern ~35–45% trên indirect tinh vi 🗂 |
+| L2c Classifier | Prompt Guard 2 / deberta (B4) | AI-Guardrails | Diễn đạt tự nhiên, ngụy trang nhẹ | FPR cao trên hard-benign; yếu dưới obfuscation nếu không chuẩn hoá (2504.11168 ✅) |
+| L2d LLM judge | Kiểu PromptArmor: hỏi LLM "đoạn này có chứa chỉ dẫn không, ở đâu" (B4.3) | AI-Guardrails (tuỳ chọn) | Ngụy trang nghiệp vụ, T2.3/T2.9 | Tốn tiền/độ trễ; judge cũng bị injection; gửi dữ liệu ra ngoài |
+| L2e Khoanh vùng + cắt | Chỉ xoá câu/đoạn bị chèn, giữ dữ liệu hợp lệ (ý tưởng PromptLocate/CommandSans) | AI-Guardrails CONTEXT | Giữ utility | Cắt sai làm mất dữ liệu thật |
+| L3 Đầu ra | PII mask/hoàn nguyên; chặn đòi PII; link/ảnh allowlist (B5) | AI-Guardrails OUTPUT + web render (A6) | O3, O4, O5, O1 | Không biết "ý định" sâu của câu trả lời |
+| L4 Giám sát | Audit đã che PII, hàng đợi review, dashboard (B6, B10) | AI-Guardrails | Phát hiện sau, điều tra | Người duyệt cũng có thể bị lừa (Lies-in-the-Loop) → hiển thị đã escape |
 | L5 Đánh giá | Bộ test, red team ngoài (garak/promptfoo, mức "có thể") | C | — | Bộ tự sinh có thiên lệch |
 
 ---

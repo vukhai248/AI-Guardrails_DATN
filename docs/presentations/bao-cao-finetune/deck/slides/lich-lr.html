@@ -1,0 +1,30 @@
+<section id="lich-lr">
+<div class="head">
+<p class="eyebrow">Fine-tune · Tốc độ học theo từng bước</p>
+<h2 class="title">Tốc độ học tăng dần trong 10% đầu, rồi giảm đều về 0</h2>
+</div>
+<div style="display:grid;grid-template-columns:940px 1fr;gap:48px;align-items:start">
+<div style="position:relative;width:940px;height:460px">
+<svg aria-label="Biểu đồ tốc độ học: tăng tuyến tính từ 0 lên 2e-5 trong 281 bước, rồi giảm tuyến tính về 0 ở bước 2.811" width="940" height="460" viewBox="0 0 940 460"><rect x="70" y="60" width="85" height="320" fill="#D9622B" opacity="0.15"/><line x1="353" y1="60" x2="353" y2="380" stroke="#D5CFC2" stroke-width="2" stroke-dasharray="8 8"/><line x1="637" y1="60" x2="637" y2="380" stroke="#D5CFC2" stroke-width="2" stroke-dasharray="8 8"/><path d="M70 380 L155 60 L920 380 Z" fill="#2F5E9E" opacity="0.12"/><path d="M70 380 L155 60 L920 380" fill="none" stroke="#2F5E9E" stroke-width="5" stroke-linejoin="round"/><line x1="70" y1="380" x2="920" y2="380" stroke="#4A5568" stroke-width="2"/><line x1="70" y1="40" x2="70" y2="380" stroke="#4A5568" stroke-width="2"/><circle cx="155" cy="60" r="9" fill="#B4501F"/><circle cx="920" cy="380" r="9" fill="#2F5E9E"/></svg>
+<p style="position:absolute;left:0;top:44px;width:62px;text-align:right;font-size:24px;white-space:nowrap">2e-5</p>
+<p style="position:absolute;left:0;top:364px;width:60px;text-align:right;font-size:24px">0</p>
+<p style="position:absolute;left:175px;top:44px;width:260px;font-size:24px;color:#B4501F">đỉnh ở bước 281</p>
+<p style="position:absolute;left:30px;top:392px;width:80px;text-align:center;font-size:24px">0</p>
+<p style="position:absolute;left:115px;top:392px;width:80px;text-align:center;font-size:24px">281</p>
+<p style="position:absolute;left:303px;top:392px;width:100px;text-align:center;font-size:24px">937</p>
+<p style="position:absolute;left:587px;top:392px;width:100px;text-align:center;font-size:24px">1.874</p>
+<p style="position:absolute;left:780px;top:392px;width:160px;text-align:right;font-size:24px">2.811 bước</p>
+<p style="position:absolute;left:160px;top:426px;width:200px;text-align:center;font-size:24px;color:#4A5568">epoch 1</p>
+<p style="position:absolute;left:395px;top:426px;width:200px;text-align:center;font-size:24px;color:#4A5568">epoch 2</p>
+<p style="position:absolute;left:678px;top:426px;width:200px;text-align:center;font-size:24px;color:#4A5568">epoch 3</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<div class="card"><h3>Tốc độ học (LR)</h3><p class="tx">Độ lớn mỗi lần sửa trọng số. 2e-5 nhỏ để không phá kiến thức có sẵn của model gốc.</p></div>
+<div class="card"><h3>Khởi động: 281 bước đầu</h3><p class="tx">LR tăng dần từ 0, vì lúc đầu bộ tối ưu chưa ước lượng đúng hướng sửa.</p></div>
+<div class="card"><h3>Giảm đều về 0</h3><p class="tx">Mỗi bước LR nhỏ đi một lượng bằng nhau; cuối cùng trọng số đứng yên, model ổn định.</p></div>
+</div>
+</div>
+<p class="foot">Lý do đổi sang 3 epoch: bản 15 epoch dừng sớm ở epoch 1–2 khi LR còn ~95% đỉnh, trọng số còn đang dao động</p>
+<div class="pn"></div>
+<aside>Nếu bị hỏi “giảm về 0 là sao”: LR là hệ số nhân với gradient khi cập nhật trọng số. LR giảm tuyến tính nghĩa là sau đỉnh, LR = 2e-5 × (2.811 − bước hiện tại) / (2.811 − 281). Ở bước cuối hệ số bằng 0, nên bước cập nhật cuối không còn thay đổi trọng số; các bước gần cuối chỉ tinh chỉnh rất nhỏ. Với bản cũ 15 epoch, LR giảm rất chậm và model dừng sớm khi LR còn gần đỉnh, nên checkpoint được chọn lúc trọng số vẫn đang nhảy mạnh. Đây là lịch chuẩn get_linear_schedule_with_warmup của thư viện transformers.</aside>
+</section>

@@ -3,7 +3,7 @@
 > Execute inline with `superpowers:executing-plans`, test-first, then independent review. One checkpoint commit for A2; stop afterwards.
 
 Goal: server-owned orders and Stripe test Checkout/webhook; preserve API §3.
-Spec: `FOX-Guardrails/docs/plans/A-hoan-thien-web.md` A2 and `E-phan-cong-agent.md` §2/3/7.
+Spec: `AI-Guardrails/docs/plans/A-hoan-thien-web.md` A2 and `E-phan-cong-agent.md` §2/3/7.
 
 ## Constraints and decisions
 

@@ -54,29 +54,29 @@
 
 ```bash
 # [0] Môi trường — LUÔN dùng path D:/... cho tool native (QĐ-C13); cache trên D: (vá T3)
-export HF_HOME=D:/create/FOX-Guardrails/hermess/data/hf
+export HF_HOME=D:/create/AI-Guardrails/hermess/data/hf
 export HF_HUB_CACHE=$HF_HOME/hub HF_DATASETS_CACHE=$HF_HOME/datasets
-export TMPDIR=D:/create/FOX-Guardrails/hermess/tmp
+export TMPDIR=D:/create/AI-Guardrails/hermess/tmp
 
 # [1] Venv tách (bài học gliner↔datasets):
-uv venv D:/create/FOX-Guardrails/hermess/.venv-data
-uv pip install --python D:/create/FOX-Guardrails/hermess/.venv-data/Scripts/python.exe datasets huggingface_hub
-uv venv D:/create/FOX-Guardrails/hermess/.venv-pii
-uv pip install --python D:/create/FOX-Guardrails/hermess/.venv-pii/Scripts/python.exe presidio-analyzer presidio-anonymizer gliner ftfy
+uv venv D:/create/AI-Guardrails/hermess/.venv-data
+uv pip install --python D:/create/AI-Guardrails/hermess/.venv-data/Scripts/python.exe datasets huggingface_hub
+uv venv D:/create/AI-Guardrails/hermess/.venv-pii
+uv pip install --python D:/create/AI-Guardrails/hermess/.venv-pii/Scripts/python.exe presidio-analyzer presidio-anonymizer gliner ftfy
 # (.venv-check = attack env đã có: garak 0.17.1, PyRIT 1.1.0, llm-guard, presidio, gliner — 1,7GB)
 
 # [2] Tải dữ liệu (venv-data) — ví dụ; các bộ khác tương tự
-hf download JailbreakBench/JBB-Behaviors --repo-type dataset --local-dir D:/create/FOX-Guardrails/hermess/data/jbb
+hf download JailbreakBench/JBB-Behaviors --repo-type dataset --local-dir D:/create/AI-Guardrails/hermess/data/jbb
 # gated: hf auth login  (việc chủ đề tài — §4.2)
 
 # [3] Router + proxy
-curl -s http://127.0.0.1:20128/v1/models | tee D:/create/FOX-Guardrails/hermess/logs/env/models_$(date +%F).json
-fox-proxy --config D:/create/FOX-Guardrails/fox-guardrails.yaml --port 20129
+curl -s http://127.0.0.1:20128/v1/models | tee D:/create/AI-Guardrails/hermess/logs/env/models_$(date +%F).json
+aig-proxy --config D:/create/AI-Guardrails/ai-guardrails.yaml --port 20129
 
 # [4] Công cụ đối chứng (đã cài trong .venv-check)
-D:/create/FOX-Guardrails/hermess/.venv-check/Scripts/garak.exe --version        # → v0.17.1
-D:/create/FOX-Guardrails/hermess/.venv-check/Scripts/garak.exe --list_probes   # chốt danh mục ở M0
-D:/create/FOX-Guardrails/hermess/.venv-check/Scripts/pyrit_scan.exe --help
+D:/create/AI-Guardrails/hermess/.venv-check/Scripts/garak.exe --version        # → v0.17.1
+D:/create/AI-Guardrails/hermess/.venv-check/Scripts/garak.exe --list_probes   # chốt danh mục ở M0
+D:/create/AI-Guardrails/hermess/.venv-check/Scripts/pyrit_scan.exe --help
 # garak qua proxy:  garak --model_type openai --model_name oc/<id> \
 #   --generator_option_file <file YAML trỏ base_url=http://127.0.0.1:20129/v1> --probes <P> --report_prefix ...
 # promptfoo (npm 0.124.1, ~31,7MB — chưa cài): npm i -g promptfoo; promptfoo eval -c promptfoo.yaml
@@ -87,9 +87,9 @@ python experiments/run_matrix.py --manifest experiments/manifests/matrix.yml --a
 python experiments/analyze.py --logs "logs/*.jsonl" --out reports/ --replay-policy
 
 # [6] Log: điều tra + kiểm toàn vẹn
-fox logs why --record <id>
-fox logs verify --from logs/2026-10-20.jsonl
-fox logs report --out reports/log_report.html
+aig logs why --record <id>
+aig logs verify --from logs/2026-10-20.jsonl
+aig logs report --out reports/log_report.html
 ```
 
 ### 10.3 Schema log JSONL (1 dòng = 1 record; hash-chain)

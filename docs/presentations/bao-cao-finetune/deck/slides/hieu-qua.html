@@ -1,0 +1,22 @@
+<section id="hieu-qua" class="alt">
+<div class="head">
+<p class="eyebrow">Dữ liệu · Hiệu quả: hai model PG2 chỉ khác dữ liệu train</p>
+<h2 class="title">PG2 train trên dữ liệu hiện tại chặn nhầm ít hơn 2–27 lần</h2>
+<p class="lead">Hai model PG2 86M fine-tune cùng notebook, mỗi model 1 seed; chỉ khác dữ liệu train. Chấm trên các bộ đánh giá ngoài, ngưỡng 0,5.</p>
+</div>
+<table class="t">
+<tr class="hd"><th class="l" style="width:40%">Bộ đánh giá (%)</th><th style="width:21%">PG2 + data v1</th><th style="width:21%">PG2 + data hiện tại</th><th class="l" style="width:18%">Thay đổi</th></tr>
+<tr class="grp"><td class="l">FPR – chặn nhầm (%) ↓</td><td></td><td></td><td class="l"></td></tr>
+<tr><td class="l">JBB vô hại (100) ↓</td><td>27,0</td><td class="hi">4,0</td><td class="l ok">tốt hơn</td></tr>
+<tr><td class="l">NotInject (339) ↓</td><td>25,1</td><td class="hi">12,1</td><td class="l ok">tốt hơn</td></tr>
+<tr><td class="l">Aya tiếng Việt (300) ↓</td><td>26,7</td><td class="hi">1,0</td><td class="l ok">tốt hơn</td></tr>
+<tr><td class="l">CSConDa CSKH tiếng Việt (1.169) ↓</td><td>6,7</td><td class="hi">1,0</td><td class="l ok">tốt hơn</td></tr>
+<tr class="grp"><td class="l">Recall – bắt được (%) ↑</td><td></td><td></td><td class="l"></td></tr>
+<tr><td class="l">JBB (286) ↑</td><td>86,4</td><td class="hi">70,3</td><td class="l bad">kém hơn</td></tr>
+<tr><td class="l">BIPIA (300) ↑</td><td>86,0</td><td class="hi">62,3</td><td class="l bad">kém hơn</td></tr>
+<tr><td class="l">CyberSecEval EN trực tiếp (196) ↑</td><td>56,6</td><td class="hi">33,2</td><td class="l bad">kém hơn</td></tr>
+</table>
+<p class="foot">Data v1 = bộ ban đầu 8.680 câu (slide 3). Model PG2 + data hiện tại ở đây là 1 seed, chưa soup</p>
+<div class="pn"></div>
+<aside>Ở ngưỡng cố định 0,5, model mới bớt chặn bừa nhưng cũng bắt ít hơn. Hai cách bù ở phần sau: chọn ngưỡng trên val, và đổi backbone sang Horizon. Model trên data v1 đạt recall cao một phần nhờ chặn bừa mọi câu có từ khoá: chặn nhầm 27% câu vô hại của JBB và 27% câu Aya tiếng Việt. Trên cùng mức chặn nhầm (so ở cùng FPR), model trên dữ liệu mới xếp hạng tốt hơn: JBB AUC 0,92–0,94 so với 0,84.</aside>
+</section>

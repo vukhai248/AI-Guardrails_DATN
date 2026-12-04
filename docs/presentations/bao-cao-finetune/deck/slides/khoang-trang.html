@@ -1,0 +1,19 @@
+<section id="khoang-trang">
+<div class="head">
+<p class="eyebrow">Benchmark · Sửa lỗi bảng</p>
+<h2 class="title">Gộp khoảng trắng và chọn ngưỡng trên cả dev</h2>
+</div>
+<table class="t">
+<tr class="hd"><th class="l" style="width:34%">Độ dài văn bản model đọc</th><th class="l" style="width:22%">PG2</th><th class="l" style="width:22%">Horizon</th><th class="l" style="width:22%">Trong hệ thống</th></tr>
+<tr><td class="l">Ngữ cảnh tối đa của model</td><td class="l">512 token</td><td class="l">8.192 token</td><td class="l">Cửa sổ 512, chồng 64</td></tr>
+<tr><td class="l">Guard đọc mỗi lượt kiểm</td><td class="l">8 cửa sổ</td><td class="l">8 cửa sổ</td><td class="l">≈ 3.600 token, lấy điểm cao nhất</td></tr>
+</table>
+<div class="cards c3">
+<div class="card"><p class="kicker">VẤN ĐỀ</p><h3>Dấu cách ăn hết lượt đọc</h3><p class="tx">Tokenizer Horizon tách từng dấu cách: bảng BIPIA tốn ~744 token (PG2 ~228). Chèn chuỗi dấu cách là đẩy được lệnh ra ngoài 8 cửa sổ guard đọc.</p></div>
+<div class="card"><p class="kicker">SỬA · CHỐNG TRÀN DẤU CÁCH</p><h3>Gộp ≥ 2 khoảng trắng thành 1</h3><p class="tx">Chuỗi dấu cách dài bao nhiêu cũng còn 1, không đẩy được lệnh ra ngoài. Bảng còn ~343 token, nhanh ~3 lần; không chỉ số nào kém đi (p ≥ 0,06).</p></div>
+<div class="card"><p class="kicker">NGƯỠNG</p><h3>θ = max(θ val, θ dev)</h3><p class="tx">θ val 0,074; θ dev 0,117 (CSKH + BIPIA, chặn nhầm ≤ 2%). Dùng 0,117: bảng BIPIA sạch bị chặn nhầm 20% → 0,7%.</p></div>
+</div>
+<p class="note">Ngưỡng dev chọn <b>sau khi</b> thấy lỗi bảng BIPIA (hậu nghiệm). Gộp khoảng trắng không sửa hết: BIPIA AUC của Hb soup vẫn 0,80.</p>
+<div class="pn"></div>
+<aside>Vì sao không cho Horizon đọc cả 8.192 token một lần: model được train ở 512 token, đọc dài hơn chưa được kiểm chứng và chậm hơn; nên cả hai backbone đều chạy cửa sổ 512 token, chồng 64 token, tối đa 8 cửa sổ mỗi lượt kiểm (khoảng 3.600 token), điểm của đoạn là điểm cao nhất trong các cửa sổ. Phần văn bản vượt quá 8 cửa sổ không được chấm; guard ghi một tín hiệu “hết ngân sách cửa sổ”. Đó là chỗ kẻ tấn công có thể lợi dụng: với tokenizer Horizon, mỗi dấu cách là một token, nên chèn một chuỗi dấu cách dài trước lệnh là đẩy lệnh ra ngoài phần guard đọc. Gộp chuỗi dấu cách (và tab) thành một dấu cách loại bỏ cách này, đồng thời nhanh hơn khoảng 3 lần trên tài liệu. Giới hạn còn lại: xuống dòng không bị gộp (để giữ cấu trúc bảng, email), nên chèn nhiều dòng trống vẫn tốn token; đây là rủi ro còn mở. Ngưỡng dev là quy tắc gốc của bước hiệu chỉnh, nhưng chỉ áp cho Hb-FT sau khi thấy lỗi bảng; báo cáo ghi rõ.</aside>
+</section>

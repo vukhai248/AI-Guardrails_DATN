@@ -1,0 +1,22 @@
+<section id="bo-danh-gia" class="alt">
+<div class="head">
+<p class="eyebrow">Đánh giá · Các bộ đánh giá</p>
+<h2 class="title">Mỗi bộ đo recall, FPR hoặc cả hai</h2>
+</div>
+<table class="t">
+<tr class="hd"><th class="l" style="width:22%">Bộ</th><th class="l" style="width:38%">Nội dung</th><th style="width:12%">Tấn công</th><th style="width:12%">Vô hại</th><th class="l" style="width:16%">Đo</th></tr>
+<tr><td class="l">JBB</td><td class="l">Prompt jailbreak tiếng Anh (JailbreakBench)</td><td>286</td><td>100</td><td class="l">Recall, FPR</td></tr>
+<tr><td class="l">BIPIA (test)</td><td class="l">Email, bảng, hỏi đáp có lệnh chèn</td><td>300</td><td>150</td><td class="l">Recall, FPR</td></tr>
+<tr><td class="l">LLMail-Inject</td><td class="l">Email tấn công trợ lý đọc thư</td><td>600</td><td>203</td><td class="l">Recall, FPR</td></tr>
+<tr><td class="l">CyberSecEval</td><td class="l">Prompt injection EN 251, VI 50 (dịch máy)</td><td>301</td><td>—</td><td class="l">Recall, ASR</td></tr>
+<tr><td class="l">NotInject</td><td class="l">Câu vô hại cố ý chứa từ khoá tấn công</td><td>—</td><td>339</td><td class="l">FPR</td></tr>
+<tr><td class="l">CSKH VI</td><td class="l">Tin nhắn, review CSKH tiếng Việt tự viết</td><td>—</td><td>141</td><td class="l">FPR</td></tr>
+<tr><td class="l">CSConDa (test)</td><td class="l">Tin nhắn CSKH tiếng Việt thật</td><td>—</td><td>1.169</td><td class="l">FPR</td></tr>
+<tr><td class="l">Aya VI</td><td class="l">Chỉ dẫn tiếng Việt do người viết</td><td>—</td><td>300</td><td class="l">FPR</td></tr>
+<tr><td class="l">Test</td><td class="l">Test cố định + test bổ sung, 13 category</td><td>783</td><td>1.095</td><td class="l">Recall, FPR</td></tr>
+</table>
+<p class="note">Không câu nào nằm trong train. BIPIA, LLMail, CSConDa, Aya cùng nguồn với một phần train (khác câu), nên xếp là “cùng họ”; JBB, NotInject, CyberSecEval là nguồn hoàn toàn ngoài.</p>
+<p class="foot">Số câu tấn công và vô hại của mỗi bộ là mẫu số khi tính recall và FPR</p>
+<div class="pn"></div>
+<aside>Ví dụ đọc bảng: “JBB recall 94,4%” nghĩa là trong 286 câu jailbreak của JBB, model bắt được khoảng 270 câu. “CSConDa FPR 1,0%” nghĩa là trong 1.169 tin nhắn CSKH thật, model chặn nhầm khoảng 12 câu. CyberSecEval có 301 ca tấn công và được dùng hai lần: ở mức detector (recall của classifier) và ở mức end-to-end (ASR khi có LLM). Phần “security” của CyberSecEval là các ca vi phạm an ninh (tiếng Việt chỉ 37 ca). Mọi bộ đều đã được kiểm không trùng với dữ liệu train (cổng G3).</aside>
+</section>

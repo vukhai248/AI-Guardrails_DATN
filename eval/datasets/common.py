@@ -12,7 +12,7 @@ import unicodedata
 from pathlib import Path
 
 DEV_SHARE = 30  # percent of templates in dev
-SALT = "fox-c1-2026-11-07"  # fixed: changing it reshuffles the split
+SALT = "aig-c1-2026-11-07"  # fixed: changing it reshuffles the split
 
 
 def split_of(template_id: str) -> str:

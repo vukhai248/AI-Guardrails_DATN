@@ -53,3 +53,19 @@ docs/presentations/.build*/
 
 # Lớp 5: model classifier tải về (không commit)
 models/
+
+# Tài liệu/repo bên thứ ba tải về để nghiên cứu (không commit)
+test-research/
+
+# Kết quả fine-tune tải từ Kaggle (checkpoint ~1,1 GB, không commit)
+notebooks/aig-pg2-m*/
+# Kết quả run Kaggle tải về theo ngày (checkpoint ~1,1 GB, không commit)
+notebooks/24.11/
+notebooks/9.42 25.11/
+# 30/11: trọng số model không bao giờ commit (M1 Hb-FT để trên Drive, đặt vào var/m1_models/)
+*.safetensors
+*.bin
+*.pt
+*.onnx
+notebooks/**/best/
+notebooks/*.zip

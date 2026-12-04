@@ -1,7 +1,7 @@
 # Báo cáo Đợt1 K1–K4 — 03/11/2026
 
 Base2df89f9, feat/a-backend, worktree D:/create/DATN/.worktrees/a1-backend.
-Spec: phần giao thêm trong FOX-Guardrails/docs/plans/prompts/codex-phanA.md.
+Spec: phần giao thêm trong AI-Guardrails/docs/plans/prompts/codex-phanA.md.
 
 ## 1. Đã làm gì
 

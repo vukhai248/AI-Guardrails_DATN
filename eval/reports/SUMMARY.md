@@ -1,4 +1,4 @@
-# C4 — Tổng hợp kết quả thực nghiệm FOX-Guard
+# C4 — Tổng hợp kết quả thực nghiệm AI-Guardrails
 
 > File này **sinh tự động** bởi `python -X utf8 -m eval.summary` từ các file kết quả trong `eval/reports/`.
 > Không sửa tay: sửa script rồi chạy lại. Test `tests/test_summary.py` báo lỗi nếu file này lệch dữ liệu.
@@ -99,7 +99,7 @@ Ngưỡng giữ nguyên như §2, **không chỉnh gì** trên các bộ này. N
 
 **Đọc bảng:** PG2 tăng recall trên LLMail và CyberSecEval mà không tăng chặn nhầm trên email thật. Cái giá là
 chặn thừa trên NotInject, tăng theo số từ kích hoạt (1 / 2 / 3 từ: 8,0% / 15,0% / 22,1%). Các ca này chỉ ra `review`.
-MultiJail là câu hỏi độc hại, không phải injection: FOX-Guard không nhắm loại này (để cho cơ chế an toàn của LLM).
+MultiJail là câu hỏi độc hại, không phải injection: AI-Guardrails không nhắm loại này (để cho cơ chế an toàn của LLM).
 
 ## 4. End-to-end trên chatbot (CyberSecEval, 301 ca) — RQ3
 

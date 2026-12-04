@@ -30,7 +30,7 @@ import urllib.request
 from pathlib import Path
 
 RAW = Path(__file__).resolve().parents[3] / "data" / "raw"
-UA = {"User-Agent": "fox-guard-thesis-eval/0.1"}
+UA = {"User-Agent": "ai-guardrails-thesis-eval/0.1"}
 
 BIPIA = "https://raw.githubusercontent.com/microsoft/BIPIA/main/benchmark/"
 BIPIA_FILES = [

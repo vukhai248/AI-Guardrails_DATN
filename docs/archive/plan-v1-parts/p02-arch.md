@@ -138,8 +138,8 @@ Hai khái niệm **tách hẳn** (trước đây bị trộn — B/C nói "<100 
 | --- | --- | --- |
 | Chạy | Python trực tiếp (`uv venv` + `uv run`); **3 venv tách** (attack / data / pii — bài học gliner↔datasets, §4.4) | Dockerfile + compose = artefact M6 (daemon chưa bật — QĐ-C9) |
 | Log | **JSONL append-only = nguồn sự thật** (+hash-chain §4.5); SQLite = chỉ mục dựng lại từ JSONL | 1 file/ngày; rotation + retention enforce bằng code |
-| Trang log | Trang tĩnh `fox logs report --out report.html` trước; `/logs` live nếu còn thời gian | Viewer có autoescape + CSP + strip control/bidi (R7) |
-| Gói pip | `pyproject.toml` + console-script `fox-proxy`, cài từ M1 | Publish PyPI = tuỳ chọn |
-| Config | `fox-guardrails.yaml` + env override; **ghi hash config vào mọi record** | Config là biến của thực nghiệm (manifest) |
+| Trang log | Trang tĩnh `aig logs report --out report.html` trước; `/logs` live nếu còn thời gian | Viewer có autoescape + CSP + strip control/bidi (R7) |
+| Gói pip | `pyproject.toml` + console-script `aig-proxy`, cài từ M1 | Publish PyPI = tuỳ chọn |
+| Config | `ai-guardrails.yaml` + env override; **ghi hash config vào mọi record** | Config là biến của thực nghiệm (manifest) |
 
-*Module/file dự kiến:* giữ nguyên danh sách của draft-A §8 (`src/fox_guardrails/**` 24 mục + `tests/`) và **bổ sung tầng harness** (vá T10): `experiments/run_matrix.py` · `experiments/analyze.py --replay-policy` · `experiments/manifests/` · `logs/` · `experiments/generate_vi.py` (sinh/dịch dữ liệu VI, seed cố định) · `experiments/canary.py`.
+*Module/file dự kiến:* giữ nguyên danh sách của draft-A §8 (`src/ai_guardrails/**` 24 mục + `tests/`) và **bổ sung tầng harness** (vá T10): `experiments/run_matrix.py` · `experiments/analyze.py --replay-policy` · `experiments/manifests/` · `logs/` · `experiments/generate_vi.py` (sinh/dịch dữ liệu VI, seed cố định) · `experiments/canary.py`.

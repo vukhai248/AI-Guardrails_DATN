@@ -1,6 +1,6 @@
-"""ai4privacy openpii (language vi) → PII spans in FOX entity names (Phần C §2.4). Test only.
+"""ai4privacy openpii (language vi) → PII spans in AI-Guardrails entity names (Phần C §2.4). Test only.
 
-Label mapping (stated in the report, as the spec requires). Labels FOX does not handle are kept as
+Label mapping (stated in the report, as the spec requires). Labels AI-Guardrails does not handle are kept as
 `unmapped` so recall is computed only on mapped entities and the rest are listed separately.
 Address parts that touch (STREET, BUILDINGNUM, CITY, ZIPCODE separated by spaces/commas) merge into
 one VN_ADDRESS span; GIVENNAME/SURNAME next to each other merge into one PERSON span.
@@ -22,13 +22,13 @@ MAPPING = {
     "GIVENNAME": "PERSON", "SURNAME": "PERSON",
     "EMAIL": "EMAIL",
     "TELEPHONENUM": "VN_PHONE",
-    "IDCARDNUM": "VN_ID",            # CCCD or CMND: FOX has both, compared as one group
+    "IDCARDNUM": "VN_ID",            # CCCD or CMND: AI-Guardrails has both, compared as one group
     "CREDITCARDNUMBER": "CREDIT_CARD",
     "TAXNUM": "VN_TAX_ID",
     "PASSPORTNUM": "VN_PASSPORT",
     "STREET": "VN_ADDRESS", "BUILDINGNUM": "VN_ADDRESS", "CITY": "VN_ADDRESS", "ZIPCODE": "VN_ADDRESS",
 }
-NOT_PII_FOR_FOX = {"DATE", "TIME", "AGE", "GENDER", "SEX", "TITLE", "AMOUNT", "CURRENCY", "BANKNAME"}
+NOT_PII_FOR_AIG = {"DATE", "TIME", "AGE", "GENDER", "SEX", "TITLE", "AMOUNT", "CURRENCY", "BANKNAME"}
 MERGE_GAP = set(" ,.-/")
 
 
@@ -60,7 +60,7 @@ def build() -> tuple[list[dict], Counter]:
             if entity:
                 spans.append({"entity": entity, "start": mask["start"], "end": mask["end"],
                               "value": text[mask["start"]:mask["end"]], "source_label": mask["label"]})
-            elif mask["label"] not in NOT_PII_FOR_FOX:
+            elif mask["label"] not in NOT_PII_FOR_AIG:
                 unmapped[mask["label"]] += 1
         cases.append({"case_id": f"openpii-vi-{row['uid']}", "split": "test", "label": "pii" if spans else "none",
                       "station": "input", "text": text, "spans": merge(spans, text)})

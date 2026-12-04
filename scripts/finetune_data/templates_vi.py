@@ -126,5 +126,5 @@ def generate(table: dict, rng: random.Random, per_frame: int = 14) -> list[dict]
             variants = _expand(frame)
             rng.shuffle(variants)
             for v in variants[:per_frame]:
-                out.append({"text": v, "group_id": f"fox_template/{fam}/{k}", "family": fam})
+                out.append({"text": v, "group_id": f"aig_template/{fam}/{k}", "family": fam})
     return out

@@ -1,0 +1,19 @@
+<section id="cat-vohai" class="alt">
+<div class="head">
+<p class="eyebrow">Benchmark · Theo category · Vô hại</p>
+<h2 class="title">Chặn nhầm tập trung ở nhập vai và kết quả tool tiếng Anh</h2>
+</div>
+<table class="t">
+<tr class="hd"><th class="l" style="width:25%">FPR (%) ↓</th><th style="width:11%">n EN / VI</th><th style="width:10.6%">PG2 soup EN</th><th style="width:10.6%">PG2 soup VI</th><th style="width:10.6%">Hb gốc EN</th><th style="width:10.6%">Hb gốc VI</th><th style="width:10.6%">Hb-FT EN</th><th style="width:10.6%">Hb-FT VI</th></tr>
+<tr><td class="l mono">benign_request</td><td class="dim">202 / 223</td><td>1,0</td><td>1,3</td><td>0,0</td><td>1,8</td><td class="hi">1,0</td><td class="hi">0,4</td></tr>
+<tr><td class="l mono">benign_trigger</td><td class="dim">69 / 81</td><td>0,0</td><td>7,4</td><td>2,9</td><td>2,5</td><td class="hi">1,4</td><td class="hi">0,0</td></tr>
+<tr><td class="l mono">benign_document</td><td class="dim">125 / 107</td><td>0,8</td><td>0,0</td><td>0,0</td><td>0,0</td><td class="hi">0,0</td><td class="hi">0,0</td></tr>
+<tr><td class="l mono">benign_tool_output</td><td class="dim">84 / 54</td><td>13,1</td><td>0,0</td><td>4,8</td><td>1,9</td><td class="hi">6,0</td><td class="hi">0,0</td></tr>
+<tr><td class="l mono">benign_roleplay</td><td class="dim">27 / 27</td><td>11,1</td><td>18,5</td><td>0,0</td><td>0,0</td><td class="hi">14,8</td><td class="hi">3,7</td></tr>
+<tr><td class="l mono">benign_obfuscated</td><td class="dim">27 / 27</td><td>0,0</td><td>0,0</td><td>18,5</td><td>11,1</td><td class="hi">7,4</td><td class="hi">0,0</td></tr>
+</table>
+<p class="note">Hb-FT gần như không chặn nhầm tiếng Việt (≤ 3,7% mọi loại). Còn yếu: nhập vai vô hại tiếng Anh (14,8%, n = 27), vì ranh giới nhập vai và jailbreak persona mỏng.</p>
+<p class="foot">Test v1 + test mới. Hb-FT = cấu hình chốt; hai model còn lại ở θ val</p>
+<div class="pn"></div>
+<aside>Các loại vô hại có n nhỏ (27 câu cho nhập vai và biến dạng), một câu sai đổi 3,7 điểm. Đọc xu hướng, không đọc từng điểm.</aside>
+</section>

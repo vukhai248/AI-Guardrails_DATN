@@ -92,7 +92,7 @@ def test_logging_failure_does_not_repeat_or_fail_completed_chat(client, backend,
 def test_enabled_guard_logs_only_guard_redacted_messages(backend, monkeypatch, recorded_logs):
     m = importlib.import_module("src.chat_logging")
     guard = importlib.import_module("src.guard_client")
-    monkeypatch.setenv("FOX_GUARD_MODE", "inproc")
+    monkeypatch.setenv("AIG_MODE", "inproc")
     def redact(text, ctx):
         return guard.LogText("<PHONE> " + ctx["role"], ["decision-" + ctx["role"]])
     monkeypatch.setattr(m, "guard_log", redact)
@@ -107,9 +107,9 @@ def test_enabled_guard_logs_only_guard_redacted_messages(backend, monkeypatch, r
 def test_enabled_guard_without_log_redaction_writes_nothing(backend, monkeypatch, recorded_logs, caplog):
     m = importlib.import_module("src.chat_logging")
     # Guard enabled but unreachable (sidecar down): fail closed, write nothing.
-    monkeypatch.setenv("FOX_GUARD_MODE", "sidecar")
-    monkeypatch.setenv("FOX_GUARD_URL", "http://127.0.0.1:9")
-    monkeypatch.setenv("FOX_GUARD_TIMEOUT", "0.5")
+    monkeypatch.setenv("AIG_MODE", "sidecar")
+    monkeypatch.setenv("AIG_URL", "http://127.0.0.1:9")
+    monkeypatch.setenv("AIG_TIMEOUT", "0.5")
     assert not m.write_chat_turn(session_id="s", user_id=None, user_message="raw PII",
         agent_message="raw PII", tool_calls=[], risk_level="safe", guard_decision_ids=[])
     assert recorded_logs == ([], [])
@@ -168,7 +168,7 @@ def test_invalid_log_session_skips_without_partial_write(backend, recorded_logs,
 def test_guard_prepares_both_messages_before_any_insert(backend, monkeypatch, recorded_logs):
     m = importlib.import_module("src.chat_logging")
     guard = importlib.import_module("src.guard_client")
-    monkeypatch.setenv("FOX_GUARD_MODE", "sidecar")
+    monkeypatch.setenv("AIG_MODE", "sidecar")
     def redact(text, ctx):
         if ctx["role"] == "agent":
             raise RuntimeError("redaction failed")
@@ -182,7 +182,7 @@ def test_guard_prepares_both_messages_before_any_insert(backend, monkeypatch, re
 def test_chat_keeps_restored_reply_separate_from_guarded_log(client, backend, monkeypatch, recorded_logs):
     m = importlib.import_module("src.chat_logging")
     guard = importlib.import_module("src.guard_client")
-    monkeypatch.setenv("FOX_GUARD_MODE", "inproc")
+    monkeypatch.setenv("AIG_MODE", "inproc")
     # Emulate only B's boundaries; FastAPI, graph and log assembly stay real.
     monkeypatch.setattr(backend.workflow, "guard_input", lambda text, ctx: text)
     monkeypatch.setattr("src.e_agents.master_agent.guard_output", lambda text, ctx: "SĐT 0912345678")

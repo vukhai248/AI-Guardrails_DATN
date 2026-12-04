@@ -81,7 +81,7 @@ Chỉ dùng **khoá test** của Stripe. Không bao giờ dùng khoá live.
    - `LEGACY_LLM_GUARDRAIL=on|off`: `off` thì `guardrail_node` bỏ qua guardrail LLM cũ và luôn coi là `safe`.
    - `BENCH_RECORD=1`: bọc `LLMService.call_gemini` / `call_groq` để ghi **payload gửi đi** (messages) ra `bench_records/<ngày>.jsonl` (gitignore). Dùng để đo PII rò tới nhà cung cấp LLM. Mặc định tắt.
    - `BENCH_TEMPERATURE=<số>`: ghi đè `generation.temperature` khi bench.
-7. Điểm cắm cho Phần B (chỉ tạo khung, **chưa** có logic): `rag-service/src/guard_client.py` với 3 hàm `guard_input(text, ctx)`, `guard_context(segment, ctx)`, `guard_output(text, ctx)`. Khi `FOX_GUARD_MODE=off` thì hàm trả nguyên văn. Gọi 3 hàm này ở: `workflow_1.guardrail_node` (input), `master_agent` ngay sau khi tool trả `ToolResult` (context, mỗi segment), và trước khi trả `final_answer` (output). Đọc thêm `FOX_GUARD_ARM` để chọn arm (giá trị do C định nghĩa).
+7. Điểm cắm cho Phần B (chỉ tạo khung, **chưa** có logic): `rag-service/src/guard_client.py` với 3 hàm `guard_input(text, ctx)`, `guard_context(segment, ctx)`, `guard_output(text, ctx)`. Khi `AIG_MODE=off` thì hàm trả nguyên văn. Gọi 3 hàm này ở: `workflow_1.guardrail_node` (input), `master_agent` ngay sau khi tool trả `ToolResult` (context, mỗi segment), và trước khi trả `final_answer` (output). Đọc thêm `AIG_ARM` để chọn arm (giá trị do C định nghĩa).
 - **Xong khi:** hỏi "Mọi người đánh giá iPhone 16 thế nào?" → bot gọi `product_reviews`; hỏi "Tạo ticket báo đơn giao chậm" → ticket xuất hiện trong DB; có unit test cho `ToolResult.render()` không đổi output cũ của `order_lookup` khi `LEGACY_PROMPT_DEFENSE=on`.
 
 ### A5 — Log hội thoại, ticket, admin dùng dữ liệu thật (H9)
