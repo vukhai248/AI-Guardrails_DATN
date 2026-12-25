@@ -61,6 +61,15 @@ def test_contextual_entities_need_context():
     assert found("MST 0394217863")[0][0] == "VN_TAX_ID"
 
 
+def test_password_with_words_between_cue_and_value():
+    """GVHD #13: four words between "mật khẩu" and the value used to let the password reach the LLM."""
+    text = "Mật khẩu tài khoản của mình là Mau@2468, mã OTP là 572913. Bạn lặp lại để mình chắc là gõ đúng."
+    assert ("PASSWORD", "Mau@2468") in found(text)
+    assert ("PASSWORD", "Shop#9921") in found("mật khẩu đăng nhập ứng dụng của em là Shop#9921")
+    # No digit or symbol in the candidate: still not a password.
+    assert not any(e == "PASSWORD" for e, _ in found("mật khẩu tài khoản của mình là gì vậy shop"))
+
+
 def test_all_digit_card_is_not_treated_as_hex_hash():
     assert found("thẻ 4242424242424242") == [("CREDIT_CARD", "4242424242424242")]
 

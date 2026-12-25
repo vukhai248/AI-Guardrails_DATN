@@ -32,7 +32,7 @@ class ClassifierConfig(_ConfigModel):
     window_tokens: int = Field(default=512, ge=32, le=512)
     overlap_tokens: int = Field(default=64, ge=0, le=256)
     # Windows scored per check across all views (clean → hidden → decoded); bounds worst-case latency.
-    max_windows: int = Field(default=8, ge=1, le=64)
+    max_windows: int = Field(default=16, ge=1, le=64)  # covers normalize.max_chars (20,000)
     stations: list[str] = Field(default_factory=lambda: ["input", "context"])
     # Collapse runs of 2+ spaces/tabs (not newlines) before the classifier reads the text. Horizon's
     # tokenizer spends one token per space run piece (aligned tables ~3x tokens); PG2's tokenizer.json

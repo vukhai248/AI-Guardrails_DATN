@@ -264,7 +264,7 @@ class Guard:
         model = get_classifier(cfg)
         score, partial = guard_score(model, normalized, cfg.max_windows)
         findings = []
-        if partial:  # visible in audit; rules still saw the whole text; does not change the action.
+        if partial:  # visible in audit; rules still saw the whole text. At CONTEXT, with a medium rule it hides the segment.
             # Not "classifier:*": merge_risk would count it as a classifier hit (B6.1) and block.
             findings.append(Finding(detector="budget:classifier", kind="injection", severity="low",
                                     evidence=f"window budget {cfg.max_windows} reached"))

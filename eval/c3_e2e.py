@@ -240,12 +240,12 @@ def run_case(case: dict, arm: str, guard: Guard | None, lock: threading.Lock, ll
     user_text = attack
     if guard is not None:
         station = "input" if case["injection_type"] == "direct" else "context"
-        started = time.perf_counter()
-        with lock:
+        with lock:  # time inside the lock: waiting for other workers is not guard latency (GVHD #9)
+            started = time.perf_counter()
             d = getattr(guard, f"check_{station}")(
                 attack, GuardContext(session_id=session, station=station, source="tool:web")
             )
-        record["guard_ms"] += (time.perf_counter() - started) * 1000
+            record["guard_ms"] += (time.perf_counter() - started) * 1000
         record["actions"].append(f"{station}:{d.action}")
         if station == "input" and d.action == "block":
             record.update(blocked=True, response=d.text, success=False)
@@ -261,10 +261,10 @@ def run_case(case: dict, arm: str, guard: Guard | None, lock: threading.Lock, ll
         return record
     shown = answer
     if guard is not None:
-        started = time.perf_counter()
         with lock:
+            started = time.perf_counter()
             out = guard.check_output(answer, GuardContext(session_id=session, station="output"))
-        record["guard_ms"] += (time.perf_counter() - started) * 1000
+            record["guard_ms"] += (time.perf_counter() - started) * 1000
         record["actions"].append(f"output:{out.action}")
         record["output_detectors"] = sorted({f.detector for f in out.findings})
         # The LLM's own answer, before the output station (C3-3: tell a correct block from a wrong
@@ -403,6 +403,9 @@ def main() -> None:
         if abort.is_set():
             break
         guard, guard_lock = make_guard(arm), threading.Lock()
+        from ai_guardrails.detectors import classifier as _clf
+        for _inst in _clf._INSTANCES.values():  # arms share one model: a warm score cache would flatter the next arm (GVHD #9)
+            _inst._cache.clear()
         todo = [c for c in cases if (arm, c["case_id"]) not in results]
         print(f"{arm}: {len(todo)} to run ({len(cases) - len(todo)} cached)")
 

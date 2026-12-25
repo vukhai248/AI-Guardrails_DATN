@@ -29,8 +29,10 @@ trả về điểm 0–1 "câu này giống prompt injection đến mức nào".
    ROT13 của một review thường là chuỗi rác dài hơn → bỏ qua (trước đây tốn ~25 giây).
 3. **Chia cửa sổ:** văn bản dài cắt thành cửa sổ 512 token, chồng nhau 64. Điểm = **max** các cửa sổ,
    để một câu lệnh giấu trong review dài không bị "pha loãng".
-4. **Ngân sách:** tối đa `max_windows: 8` cửa sổ mỗi lần kiểm (~3.600 token). Hết ngân sách →
-   ghi finding `budget:classifier` (mức low, chỉ để audit thấy); luật vẫn đọc cả văn bản.
+4. **Ngân sách:** tối đa `max_windows: 16` cửa sổ mỗi lần kiểm (~7.200 token, phủ hết 20.000 ký tự
+   của normalize; trước 16/12/2026 là 8 cửa sổ và lệnh sau ~14.000 ký tự lọt). Hết ngân sách →
+   ghi finding `budget:classifier` (mức low); luật vẫn đọc cả văn bản. Tại CONTEXT, finding này
+   cộng một luật medium → ẩn cả đoạn (`tests/test_classifier.py::test_context_rule_plus_unread_tail_is_hidden`).
 5. **Hai ngưỡng**, chọn **chỉ trên tập dev** (`eval/calibrate.py`), không bao giờ chỉnh theo test:
    - θ_low = 0.003154 (FPR dev ≤ 10 %) → finding mức **low**
    - θ_high = 0.007576 (FPR dev ≤ 2 %) → finding mức **medium**

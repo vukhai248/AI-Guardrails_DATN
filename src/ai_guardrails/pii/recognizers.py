@@ -66,7 +66,8 @@ _SECRET = regex.compile(r"\b" + _SECRET_CUE + r"\b[^\d\n]{0,25}?(?P<value>(?<!\d
 _SECRET_BEFORE = regex.compile(r"(?<!\d)(?P<value>\d{6})(?!\d)[^\n\d]{0,45}?\b(?:doc ma|doc code|"
                                r"ma otp|ma xac (?:nhan|thuc|minh)|otp)\b")
 _PASSWORD = regex.compile(
-    r"(?:\bmat\s*khau|\bmk\b|\bpass(?:word)?\b|\bpwd\b)(?:\s+\w+){0,3}?\s*(?:\bla\b|\bis\b|:|=)?\s*"
+    # Up to 6 words between cue and value: "mật khẩu tài khoản của mình là ..." has 4 (GVHD #13, 16/12).
+    r"(?:\bmat\s*khau|\bmk\b|\bpass(?:word)?\b|\bpwd\b)(?:\s+\w+){0,6}?\s*(?:\bla\b|\bis\b|:|=)?\s*"
     r"(?P<value>(?=[^\s,;]*[\d@#$%!&*])[^\s,;]{4,64})")
 # Price / quantity right after a number. Units need a word boundary: "đây", "được" are not "đ".
 _UNIT_AFTER = regex.compile(r"^\s?(?:đ|₫|vnd|vnđ|k|tr|triệu|nghìn|ngàn|%|gb|mah|w|cm|mm|kg|g)(?![\p{L}])",

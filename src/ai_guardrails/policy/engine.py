@@ -52,6 +52,11 @@ def decide(station: str, findings: list[Finding], text: str, pii_changed: bool, 
         # LLMail 0 %), a classifier score >= theta_high alone withholds the CONTEXT segment, since a
         # `review` there still hands the text to the LLM. INPUT keeps B6.1 (classifier alone = review).
         risk = "high"
+    if (station == "context" and risk == "medium" and "budget:classifier" in {f.detector for f in findings}
+            and any(f.detector.startswith("rules:") and f.severity == "medium" for f in findings)):
+        # 16/12 (GVHD góp ý #8): the classifier did not read the whole segment, so it cannot clear the
+        # rule hit; a `review` would still hand the text to the LLM. Withhold it, like rule + classifier.
+        risk = "high"
     detectors = {f.detector for f in findings}
     if station == "input":
         if risk == "high":

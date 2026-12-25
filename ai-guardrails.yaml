@@ -13,7 +13,7 @@ classifier:           # Lớp 5: ngưỡng chốt trên dev (eval/calibrate.py),
   use: primary        # chỉ nạp primary
   model_dir: var/m1_models   # tương đối theo thư mục file này; trọng số tải sẵn, không tải lúc chạy
   device: auto        # CUDA nếu có, không thì CPU
-  max_windows: 8      # tối đa 8 cửa sổ 512 token mỗi lượt kiểm
+  max_windows: 16     # 16 cửa sổ 512 token (~7.200 token) phủ hết 20.000 ký tự của normalize (16/12: vá khe 14.000–20.000 ký tự)
   tokenizer: auto     # Horizon (ModernBERT): AutoTokenizer khớp tokenizer.json của nó
   squeeze_spaces: true  # gộp chuỗi dấu cách trước khi chấm (bảng căn cột ~3x token với Horizon)
   # θ = max(θ val v3.1, θ dev CSKH+BIPIA), mỗi bên FPR ≤ 2% / 10% (eval/reports/thresholds_m1_v3.1_soup_hzb_ws.json)
