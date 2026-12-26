@@ -12,9 +12,10 @@
 
 import hmac
 import threading
-from typing import Literal
+from datetime import date
+from typing import Annotated, Literal
 
-from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from pydantic import BaseModel, Field
 
 from . import __version__
@@ -22,6 +23,10 @@ from .guard import Guard
 from .types import Decision, GuardContext
 
 Station = Literal["input", "context", "output"]
+Action = Literal["allow", "mask", "block", "review"]
+ReviewStatus = Literal["all", "pending", "approved", "rejected"]
+Verdict = Literal["approve", "reject"]
+DATE_PATTERN = r"^\d{4}-\d{2}-\d{2}$"
 
 
 class Ctx(BaseModel):
@@ -52,6 +57,22 @@ class CheckResponse(Decision):
     harden_prompt_text: str | None = None
 
 
+class ReviewRequest(BaseModel):
+    reviewer: str = Field(min_length=1, max_length=200)
+    verdict: Verdict
+    note: str = Field(default="", max_length=1000)
+
+
+def _check_date(value: str | None, name: str) -> str | None:
+    if value is None:
+        return None
+    try:
+        date.fromisoformat(value)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=f"invalid {name}: {value}") from exc
+    return value
+
+
 def create_app(guard: Guard, api_key: str | None) -> FastAPI:
     app = FastAPI(title="AI-Guardrails sidecar", version=__version__)
     lock = threading.Lock()
@@ -59,6 +80,11 @@ def create_app(guard: Guard, api_key: str | None) -> FastAPI:
     def require_key(x_aig_key: str | None = Header(default=None)) -> None:
         if api_key and not (x_aig_key and hmac.compare_digest(x_aig_key.encode(), api_key.encode())):
             raise HTTPException(status_code=401, detail="invalid X-AIG-Key")
+
+    def require_audit():
+        if guard.audit is None:
+            raise HTTPException(status_code=503, detail="audit disabled")
+        return guard.audit
 
     def context(ctx: Ctx, station: Station) -> GuardContext:
         return GuardContext(station=station, **ctx.model_dump())
@@ -86,6 +112,66 @@ def create_app(guard: Guard, api_key: str | None) -> FastAPI:
         """Irreversible redaction for chat logs; never restores placeholders."""
         with lock:
             return TextResponse(text=guard.redact_for_log(req.text, context(req.ctx, "output")))
+
+    @app.get("/v1/audit/decisions", dependencies=[Depends(require_key)])
+    def list_audit_decisions(
+        action: Annotated[Action | None, Query()] = None,
+        station: Annotated[Station | None, Query()] = None,
+        review_status: Annotated[ReviewStatus, Query()] = "all",
+        q: Annotated[str | None, Query(max_length=200)] = None,
+        date_from: Annotated[str | None, Query(pattern=DATE_PATTERN)] = None,
+        date_to: Annotated[str | None, Query(pattern=DATE_PATTERN)] = None,
+        limit: Annotated[int, Query(ge=1, le=200)] = 50,
+        offset: Annotated[int, Query(ge=0)] = 0,
+    ) -> dict:
+        audit = require_audit()
+        return audit.list_decisions(
+            action=action,
+            station=station,
+            review_status=review_status,
+            search=q,
+            date_from=_check_date(date_from, "date_from"),
+            date_to=_check_date(date_to, "date_to"),
+            limit=limit,
+            offset=offset,
+        )
+
+    @app.get("/v1/audit/decisions/{decision_id}", dependencies=[Depends(require_key)])
+    def get_audit_decision(decision_id: str) -> dict:
+        audit = require_audit()
+        item = audit.get_decision_detail(decision_id)
+        if item is None:
+            raise HTTPException(status_code=404, detail="decision not found")
+        return item
+
+    @app.post("/v1/audit/decisions/{decision_id}/review", dependencies=[Depends(require_key)])
+    def review_audit_decision(decision_id: str, req: ReviewRequest) -> dict:
+        audit = require_audit()
+        try:
+            audit.review(decision_id, req.reviewer, req.verdict, req.note)
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail="decision not found") from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        item = audit.get_decision_detail(decision_id)
+        if item is None:
+            raise HTTPException(status_code=404, detail="decision not found")
+        return item
+
+    @app.get("/v1/audit/stats", dependencies=[Depends(require_key)])
+    def get_audit_stats(
+        days: Annotated[int, Query(ge=1, le=365)] = 14,
+        date_from: Annotated[str | None, Query(pattern=DATE_PATTERN)] = None,
+        date_to: Annotated[str | None, Query(pattern=DATE_PATTERN)] = None,
+        station: Annotated[Station | None, Query()] = None,
+    ) -> dict:
+        audit = require_audit()
+        return audit.daily_stats(
+            days=days,
+            date_from=_check_date(date_from, "date_from"),
+            date_to=_check_date(date_to, "date_to"),
+            station=station,
+        )
 
     return app
 
